@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portofolio Profesional</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     :root {
@@ -71,6 +72,17 @@
     .accent-text { color: var(--accent); }
     .accent-border { border-color: var(--accent); }
     .text-muted { color: var(--text-secondary); }
+
+    /* Styling hasil konversi Word ke halaman web */
+    .article-body h1 { font-size: 1.75rem; font-weight: 800; margin: 1.25rem 0 0.75rem; }
+    .article-body h2 { font-size: 1.4rem; font-weight: 700; margin: 1.1rem 0 0.6rem; color: var(--accent); }
+    .article-body h3 { font-size: 1.15rem; font-weight: 700; margin: 1rem 0 0.5rem; }
+    .article-body p { margin-bottom: 0.9rem; line-height: 1.75; }
+    .article-body ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+    .article-body ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
+    .article-body img { max-width: 100%; border-radius: 0.75rem; margin: 1.25rem auto; display: block; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+    .article-body table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; }
+    .article-body td, .article-body th { border: 1px solid rgba(255,255,255,0.2); padding: 0.5rem 0.75rem; }
   </style>
 </head>
 <body>
@@ -338,6 +350,24 @@
           </div>
           <input type="hidden" id="a-id" />
           <input type="hidden" id="a-thumb-url" />
+
+          <!-- Upload File Word (.docx) -->
+          <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="text-sm font-bold text-amber-400">
+                  <i class="fa-solid fa-file-word mr-1.5"></i> Import Otomatis dari Microsoft Word (.docx)
+                </p>
+                <p class="text-xs text-slate-300">Teks & semua foto di dalam Word akan otomatis dikonversi menjadi halaman web.</p>
+              </div>
+              <label class="cursor-pointer bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg text-center shrink-0">
+                <i class="fa-solid fa-upload mr-1"></i> Pilih File .docx
+                <input type="file" id="a-word-file" accept=".docx" class="hidden" onchange="handleWordUpload(this)" />
+              </label>
+            </div>
+            <p id="word-status" class="text-xs text-amber-300 hidden"></p>
+          </div>
+
           <div class="grid sm:grid-cols-3 gap-4">
             <input type="text" id="a-title" required placeholder="Judul Artikel" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
             <select id="a-status" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm">
@@ -348,11 +378,11 @@
           <div class="grid sm:grid-cols-2 gap-4 items-center">
             <input type="text" id="a-category" placeholder="Kategori (misal: Study Case, Tutorial, Build in Public)" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
             <div>
-              <label class="block text-xs text-slate-400 mb-1">Upload Thumbnail Artikel (ke Drive)</label>
+              <label class="block text-xs text-slate-400 mb-1">Upload Thumbnail Artikel (opsional, otomatis dari Word jika kosong)</label>
               <input type="file" id="a-file" accept="image/*" class="text-xs text-slate-300" />
             </div>
           </div>
-          <textarea id="a-content" rows="7" required placeholder="Tulis isi artikel atau studi kasus lengkap di sini..." class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm"></textarea>
+          <textarea id="a-content" rows="7" required placeholder="Tulis isi artikel atau upload file Word (.docx) di atas..." class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm"></textarea>
           <button type="submit" id="a-save-btn" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-amber-400">
             Simpan Artikel
           </button>
@@ -466,7 +496,7 @@
     // =========================================================================
     // TEMPEL URL WEB APP APPS SCRIPT KAMU DI BAWAH INI:
     // =========================================================================
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3bKfye0WW4whhrtASZc-tLEn9BKY6ZEOzbapOdknXV4jV6MsvyGqz6eMAgjnkjJG_/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKHqBMTE_zVINkbvNj0zMgcpkKLvbLXqwjFpUW6nzVqSStusdTNUUtUGQ-AkHrYY5z/exec";
 
     let publicData = { settings: {}, projects: [], articles: [] };
     let adminData = { settings: {}, projects: [], articles: [], messages: [] };
@@ -497,7 +527,12 @@
       return raw ? JSON.parse(raw) : null;
     }
 
-    // Kompres gambar sebelum dikirim ke Apps Script agar upload ke Drive cepat
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html || '';
+      return tmp.textContent || tmp.innerText || '';
+    }
+
     function readImageCompressed(file, maxWidth = 1400, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -596,14 +631,12 @@
 
       if (s.profile_photo) document.getElementById('hero-photo').src = s.profile_photo;
 
-      // CV Buttons
       ['nav-cv-btn', 'hero-cv-btn'].forEach(id => {
         const el = document.getElementById(id);
         if (s.cv_url) { el.href = s.cv_url; el.classList.remove('hidden'); }
         else el.classList.add('hidden');
       });
 
-      // Social Links
       const setLink = (id, url) => {
         const el = document.getElementById(id);
         if (url) { el.href = url; el.classList.remove('hidden'); }
@@ -614,7 +647,6 @@
       setLink('link-whatsapp', s.whatsapp ? `https://wa.me/${String(s.whatsapp).replace(/\D/g, '')}` : '');
       setLink('link-email', s.email ? `mailto:${s.email}` : '');
 
-      // Skills
       const skills = String(s.skills || '').split(',').map(x => x.trim()).filter(Boolean);
       document.getElementById('skills-container').innerHTML = skills.map(sk =>
         `<span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card">${sk}</span>`
@@ -686,7 +718,7 @@
               <span>${a.created_at ? new Date(a.created_at).toLocaleDateString('id-ID') : ''}</span>
             </div>
             <h3 class="font-bold text-base mb-2">${a.title}</h3>
-            <p class="text-muted text-xs line-clamp-3 flex-1">${a.content}</p>
+            <p class="text-muted text-xs line-clamp-3 flex-1">${stripHtml(a.content)}</p>
           </div>
         </div>
       `).join('');
@@ -714,6 +746,7 @@
     function openArticleDetail(id) {
       const a = publicData.articles.find(x => String(x.id) === String(id));
       if (!a) return;
+      const isHtml = /<[a-z][\s\S]*>/i.test(a.content || '');
       document.getElementById('detail-content').innerHTML = `
         ${a.thumbnail_url ? `<img src="${a.thumbnail_url}" class="w-full max-h-72 object-cover rounded-xl mb-5" />` : ''}
         <div class="flex items-center gap-3 text-xs text-slate-400 mb-2">
@@ -722,7 +755,7 @@
           <span>${a.created_at ? new Date(a.created_at).toLocaleDateString('id-ID', { dateStyle: 'long' }) : ''}</span>
         </div>
         <h3 class="text-2xl font-bold mb-4">${a.title}</h3>
-        <div class="text-slate-200 text-sm leading-relaxed whitespace-pre-line">${a.content}</div>
+        <div class="article-body text-slate-200 text-sm ${isHtml ? '' : 'whitespace-pre-line'}">${a.content}</div>
       `;
       document.getElementById('detail-modal').classList.remove('hidden');
     }
@@ -848,7 +881,6 @@
       badge.textContent = unread;
       badge.classList.toggle('hidden', unread === 0);
 
-      // Isi Form Appearance
       document.getElementById('t-bg-type').value = s.bg_type || 'gradient';
       document.getElementById('t-bg-color').value = s.bg_color || '#0f172a';
       document.getElementById('t-bg-color-2').value = s.bg_color_2 || '#1e293b';
@@ -859,7 +891,6 @@
       document.getElementById('overlay-val').textContent = Math.round((s.bg_overlay || 0.65) * 100) + '%';
       toggleBgInputs();
 
-      // Isi Form Profil
       document.getElementById('pr-name').value = s.name || '';
       document.getElementById('pr-role').value = s.role || '';
       document.getElementById('pr-bio').value = s.bio || '';
@@ -871,7 +902,6 @@
       document.getElementById('pr-github').value = s.github || '';
       document.getElementById('pr-cv-url').value = s.cv_url || '';
 
-      // List Projects
       document.getElementById('admin-projects-list').innerHTML = adminData.projects.map(p => `
         <div class="bg-slate-900 border border-white/10 rounded-xl p-4 flex items-center justify-between gap-4">
           <div class="flex items-center gap-3 min-w-0">
@@ -888,7 +918,6 @@
         </div>
       `).join('') || '<p class="text-xs text-slate-400">Belum ada proyek.</p>';
 
-      // List Articles
       document.getElementById('admin-articles-list').innerHTML = adminData.articles.map(a => `
         <div class="bg-slate-900 border border-white/10 rounded-xl p-4 flex items-center justify-between gap-4">
           <div class="min-w-0">
@@ -904,7 +933,6 @@
         </div>
       `).join('') || '<p class="text-xs text-slate-400">Belum ada artikel.</p>';
 
-      // List Messages
       document.getElementById('tab-messages').innerHTML = adminData.messages.map(m => `
         <div class="bg-slate-900 border ${String(m.is_read) === 'TRUE' ? 'border-white/10 opacity-75' : 'border-amber-500/50'} rounded-xl p-5">
           <div class="flex items-start justify-between gap-4 mb-2">
@@ -993,12 +1021,75 @@
       if (res.status === 'success') { adminData = res.data; renderAdminAll(); showToast(res.message); }
     }
 
-    // 2. Articles
+    // 2. Articles + Import Word (.docx)
     function resetArticleForm() {
       document.getElementById('article-form').reset();
       document.getElementById('a-id').value = '';
       document.getElementById('a-thumb-url').value = '';
       document.getElementById('a-form-title').textContent = 'Tulis Artikel Baru';
+      document.getElementById('word-status').classList.add('hidden');
+    }
+
+    async function handleWordUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById('word-status');
+      const saveBtn = document.getElementById('a-save-btn');
+      statusEl.classList.remove('hidden');
+      statusEl.textContent = 'Membaca file Word & mengekstrak gambar...';
+      saveBtn.disabled = true;
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        let imgCount = 0;
+        let firstImageUrl = '';
+
+        const result = await mammoth.convertToHtml(
+          { arrayBuffer },
+          {
+            convertImage: mammoth.images.imgElement(async (image) => {
+              imgCount++;
+              statusEl.textContent = `Mengunggah foto ke-${imgCount} dari Word ke Google Drive...`;
+              const base64 = await image.read('base64');
+              const uploadRes = await apiPost({
+                action: 'uploadImage',
+                auth: getAuth(),
+                base64: `data:${image.contentType};base64,${base64}`,
+                mimeType: image.contentType,
+                fileName: `word_${Date.now()}_${imgCount}.jpg`
+              });
+
+              if (uploadRes.status === 'success') {
+                if (!firstImageUrl) firstImageUrl = uploadRes.url;
+                return { src: uploadRes.url };
+              }
+              return { src: '' };
+            })
+          }
+        );
+
+        document.getElementById('a-content').value = result.value;
+
+        const titleInput = document.getElementById('a-title');
+        if (!titleInput.value.trim()) {
+          titleInput.value = file.name.replace(/\.docx$/i, '').replace(/[-_]/g, ' ');
+        }
+
+        const thumbInput = document.getElementById('a-thumb-url');
+        if (!thumbInput.value && firstImageUrl) {
+          thumbInput.value = firstImageUrl;
+        }
+
+        statusEl.textContent = `Selesai! File Word berhasil diubah ke format web (${imgCount} foto tersimpan di Drive). Klik "Simpan Artikel" untuk publish.`;
+        showToast('File Word berhasil diimpor!');
+      } catch (err) {
+        statusEl.textContent = 'Gagal memproses file Word. Pastikan formatnya .docx (bukan .doc lama).';
+        showToast('Gagal impor file Word', true);
+      } finally {
+        saveBtn.disabled = false;
+        input.value = '';
+      }
     }
 
     function editArticle(id) {
