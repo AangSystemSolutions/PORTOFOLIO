@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Profesional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --accent: #f59e0b;
+      --bg-overlay: 0.65;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --card-bg: rgba(15, 23, 42, 0.72);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --nav-bg: rgba(15, 23, 42, 0.85);
+    }
+
+    body.light-mode {
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --card-border: rgba(15, 23, 42, 0.12);
+      --nav-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    body {
+      color: var(--text-primary);
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    #dynamic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: all 0.4s ease;
+    }
+
+    #dynamic-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: #000000;
+      opacity: var(--bg-overlay);
+      transition: opacity 0.3s ease, background 0.3s ease;
+    }
+
+    body.light-mode #dynamic-overlay {
+      background: #ffffff;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-bar {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+    }
+
+    .accent-bg { background-color: var(--accent); color: #0f172a; }
+    .accent-text { color: var(--accent); }
+    .accent-border { border-color: var(--accent); }
+    .text-muted { color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+  <!-- Dynamic Background Layers -->
+  <div id="dynamic-bg"></div>
+  <div id="dynamic-overlay"></div>
+
+  <!-- Loading Overlay -->
+  <div id="global-loader" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 text-white">
+    <div class="text-center">
+      <i class="fa-solid fa-circle-notch fa-spin text-4xl text-amber-400 mb-3"></i>
+      <p class="text-sm tracking-wide">Memuat Portofolio...</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden px-5 py-3 rounded-xl shadow-2xl font-medium text-sm text-white bg-slate-900 border border-white/15"></div>
+
+  <!-- ==================== PUBLIC PORTFOLIO ==================== -->
+  <div id="public-view">
+    <!-- Navbar -->
+    <header class="nav-bar fixed top-0 inset-x-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="#home" id="nav-brand" class="font-bold text-lg tracking-tight">Portofolio</a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#home" class="hover:opacity-75">Home</a>
+          <a href="#about" class="hover:opacity-75">About</a>
+          <a href="#projects" class="hover:opacity-75">Projects</a>
+          <a href="#articles" class="hover:opacity-75">Articles</a>
+          <a href="#contact" class="hover:opacity-75">Contact</a>
+          <a id="nav-cv-btn" href="#" target="_blank" class="hidden accent-bg px-4 py-2 rounded-lg font-semibold text-xs hover:opacity-90 transition">
+            <i class="fa-solid fa-file-arrow-down mr-1"></i> Download CV
+          </a>
+        </nav>
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2 text-sm font-medium">
+        <a href="#home" onclick="this.parentElement.classList.add('hidden')" class="block py-1">Home</a>
+        <a href="#about" onclick="this.parentElement.classList.add('hidden')" class="block py-1">About</a>
+        <a href="#projects" onclick="this.parentElement.classList.add('hidden')" class="block py-1">Projects</a>
+        <a href="#articles" onclick="this.parentElement.classList.add('hidden')" class="block py-1">Articles</a>
+        <a href="#contact" onclick="this.parentElement.classList.add('hidden')" class="block py-1">Contact</a>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-7 space-y-5">
+          <span class="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full glass-card accent-text">
+            Open for Opportunities
+          </span>
+          <h1 id="hero-name" class="text-4xl sm:text-5xl font-extrabold leading-tight">Nama Anda</h1>
+          <p id="hero-role" class="text-xl sm:text-2xl font-semibold accent-text">Full-Stack Developer</p>
+          <p id="hero-bio" class="text-muted text-base sm:text-lg leading-relaxed max-w-2xl"></p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#projects" class="accent-bg px-6 py-3 rounded-xl font-bold text-sm hover:opacity-90 transition shadow-lg">
+              Lihat Proyek <i class="fa-solid fa-arrow-right ml-1"></i>
+            </a>
+            <a id="hero-cv-btn" href="#" target="_blank" class="hidden glass-card px-6 py-3 rounded-xl font-semibold text-sm hover:opacity-85 transition">
+              <i class="fa-solid fa-download mr-1"></i> Download CV
+            </a>
+            <a href="#contact" class="glass-card px-6 py-3 rounded-xl font-semibold text-sm hover:opacity-85 transition">
+              Hubungi Saya
+            </a>
+          </div>
+          <div class="flex items-center gap-4 pt-3 text-xl">
+            <a id="link-github" href="#" target="_blank" class="hidden hover:scale-110 transition"><i class="fa-brands fa-github"></i></a>
+            <a id="link-linkedin" href="#" target="_blank" class="hidden hover:scale-110 transition"><i class="fa-brands fa-linkedin"></i></a>
+            <a id="link-whatsapp" href="#" target="_blank" class="hidden hover:scale-110 transition"><i class="fa-brands fa-whatsapp"></i></a>
+            <a id="link-email" href="#" class="hidden hover:scale-110 transition"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="md:col-span-5 flex justify-center">
+          <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-3xl overflow-hidden glass-card p-2 shadow-2xl">
+            <img id="hero-photo" src="https://ui-avatars.com/api/?name=Portfolio&size=512&background=0f172a&color=f59e0b" alt="Foto Profil" class="w-full h-full object-cover rounded-2xl" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Tech Stack -->
+    <section id="about" class="py-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto glass-card rounded-3xl p-8 sm:p-10">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-4">Tentang Saya & <span class="accent-text">Tech Stack</span></h2>
+        <p id="about-text" class="text-muted leading-relaxed whitespace-pre-line mb-6"></p>
+        <div id="skills-container" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold">Proyek <span class="accent-text">Unggulan</span></h2>
+            <p class="text-muted text-sm mt-1">Klik proyek untuk melihat detail fitur, teknologi, dan tautan demo.</p>
+          </div>
+          <div id="project-filters" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section id="articles" class="py-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-8">
+          <h2 class="text-2xl sm:text-3xl font-bold">Artikel & <span class="accent-text">Studi Kasus</span></h2>
+          <p class="text-muted text-sm mt-1">Catatan teknis, pengembangan sistem, dan pembelajaran terbaru.</p>
+        </div>
+        <div id="articles-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto glass-card rounded-3xl p-8 sm:p-10">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-2">Mari <span class="accent-text">Berkolaborasi</span></h2>
+        <p class="text-muted text-sm mb-6">Kirim pesan langsung untuk kebutuhan rekrutmen, diskusi proyek, atau kerja sama.</p>
+        <form id="contact-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="text" id="c-name" required placeholder="Nama Anda / Perusahaan" class="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/15 focus:outline-none focus:border-amber-400" />
+            <input type="email" id="c-email" required placeholder="Email Anda" class="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/15 focus:outline-none focus:border-amber-400" />
+          </div>
+          <input type="text" id="c-subject" required placeholder="Subjek (misal: Undangan Interview / Proyek)" class="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/15 focus:outline-none focus:border-amber-400" />
+          <textarea id="c-message" rows="4" required placeholder="Tulis pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/15 focus:outline-none focus:border-amber-400"></textarea>
+          <button type="submit" id="c-submit" class="accent-bg px-6 py-3 rounded-xl font-bold text-sm hover:opacity-90 transition">
+            <i class="fa-solid fa-paper-plane mr-1"></i> Kirim Pesan
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-white/10 mt-10">
+      <div class="max-w-6xl mx-auto flex items-center justify-between text-xs text-muted">
+        <p>&copy; <span id="footer-year"></span> <span id="footer-name">Portofolio</span>. All rights reserved.</p>
+        <button onclick="openAdminGate()" class="opacity-60 hover:opacity-100 flex items-center gap-1.5 transition" title="Login Admin">
+          <i class="fa-solid fa-lock"></i> Admin
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== DETAIL MODAL (PROJECT / ARTICLE) ==================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 text-slate-100 border border-white/15 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
+      <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 text-slate-100 border border-white/15 rounded-2xl max-w-sm w-full p-6 relative">
+      <button onclick="document.getElementById('login-modal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-xl font-bold mb-1"><i class="fa-solid fa-shield-halved text-amber-400 mr-2"></i>Login Admin</h3>
+      <p class="text-xs text-slate-400 mb-5">Default awal: <code class="text-amber-300">admin</code> / <code class="text-amber-300">admin123</code></p>
+      <form id="login-form" class="space-y-4">
+        <input type="text" id="login-user" required placeholder="Username" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm focus:outline-none focus:border-amber-400" />
+        <input type="password" id="login-pass" required placeholder="Password" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm focus:outline-none focus:border-amber-400" />
+        <button type="submit" id="login-btn" class="w-full bg-amber-500 text-slate-950 font-bold py-2.5 rounded-xl text-sm hover:bg-amber-400 transition">
+          Masuk Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DASHBOARD ==================== -->
+  <div id="admin-view" class="hidden min-h-screen bg-slate-950 text-slate-100">
+    <!-- Topbar -->
+    <div class="sticky top-0 z-30 bg-slate-900 border-b border-white/10 px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="font-bold text-amber-400 flex items-center gap-2">
+        <i class="fa-solid fa-sliders"></i> Admin Panel Portofolio
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="exitAdminToPublic()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium">
+          <i class="fa-solid fa-eye mr-1"></i> Lihat Web
+        </button>
+        <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 text-xs font-medium">
+          <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto p-4 sm:p-6">
+      <!-- Admin Navigation Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10 pb-4">
+        <button onclick="switchAdminTab('overview')" data-tab="overview" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-amber-500 text-slate-950">Ringkasan</button>
+        <button onclick="switchAdminTab('projects')" data-tab="projects" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300">Proyek</button>
+        <button onclick="switchAdminTab('articles')" data-tab="articles" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300">Artikel</button>
+        <button onclick="switchAdminTab('appearance')" data-tab="appearance" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300">Background & Warna</button>
+        <button onclick="switchAdminTab('profile')" data-tab="profile" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300">Profil & CV</button>
+        <button onclick="switchAdminTab('messages')" data-tab="messages" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300">
+          Inbox <span id="unread-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-red-500 text-white hidden">0</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <div id="tab-overview" class="admin-panel grid sm:grid-cols-3 gap-4">
+        <div class="bg-slate-900 border border-white/10 rounded-2xl p-6">
+          <p class="text-xs text-slate-400">Total Proyek</p>
+          <p id="stat-projects" class="text-3xl font-extrabold text-amber-400 mt-1">0</p>
+        </div>
+        <div class="bg-slate-900 border border-white/10 rounded-2xl p-6">
+          <p class="text-xs text-slate-400">Total Artikel</p>
+          <p id="stat-articles" class="text-3xl font-extrabold text-sky-400 mt-1">0</p>
+        </div>
+        <div class="bg-slate-900 border border-white/10 rounded-2xl p-6">
+          <p class="text-xs text-slate-400">Pesan Masuk</p>
+          <p id="stat-messages" class="text-3xl font-extrabold text-emerald-400 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- TAB 2: PROJECTS -->
+      <div id="tab-projects" class="admin-panel hidden space-y-6">
+        <form id="project-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg" id="p-form-title">Tambah Proyek Baru</h3>
+            <button type="button" onclick="resetProjectForm()" class="text-xs text-slate-400 hover:text-white">Reset Form</button>
+          </div>
+          <input type="hidden" id="p-id" />
+          <input type="hidden" id="p-image-url" />
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="text" id="p-title" required placeholder="Judul Proyek" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+            <input type="text" id="p-category" required placeholder="Kategori (misal: Android, Web App, ERP)" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+          </div>
+          <input type="text" id="p-tech" placeholder="Tech Stack (pisahkan koma: Kotlin, Apps Script, Tailwind)" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+          <textarea id="p-summary" rows="3" required placeholder="Deskripsi masalah, fitur utama, dan dampak proyek..." class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm"></textarea>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="url" id="p-demo" placeholder="Link Live Demo (opsional)" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+            <input type="url" id="p-github" placeholder="Link GitHub (opsional)" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 items-center">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Upload Screenshot Proyek (otomatis simpan ke Drive)</label>
+              <input type="file" id="p-file" accept="image/*" class="text-xs text-slate-300" />
+            </div>
+            <label class="flex items-center gap-2 text-sm cursor-pointer">
+              <input type="checkbox" id="p-featured" class="rounded" /> Tandai sebagai Proyek Unggulan (Featured)
+            </label>
+          </div>
+          <button type="submit" id="p-save-btn" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-amber-400">
+            Simpan Proyek
+          </button>
+        </form>
+
+        <div id="admin-projects-list" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 3: ARTICLES -->
+      <div id="tab-articles" class="admin-panel hidden space-y-6">
+        <form id="article-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg" id="a-form-title">Tulis Artikel Baru</h3>
+            <button type="button" onclick="resetArticleForm()" class="text-xs text-slate-400 hover:text-white">Reset Form</button>
+          </div>
+          <input type="hidden" id="a-id" />
+          <input type="hidden" id="a-thumb-url" />
+          <div class="grid sm:grid-cols-3 gap-4">
+            <input type="text" id="a-title" required placeholder="Judul Artikel" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+            <select id="a-status" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm">
+              <option value="Published">Published (Tampil di Web)</option>
+              <option value="Draft">Draft (Sembunyikan)</option>
+            </select>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 items-center">
+            <input type="text" id="a-category" placeholder="Kategori (misal: Study Case, Tutorial, Build in Public)" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Upload Thumbnail Artikel (ke Drive)</label>
+              <input type="file" id="a-file" accept="image/*" class="text-xs text-slate-300" />
+            </div>
+          </div>
+          <textarea id="a-content" rows="7" required placeholder="Tulis isi artikel atau studi kasus lengkap di sini..." class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm"></textarea>
+          <button type="submit" id="a-save-btn" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-amber-400">
+            Simpan Artikel
+          </button>
+        </form>
+
+        <div id="admin-articles-list" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 4: APPEARANCE (BACKGROUND & WARNA) -->
+      <div id="tab-appearance" class="admin-panel hidden">
+        <form id="appearance-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-5 max-w-2xl">
+          <h3 class="font-bold text-lg">Pengaturan Background & Tema Warna</h3>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Tipe Background Halaman Publik</label>
+            <select id="t-bg-type" onchange="toggleBgInputs()" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm">
+              <option value="solid">Warna Solid</option>
+              <option value="gradient">Gradasi 2 Warna</option>
+              <option value="image">Foto Background (Upload ke Drive)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Warna Utama</label>
+              <input type="color" id="t-bg-color" class="w-full h-11 rounded-lg bg-slate-800 cursor-pointer" />
+            </div>
+            <div id="wrap-bg-color-2">
+              <label class="block text-xs text-slate-400 mb-1">Warna Gradasi 2</label>
+              <input type="color" id="t-bg-color-2" class="w-full h-11 rounded-lg bg-slate-800 cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Warna Aksen (Tombol)</label>
+              <input type="color" id="t-accent" class="w-full h-11 rounded-lg bg-slate-800 cursor-pointer" />
+            </div>
+          </div>
+
+          <div id="wrap-bg-image" class="space-y-2">
+            <label class="block text-xs text-slate-400">Upload Foto Background Baru (otomatis masuk Drive)</label>
+            <input type="file" id="t-bg-file" accept="image/*" class="text-xs text-slate-300" />
+            <input type="url" id="t-bg-url" placeholder="Atau tempel URL foto background langsung" class="w-full px-4 py-2 rounded-xl bg-slate-800 border border-white/10 text-xs" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Mode Kontras Teks</label>
+              <select id="t-text-mode" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm">
+                <option value="dark">Background Gelap (Teks Putih)</option>
+                <option value="light">Background Terang / Pastel (Teks Gelap)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Tingkat Overlay (<span id="overlay-val">65%</span>)</label>
+              <input type="range" id="t-overlay" min="0" max="0.9" step="0.05" oninput="document.getElementById('overlay-val').textContent = Math.round(this.value*100)+'%'" class="w-full mt-2 accent-amber-500" />
+            </div>
+          </div>
+
+          <button type="submit" id="t-save-btn" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-amber-400">
+            Simpan Tampilan
+          </button>
+        </form>
+      </div>
+
+      <!-- TAB 5: PROFILE & CV -->
+      <div id="tab-profile" class="admin-panel hidden space-y-6">
+        <form id="profile-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-lg">Pengaturan Profil, Kontak & CV</h3>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="text" id="pr-name" placeholder="Nama Lengkap" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+            <input type="text" id="pr-role" placeholder="Role / Jabatan Utama" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+          </div>
+          <textarea id="pr-bio" rows="2" placeholder="Bio singkat (Hero Section)" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm"></textarea>
+          <textarea id="pr-about" rows="4" placeholder="Tentang Saya (About Section)" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm"></textarea>
+          <input type="text" id="pr-skills" placeholder="Tech Stack (pisahkan dengan koma)" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="email" id="pr-email" placeholder="Email" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+            <input type="text" id="pr-wa" placeholder="No. WhatsApp (format: 628xxxx)" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+            <input type="url" id="pr-linkedin" placeholder="Link LinkedIn" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+            <input type="url" id="pr-github" placeholder="Link GitHub" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Upload Foto Profil Baru (ke Drive)</label>
+              <input type="file" id="pr-photo-file" accept="image/*" class="text-xs text-slate-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Upload File CV PDF (ke Drive)</label>
+              <input type="file" id="pr-cv-file" accept="application/pdf" class="text-xs text-slate-300" />
+              <input type="url" id="pr-cv-url" placeholder="Atau tempel link CV" class="w-full mt-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-white/10 text-xs" />
+            </div>
+          </div>
+          <button type="submit" id="pr-save-btn" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-amber-400">
+            Simpan Profil
+          </button>
+        </form>
+
+        <!-- Ganti Password -->
+        <form id="pass-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-3 max-w-md">
+          <h3 class="font-bold text-base">Ganti Password Admin</h3>
+          <input type="password" id="new-pass" required minlength="4" placeholder="Password Baru" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
+          <button type="submit" class="bg-slate-700 hover:bg-slate-600 px-5 py-2 rounded-xl text-sm font-semibold">Perbarui Password</button>
+        </form>
+      </div>
+
+      <!-- TAB 6: MESSAGES -->
+      <div id="tab-messages" class="admin-panel hidden space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TEMPEL URL WEB APP APPS SCRIPT KAMU DI BAWAH INI:
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3bKfye0WW4whhrtASZc-tLEn9BKY6ZEOzbapOdknXV4jV6MsvyGqz6eMAgjnkjJG_/exec";
+
+    let publicData = { settings: {}, projects: [], articles: [] };
+    let adminData = { settings: {}, projects: [], articles: [], messages: [] };
+    let activeCategory = 'All';
+
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ==================== HELPER UI & API ====================
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `fixed bottom-5 right-5 z-[100] px-5 py-3 rounded-xl shadow-2xl font-medium text-sm text-white border border-white/15 ${isError ? 'bg-red-600' : 'bg-emerald-600'}`;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    function getAuth() {
+      const raw = sessionStorage.getItem('porto_admin_auth');
+      return raw ? JSON.parse(raw) : null;
+    }
+
+    // Kompres gambar sebelum dikirim ke Apps Script agar upload ke Drive cepat
+    function readImageCompressed(file, maxWidth = 1400, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round(h * maxWidth / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve({ base64: canvas.toDataURL('image/jpeg', quality), mimeType: 'image/jpeg', name: file.name });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readRawFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({ base64: reader.result, mimeType: file.type, name: file.name });
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ==================== THEME & BACKGROUND ENGINE ====================
+    function applyTheme(s) {
+      const root = document.documentElement;
+      const bgEl = document.getElementById('dynamic-bg');
+      const accent = s.accent_color || '#f59e0b';
+      const overlay = s.bg_overlay !== undefined && s.bg_overlay !== '' ? s.bg_overlay : 0.65;
+      const bgType = s.bg_type || 'gradient';
+      const c1 = s.bg_color || '#0f172a';
+      const c2 = s.bg_color_2 || '#1e293b';
+
+      root.style.setProperty('--accent', accent);
+      root.style.setProperty('--bg-overlay', bgType === 'image' ? overlay : 0);
+
+      if (s.text_mode === 'light') {
+        document.body.classList.add('light-mode');
+      } else {
+        document.body.classList.remove('light-mode');
+      }
+
+      if (bgType === 'solid') {
+        bgEl.style.backgroundImage = 'none';
+        bgEl.style.backgroundColor = c1;
+      } else if (bgType === 'image' && s.bg_image_url) {
+        bgEl.style.backgroundColor = c1;
+        bgEl.style.backgroundImage = `url('${s.bg_image_url}')`;
+      } else {
+        bgEl.style.backgroundColor = c1;
+        bgEl.style.backgroundImage = `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`;
+      }
+    }
+
+    // ==================== LOAD PUBLIC DATA ====================
+    async function loadPublicPortfolio() {
+      if (SCRIPT_URL === "TEMPEL_URL_WEB_APP_DISINI") {
+        document.getElementById('global-loader').classList.add('hidden');
+        showToast('Silakan tempel URL Web App Apps Script di variabel SCRIPT_URL', true);
+        return;
+      }
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=getPublicData`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          publicData = json;
+          renderPublic();
+        } else {
+          showToast(json.message || 'Gagal memuat data', true);
+        }
+      } catch (err) {
+        showToast('Gagal terhubung ke server Apps Script', true);
+      } finally {
+        document.getElementById('global-loader').classList.add('hidden');
+      }
+    }
+
+    function renderPublic() {
+      const s = publicData.settings || {};
+      applyTheme(s);
+
+      document.title = `${s.name || 'Portofolio'} — ${s.role || ''}`;
+      document.getElementById('nav-brand').textContent = s.name || 'Portofolio';
+      document.getElementById('footer-name').textContent = s.name || 'Portofolio';
+      document.getElementById('hero-name').textContent = s.name || 'Nama Anda';
+      document.getElementById('hero-role').textContent = s.role || '';
+      document.getElementById('hero-bio').textContent = s.bio || '';
+      document.getElementById('about-text').textContent = s.about || '';
+
+      if (s.profile_photo) document.getElementById('hero-photo').src = s.profile_photo;
+
+      // CV Buttons
+      ['nav-cv-btn', 'hero-cv-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (s.cv_url) { el.href = s.cv_url; el.classList.remove('hidden'); }
+        else el.classList.add('hidden');
+      });
+
+      // Social Links
+      const setLink = (id, url) => {
+        const el = document.getElementById(id);
+        if (url) { el.href = url; el.classList.remove('hidden'); }
+        else el.classList.add('hidden');
+      };
+      setLink('link-github', s.github);
+      setLink('link-linkedin', s.linkedin);
+      setLink('link-whatsapp', s.whatsapp ? `https://wa.me/${String(s.whatsapp).replace(/\D/g, '')}` : '');
+      setLink('link-email', s.email ? `mailto:${s.email}` : '');
+
+      // Skills
+      const skills = String(s.skills || '').split(',').map(x => x.trim()).filter(Boolean);
+      document.getElementById('skills-container').innerHTML = skills.map(sk =>
+        `<span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card">${sk}</span>`
+      ).join('');
+
+      renderProjectFilters();
+      renderProjects();
+      renderArticles();
+    }
+
+    function renderProjectFilters() {
+      const cats = ['All', ...new Set(publicData.projects.map(p => p.category).filter(Boolean))];
+      document.getElementById('project-filters').innerHTML = cats.map(c => `
+        <button onclick="activeCategory='${c}'; renderProjectFilters(); renderProjects();"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${activeCategory === c ? 'accent-bg' : 'glass-card hover:opacity-80'}">
+          ${c}
+        </button>
+      `).join('');
+    }
+
+    function renderProjects() {
+      const list = activeCategory === 'All'
+        ? publicData.projects
+        : publicData.projects.filter(p => p.category === activeCategory);
+
+      const grid = document.getElementById('projects-grid');
+      if (!list.length) {
+        grid.innerHTML = `<p class="text-muted text-sm col-span-full">Belum ada proyek yang ditampilkan.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
+        <div onclick="openProjectDetail('${p.id}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:-translate-y-1 transition flex flex-col">
+          <div class="h-44 bg-black/30 overflow-hidden relative">
+            ${p.image_url
+              ? `<img src="${p.image_url}" alt="${p.title}" class="w-full h-full object-cover" />`
+              : `<div class="w-full h-full flex items-center justify-center text-3xl opacity-30"><i class="fa-solid fa-code"></i></div>`}
+            <span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-black/70 text-white">${p.category || 'Project'}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="font-bold text-lg mb-1">${p.title}</h3>
+            <p class="text-muted text-xs line-clamp-3 mb-4 flex-1">${p.summary}</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${String(p.tech_stack || '').split(',').filter(Boolean).slice(0, 4).map(t =>
+                `<span class="text-[10px] px-2 py-0.5 rounded-md bg-white/10">${t.trim()}</span>`
+              ).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById('articles-grid');
+      if (!publicData.articles.length) {
+        grid.innerHTML = `<p class="text-muted text-sm col-span-full">Belum ada artikel yang dipublikasikan.</p>`;
+        return;
+      }
+      grid.innerHTML = publicData.articles.map(a => `
+        <div onclick="openArticleDetail('${a.id}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:-translate-y-1 transition flex flex-col">
+          <div class="h-40 bg-black/30 overflow-hidden">
+            ${a.thumbnail_url
+              ? `<img src="${a.thumbnail_url}" alt="${a.title}" class="w-full h-full object-cover" />`
+              : `<div class="w-full h-full flex items-center justify-center text-3xl opacity-30"><i class="fa-solid fa-newspaper"></i></div>`}
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between text-[11px] text-muted mb-2">
+              <span class="accent-text font-semibold">${a.category || 'Artikel'}</span>
+              <span>${a.created_at ? new Date(a.created_at).toLocaleDateString('id-ID') : ''}</span>
+            </div>
+            <h3 class="font-bold text-base mb-2">${a.title}</h3>
+            <p class="text-muted text-xs line-clamp-3 flex-1">${a.content}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProjectDetail(id) {
+      const p = publicData.projects.find(x => String(x.id) === String(id));
+      if (!p) return;
+      document.getElementById('detail-content').innerHTML = `
+        ${p.image_url ? `<img src="${p.image_url}" class="w-full max-h-72 object-cover rounded-xl mb-5" />` : ''}
+        <span class="text-xs font-bold uppercase text-amber-400">${p.category}</span>
+        <h3 class="text-2xl font-bold mt-1 mb-3">${p.title}</h3>
+        <p class="text-slate-300 text-sm leading-relaxed whitespace-pre-line mb-5">${p.summary}</p>
+        <div class="flex flex-wrap gap-2 mb-6">
+          ${String(p.tech_stack || '').split(',').filter(Boolean).map(t => `<span class="text-xs px-3 py-1 rounded-lg bg-white/10">${t.trim()}</span>`).join('')}
+        </div>
+        <div class="flex flex-wrap gap-3">
+          ${p.demo_url ? `<a href="${p.demo_url}" target="_blank" class="bg-amber-500 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Live Demo</a>` : ''}
+          ${p.github_url ? `<a href="${p.github_url}" target="_blank" class="bg-slate-800 border border-white/15 px-5 py-2.5 rounded-xl text-sm font-semibold"><i class="fa-brands fa-github mr-1"></i> GitHub</a>` : ''}
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function openArticleDetail(id) {
+      const a = publicData.articles.find(x => String(x.id) === String(id));
+      if (!a) return;
+      document.getElementById('detail-content').innerHTML = `
+        ${a.thumbnail_url ? `<img src="${a.thumbnail_url}" class="w-full max-h-72 object-cover rounded-xl mb-5" />` : ''}
+        <div class="flex items-center gap-3 text-xs text-slate-400 mb-2">
+          <span class="text-amber-400 font-semibold">${a.category || 'Artikel'}</span>
+          <span>•</span>
+          <span>${a.created_at ? new Date(a.created_at).toLocaleDateString('id-ID', { dateStyle: 'long' }) : ''}</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-4">${a.title}</h3>
+        <div class="text-slate-200 text-sm leading-relaxed whitespace-pre-line">${a.content}</div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    // ==================== CONTACT FORM ====================
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('c-submit');
+      btn.disabled = true; btn.textContent = 'Mengirim...';
+      try {
+        const res = await apiPost({
+          action: 'sendMessage',
+          name: document.getElementById('c-name').value,
+          email: document.getElementById('c-email').value,
+          subject: document.getElementById('c-subject').value,
+          message: document.getElementById('c-message').value
+        });
+        if (res.status === 'success') {
+          showToast(res.message);
+          e.target.reset();
+        } else showToast(res.message, true);
+      } catch {
+        showToast('Gagal mengirim pesan', true);
+      } finally {
+        btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> Kirim Pesan';
+      }
+    });
+
+    // ==================== ADMIN AUTH & NAVIGATION ====================
+    function openAdminGate() {
+      if (getAuth()) {
+        openAdminDashboard();
+      } else {
+        document.getElementById('login-modal').classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      const username = document.getElementById('login-user').value.trim();
+      const password = document.getElementById('login-pass').value;
+      btn.disabled = true; btn.textContent = 'Memeriksa...';
+      try {
+        const res = await apiPost({ action: 'login', username, password });
+        if (res.status === 'success') {
+          sessionStorage.setItem('porto_admin_auth', JSON.stringify({ username, password }));
+          adminData = res.data;
+          document.getElementById('login-modal').classList.add('hidden');
+          showAdminUI();
+          showToast('Selamat datang di Dashboard Admin!');
+        } else {
+          showToast(res.message, true);
+        }
+      } catch {
+        showToast('Gagal login ke server', true);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Masuk Dashboard';
+      }
+    });
+
+    async function openAdminDashboard() {
+      const auth = getAuth();
+      if (!auth) return;
+      document.getElementById('global-loader').classList.remove('hidden');
+      try {
+        const res = await apiPost({ action: 'getAdminData', auth });
+        if (res.status === 'success') {
+          adminData = res.data;
+          showAdminUI();
+        } else {
+          sessionStorage.removeItem('porto_admin_auth');
+          document.getElementById('login-modal').classList.remove('hidden');
+        }
+      } finally {
+        document.getElementById('global-loader').classList.add('hidden');
+      }
+    }
+
+    function showAdminUI() {
+      document.getElementById('public-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      renderAdminAll();
+    }
+
+    function exitAdminToPublic() {
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('public-view').classList.remove('hidden');
+      loadPublicPortfolio();
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('porto_admin_auth');
+      exitAdminToPublic();
+      showToast('Anda telah logout');
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.className = 'admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-amber-500 text-slate-950';
+        } else {
+          btn.className = 'admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300';
+        }
+      });
+    }
+
+    // ==================== RENDER ADMIN DATA ====================
+    function renderAdminAll() {
+      const s = adminData.settings || {};
+      document.getElementById('stat-projects').textContent = adminData.projects.length;
+      document.getElementById('stat-articles').textContent = adminData.articles.length;
+      document.getElementById('stat-messages').textContent = adminData.messages.length;
+
+      const unread = adminData.messages.filter(m => String(m.is_read) !== 'TRUE').length;
+      const badge = document.getElementById('unread-badge');
+      badge.textContent = unread;
+      badge.classList.toggle('hidden', unread === 0);
+
+      // Isi Form Appearance
+      document.getElementById('t-bg-type').value = s.bg_type || 'gradient';
+      document.getElementById('t-bg-color').value = s.bg_color || '#0f172a';
+      document.getElementById('t-bg-color-2').value = s.bg_color_2 || '#1e293b';
+      document.getElementById('t-accent').value = s.accent_color || '#f59e0b';
+      document.getElementById('t-bg-url').value = s.bg_image_url || '';
+      document.getElementById('t-text-mode').value = s.text_mode || 'dark';
+      document.getElementById('t-overlay').value = s.bg_overlay || '0.65';
+      document.getElementById('overlay-val').textContent = Math.round((s.bg_overlay || 0.65) * 100) + '%';
+      toggleBgInputs();
+
+      // Isi Form Profil
+      document.getElementById('pr-name').value = s.name || '';
+      document.getElementById('pr-role').value = s.role || '';
+      document.getElementById('pr-bio').value = s.bio || '';
+      document.getElementById('pr-about').value = s.about || '';
+      document.getElementById('pr-skills').value = s.skills || '';
+      document.getElementById('pr-email').value = s.email || '';
+      document.getElementById('pr-wa').value = s.whatsapp || '';
+      document.getElementById('pr-linkedin').value = s.linkedin || '';
+      document.getElementById('pr-github').value = s.github || '';
+      document.getElementById('pr-cv-url').value = s.cv_url || '';
+
+      // List Projects
+      document.getElementById('admin-projects-list').innerHTML = adminData.projects.map(p => `
+        <div class="bg-slate-900 border border-white/10 rounded-xl p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            ${p.image_url ? `<img src="${p.image_url}" class="w-12 h-12 rounded-lg object-cover shrink-0" />` : ''}
+            <div class="min-w-0">
+              <p class="font-bold text-sm truncate">${p.title}</p>
+              <p class="text-xs text-slate-400">${p.category} • ${p.tech_stack}</p>
+            </div>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="editProject('${p.id}')" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs">Edit</button>
+            <button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs">Hapus</button>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-slate-400">Belum ada proyek.</p>';
+
+      // List Articles
+      document.getElementById('admin-articles-list').innerHTML = adminData.articles.map(a => `
+        <div class="bg-slate-900 border border-white/10 rounded-xl p-4 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <p class="font-bold text-sm truncate">${a.title}</p>
+            <p class="text-xs text-slate-400">
+              <span class="${a.status === 'Published' ? 'text-emerald-400' : 'text-amber-400'} font-semibold">${a.status}</span> • ${a.category}
+            </p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="editArticle('${a.id}')" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs">Edit</button>
+            <button onclick="deleteArticle('${a.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs">Hapus</button>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-slate-400">Belum ada artikel.</p>';
+
+      // List Messages
+      document.getElementById('tab-messages').innerHTML = adminData.messages.map(m => `
+        <div class="bg-slate-900 border ${String(m.is_read) === 'TRUE' ? 'border-white/10 opacity-75' : 'border-amber-500/50'} rounded-xl p-5">
+          <div class="flex items-start justify-between gap-4 mb-2">
+            <div>
+              <p class="font-bold text-sm">${m.subject} ${String(m.is_read) !== 'TRUE' ? '<span class="ml-2 text-[10px] px-2 py-0.5 rounded bg-amber-500 text-slate-950">BARU</span>' : ''}</p>
+              <p class="text-xs text-slate-400">${m.name} (${m.email}) • ${m.created_at ? new Date(m.created_at).toLocaleString('id-ID') : ''}</p>
+            </div>
+            <div class="flex gap-2">
+              ${String(m.is_read) !== 'TRUE' ? `<button onclick="markRead('${m.id}')" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs">Tandai Dibaca</button>` : ''}
+              <button onclick="deleteMessage('${m.id}')" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 text-xs">Hapus</button>
+            </div>
+          </div>
+          <p class="text-sm text-slate-200 whitespace-pre-line">${m.message}</p>
+        </div>
+      `).join('') || '<p class="text-xs text-slate-400">Belum ada pesan masuk.</p>';
+    }
+
+    function toggleBgInputs() {
+      const type = document.getElementById('t-bg-type').value;
+      document.getElementById('wrap-bg-color-2').style.display = type === 'gradient' ? 'block' : 'none';
+      document.getElementById('wrap-bg-image').style.display = type === 'image' ? 'block' : 'none';
+    }
+
+    // ==================== CRUD HANDLERS ====================
+    // 1. Projects
+    function resetProjectForm() {
+      document.getElementById('project-form').reset();
+      document.getElementById('p-id').value = '';
+      document.getElementById('p-image-url').value = '';
+      document.getElementById('p-form-title').textContent = 'Tambah Proyek Baru';
+    }
+
+    function editProject(id) {
+      const p = adminData.projects.find(x => String(x.id) === String(id));
+      if (!p) return;
+      document.getElementById('p-id').value = p.id;
+      document.getElementById('p-title').value = p.title;
+      document.getElementById('p-category').value = p.category;
+      document.getElementById('p-tech').value = p.tech_stack;
+      document.getElementById('p-summary').value = p.summary;
+      document.getElementById('p-demo').value = p.demo_url;
+      document.getElementById('p-github').value = p.github_url;
+      document.getElementById('p-image-url').value = p.image_url;
+      document.getElementById('p-featured').checked = String(p.featured) === 'TRUE';
+      document.getElementById('p-form-title').textContent = 'Edit Proyek';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('project-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('p-save-btn');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        const file = document.getElementById('p-file').files[0];
+        const imageFile = file ? await readImageCompressed(file) : null;
+        const res = await apiPost({
+          action: 'saveProject',
+          auth: getAuth(),
+          imageFile,
+          project: {
+            id: document.getElementById('p-id').value,
+            title: document.getElementById('p-title').value,
+            category: document.getElementById('p-category').value,
+            tech_stack: document.getElementById('p-tech').value,
+            summary: document.getElementById('p-summary').value,
+            demo_url: document.getElementById('p-demo').value,
+            github_url: document.getElementById('p-github').value,
+            image_url: document.getElementById('p-image-url').value,
+            featured: document.getElementById('p-featured').checked
+          }
+        });
+        if (res.status === 'success') {
+          adminData = res.data;
+          resetProjectForm();
+          renderAdminAll();
+          showToast(res.message);
+        } else showToast(res.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Simpan Proyek';
+      }
+    });
+
+    async function deleteProject(id) {
+      if (!confirm('Hapus proyek ini?')) return;
+      const res = await apiPost({ action: 'deleteProject', auth: getAuth(), id });
+      if (res.status === 'success') { adminData = res.data; renderAdminAll(); showToast(res.message); }
+    }
+
+    // 2. Articles
+    function resetArticleForm() {
+      document.getElementById('article-form').reset();
+      document.getElementById('a-id').value = '';
+      document.getElementById('a-thumb-url').value = '';
+      document.getElementById('a-form-title').textContent = 'Tulis Artikel Baru';
+    }
+
+    function editArticle(id) {
+      const a = adminData.articles.find(x => String(x.id) === String(id));
+      if (!a) return;
+      document.getElementById('a-id').value = a.id;
+      document.getElementById('a-title').value = a.title;
+      document.getElementById('a-category').value = a.category;
+      document.getElementById('a-status').value = a.status;
+      document.getElementById('a-content').value = a.content;
+      document.getElementById('a-thumb-url').value = a.thumbnail_url;
+      document.getElementById('a-form-title').textContent = 'Edit Artikel';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('article-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('a-save-btn');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        const file = document.getElementById('a-file').files[0];
+        const imageFile = file ? await readImageCompressed(file) : null;
+        const res = await apiPost({
+          action: 'saveArticle',
+          auth: getAuth(),
+          imageFile,
+          article: {
+            id: document.getElementById('a-id').value,
+            title: document.getElementById('a-title').value,
+            category: document.getElementById('a-category').value,
+            status: document.getElementById('a-status').value,
+            content: document.getElementById('a-content').value,
+            thumbnail_url: document.getElementById('a-thumb-url').value
+          }
+        });
+        if (res.status === 'success') {
+          adminData = res.data;
+          resetArticleForm();
+          renderAdminAll();
+          showToast(res.message);
+        } else showToast(res.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Simpan Artikel';
+      }
+    });
+
+    async function deleteArticle(id) {
+      if (!confirm('Hapus artikel ini?')) return;
+      const res = await apiPost({ action: 'deleteArticle', auth: getAuth(), id });
+      if (res.status === 'success') { adminData = res.data; renderAdminAll(); showToast(res.message); }
+    }
+
+    // 3. Appearance (Background & Warna)
+    document.getElementById('appearance-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('t-save-btn');
+      btn.disabled = true; btn.textContent = 'Menyimpan & Upload...';
+      try {
+        const file = document.getElementById('t-bg-file').files[0];
+        const bgImageFile = file ? await readImageCompressed(file, 1920, 0.85) : null;
+        const res = await apiPost({
+          action: 'saveSettings',
+          auth: getAuth(),
+          bgImageFile,
+          settings: {
+            bg_type: document.getElementById('t-bg-type').value,
+            bg_color: document.getElementById('t-bg-color').value,
+            bg_color_2: document.getElementById('t-bg-color-2').value,
+            accent_color: document.getElementById('t-accent').value,
+            bg_image_url: document.getElementById('t-bg-url').value,
+            text_mode: document.getElementById('t-text-mode').value,
+            bg_overlay: document.getElementById('t-overlay').value
+          }
+        });
+        if (res.status === 'success') {
+          adminData.settings = res.settings;
+          document.getElementById('t-bg-file').value = '';
+          renderAdminAll();
+          showToast('Tampilan & Background berhasil diperbarui!');
+        } else showToast(res.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Simpan Tampilan';
+      }
+    });
+
+    // 4. Profile & CV
+    document.getElementById('profile-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('pr-save-btn');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        const pFile = document.getElementById('pr-photo-file').files[0];
+        const cFile = document.getElementById('pr-cv-file').files[0];
+        const profilePhotoFile = pFile ? await readImageCompressed(pFile, 800, 0.85) : null;
+        const cvFile = cFile ? await readRawFile(cFile) : null;
+
+        const res = await apiPost({
+          action: 'saveSettings',
+          auth: getAuth(),
+          profilePhotoFile,
+          cvFile,
+          settings: {
+            name: document.getElementById('pr-name').value,
+            role: document.getElementById('pr-role').value,
+            bio: document.getElementById('pr-bio').value,
+            about: document.getElementById('pr-about').value,
+            skills: document.getElementById('pr-skills').value,
+            email: document.getElementById('pr-email').value,
+            whatsapp: document.getElementById('pr-wa').value,
+            linkedin: document.getElementById('pr-linkedin').value,
+            github: document.getElementById('pr-github').value,
+            cv_url: document.getElementById('pr-cv-url').value
+          }
+        });
+        if (res.status === 'success') {
+          adminData.settings = res.settings;
+          document.getElementById('pr-photo-file').value = '';
+          document.getElementById('pr-cv-file').value = '';
+          renderAdminAll();
+          showToast('Profil & CV berhasil disimpan!');
+        } else showToast(res.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Simpan Profil';
+      }
+    });
+
+    // 5. Change Password
+    document.getElementById('pass-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newPassword = document.getElementById('new-pass').value;
+      const auth = getAuth();
+      const res = await apiPost({ action: 'changePassword', auth, newPassword });
+      if (res.status === 'success') {
+        sessionStorage.setItem('porto_admin_auth', JSON.stringify({ username: auth.username, password: newPassword }));
+        e.target.reset();
+        showToast(res.message);
+      } else showToast(res.message, true);
+    });
+
+    // 6. Messages
+    async function markRead(id) {
+      const res = await apiPost({ action: 'markMessageRead', auth: getAuth(), id });
+      if (res.status === 'success') { adminData = res.data; renderAdminAll(); }
+    }
+
+    async function deleteMessage(id) {
+      if (!confirm('Hapus pesan ini?')) return;
+      const res = await apiPost({ action: 'deleteMessage', auth: getAuth(), id });
+      if (res.status === 'success') { adminData = res.data; renderAdminAll(); showToast('Pesan dihapus'); }
+    }
+
+    // Init
+    loadPublicPortfolio();
+  </script>
+</body>
+</html>
