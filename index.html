@@ -523,7 +523,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxmFrtZx_aS78_1nadt2DqYQluvfYyXLfpy5oiyApKW3JfOVW7VOi2zPKbzZ0P2B2BZ/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxxa3P3CiVfRJwWJpFGIybjjenWfkXo8055hEgKajNeK_FXn2HSzIxvyOwxnA8XLaF/exec";
 
     let publicData = { settings: {}, projects: [], articles: [] };
     let adminData = { settings: {}, projects: [], articles: [], messages: [] };
@@ -545,6 +545,48 @@
       const url = new URL(window.location.origin + window.location.pathname);
       url.searchParams.set(type, id);
       return url.toString();
+    }
+
+    function extractDriveFileId(url) {
+      const str = String(url || '').trim();
+      if (!str) return '';
+      const m1 = str.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1) return m1[1];
+      const m2 = str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m2) return m2[1];
+      return '';
+    }
+
+    function getDirectApkDownloadUrl(url) {
+      const str = String(url || '').trim();
+      if (!str) return '';
+      const fileId = extractDriveFileId(str);
+      if (fileId) {
+        return `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`;
+      }
+      return str;
+    }
+
+    function triggerApkDownload(projectId) {
+      const p = publicData.projects.find(x => String(x.id) === String(projectId));
+      if (!p || !p.apk_url) return;
+
+      const directUrl = getDirectApkDownloadUrl(p.apk_url);
+      const safeTitle = String(p.title || 'app')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'app';
+
+      const a = document.createElement('a');
+      a.href = directUrl;
+      a.download = `${safeTitle}.apk`;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      showToast(`Mengunduh ${p.title}.apk...`);
     }
 
     async function copyTextToClipboard(text, successMsg = 'Link berhasil disalin!') {
@@ -585,7 +627,7 @@
           ${String(p.tech_stack || '').split(',').filter(Boolean).map(t => `<span class="text-xs px-3 py-1 rounded-lg bg-white/10">${t.trim()}</span>`).join('')}
         </div>
         <div class="flex flex-wrap gap-3">
-          ${p.apk_url ? `<a href="${p.apk_url}" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-brands fa-android mr-1.5"></i> Download APK</a>` : ''}
+          ${p.apk_url ? `<button type="button" onclick="triggerApkDownload('${p.id}')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm cursor-pointer"><i class="fa-brands fa-android mr-1.5"></i> Download APK</button>` : ''}
           ${p.demo_url ? `<a href="${p.demo_url}" target="_blank" class="accent-bg font-bold px-5 py-2.5 rounded-xl text-sm hover:opacity-90"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Live Demo</a>` : ''}
           ${p.github_url ? `<a href="${p.github_url}" target="_blank" class="glass-card px-5 py-2.5 rounded-xl text-sm font-semibold hover:opacity-85"><i class="fa-brands fa-github mr-1"></i> GitHub</a>` : ''}
         </div>
