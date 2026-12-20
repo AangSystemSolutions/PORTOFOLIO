@@ -99,7 +99,29 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden px-5 py-3 rounded-xl shadow-2xl font-medium text-sm text-white bg-slate-900 border border-white/15"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-[120] hidden px-5 py-3 rounded-xl shadow-2xl font-medium text-sm text-white bg-slate-900 border border-white/15"></div>
+
+  <!-- ==================== FOCUSED / STANDALONE VIEW (SAAT BUKA LINK SHARE) ==================== -->
+  <div id="focused-view" class="hidden min-h-screen px-4 sm:px-6 py-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="sticky top-4 z-30 glass-card rounded-2xl px-4 sm:px-6 py-3 mb-6 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="focused-label" class="text-xs font-bold uppercase tracking-wider accent-text">Detail</span>
+          <span id="focused-brand" class="text-xs text-muted truncate hidden sm:inline"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyCurrentShareLink()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-share-nodes"></i> Salin Link
+          </button>
+          <button onclick="exitFocusedView()" class="accent-bg px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition">
+            <i class="fa-solid fa-house"></i> Beranda Portofolio
+          </button>
+        </div>
+      </div>
+
+      <article id="focused-content" class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl"></article>
+    </div>
+  </div>
 
   <!-- ==================== PUBLIC PORTFOLIO ==================== -->
   <div id="public-view">
@@ -234,19 +256,17 @@
   <!-- ==================== DETAIL MODAL (PROJECT / ARTICLE) — STICKY HEADER ==================== -->
   <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-slate-900 text-slate-100 border border-white/15 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <!-- Header tetap (sticky) saat isi di-scroll -->
       <div class="shrink-0 flex items-center justify-between px-5 sm:px-7 py-3.5 bg-slate-900/95 border-b border-white/10">
         <span id="detail-modal-label" class="text-xs font-bold uppercase tracking-wider text-amber-400">Detail</span>
         <div class="flex items-center gap-2">
-          <button id="detail-share-btn" onclick="copyCurrentDetailLink()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-share-nodes"></i> Salin Link
+          <button onclick="copyCurrentShareLink()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition" title="Salin link langsung ke halaman ini">
+            <i class="fa-solid fa-share-nodes"></i> Share Link
           </button>
           <button onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-red-500/80 flex items-center justify-center transition" title="Tutup">
             <i class="fa-solid fa-xmark text-base"></i>
           </button>
         </div>
       </div>
-      <!-- Area konten yang bisa di-scroll -->
       <div id="detail-content" class="flex-1 overflow-y-auto p-5 sm:p-8"></div>
     </div>
   </div>
@@ -271,7 +291,6 @@
 
   <!-- ==================== ADMIN DASHBOARD ==================== -->
   <div id="admin-view" class="hidden min-h-screen bg-slate-950 text-slate-100">
-    <!-- Topbar -->
     <div class="sticky top-0 z-30 bg-slate-900 border-b border-white/10 px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="font-bold text-amber-400 flex items-center gap-2">
         <i class="fa-solid fa-sliders"></i> Admin Panel Portofolio
@@ -287,7 +306,6 @@
     </div>
 
     <div class="max-w-6xl mx-auto p-4 sm:p-6">
-      <!-- Admin Navigation Tabs -->
       <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10 pb-4">
         <button onclick="switchAdminTab('overview')" data-tab="overview" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-amber-500 text-slate-950">Ringkasan</button>
         <button onclick="switchAdminTab('projects')" data-tab="projects" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300">Proyek</button>
@@ -299,7 +317,6 @@
         </button>
       </div>
 
-      <!-- TAB 1: OVERVIEW -->
       <div id="tab-overview" class="admin-panel grid sm:grid-cols-3 gap-4">
         <div class="bg-slate-900 border border-white/10 rounded-2xl p-6">
           <p class="text-xs text-slate-400">Total Proyek</p>
@@ -315,7 +332,6 @@
         </div>
       </div>
 
-      <!-- TAB 2: PROJECTS -->
       <div id="tab-projects" class="admin-panel hidden space-y-6">
         <form id="project-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between">
@@ -335,7 +351,6 @@
             <input type="url" id="p-github" placeholder="Link GitHub (opsional)" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
           </div>
 
-          <!-- Upload APK Android -->
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
             <p class="text-sm font-bold text-emerald-400">
               <i class="fa-brands fa-android mr-1.5"></i> File Aplikasi Android (.apk) — Opsional
@@ -346,11 +361,10 @@
                 <input type="file" id="p-apk-file" accept=".apk,application/vnd.android.package-archive" class="text-xs text-slate-300" />
               </div>
               <div>
-                <label class="block text-xs text-slate-300 mb-1">Atau tempel link download APK (Google Drive / MediaFire)</label>
+                <label class="block text-xs text-slate-300 mb-1">Atau tempel link download APK</label>
                 <input type="url" id="p-apk-url" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-white/10 text-xs" />
               </div>
             </div>
-            <p class="text-[11px] text-slate-400">Tips: Untuk file APK ukuran kecil (&lt; 25 MB) bisa upload langsung. Jika di atas 25 MB, upload manual ke Drive lalu tempel link-nya di sebelah kanan.</p>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4 items-center">
@@ -366,11 +380,9 @@
             Simpan Proyek
           </button>
         </form>
-
         <div id="admin-projects-list" class="space-y-3"></div>
       </div>
 
-      <!-- TAB 3: ARTICLES -->
       <div id="tab-articles" class="admin-panel hidden space-y-6">
         <form id="article-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between">
@@ -380,7 +392,6 @@
           <input type="hidden" id="a-id" />
           <input type="hidden" id="a-thumb-url" />
 
-          <!-- Upload File Word (.docx) -->
           <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
@@ -407,7 +418,7 @@
           <div class="grid sm:grid-cols-2 gap-4 items-center">
             <input type="text" id="a-category" placeholder="Kategori (misal: Study Case, Tutorial, Build in Public)" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
             <div>
-              <label class="block text-xs text-slate-400 mb-1">Upload Thumbnail Artikel (opsional, otomatis dari Word jika kosong)</label>
+              <label class="block text-xs text-slate-400 mb-1">Upload Thumbnail Artikel (opsional)</label>
               <input type="file" id="a-file" accept="image/*" class="text-xs text-slate-300" />
             </div>
           </div>
@@ -416,15 +427,12 @@
             Simpan Artikel
           </button>
         </form>
-
         <div id="admin-articles-list" class="space-y-3"></div>
       </div>
 
-      <!-- TAB 4: APPEARANCE (BACKGROUND & WARNA) -->
       <div id="tab-appearance" class="admin-panel hidden">
         <form id="appearance-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-5 max-w-2xl">
           <h3 class="font-bold text-lg">Pengaturan Background & Tema Warna</h3>
-
           <div>
             <label class="block text-xs text-slate-400 mb-1">Tipe Background Halaman Publik</label>
             <select id="t-bg-type" onchange="toggleBgInputs()" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm">
@@ -433,7 +441,6 @@
               <option value="image">Foto Background (Upload ke Drive)</option>
             </select>
           </div>
-
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
             <div>
               <label class="block text-xs text-slate-400 mb-1">Warna Utama</label>
@@ -448,13 +455,11 @@
               <input type="color" id="t-accent" class="w-full h-11 rounded-lg bg-slate-800 cursor-pointer" />
             </div>
           </div>
-
           <div id="wrap-bg-image" class="space-y-2">
             <label class="block text-xs text-slate-400">Upload Foto Background Baru (otomatis masuk Drive)</label>
             <input type="file" id="t-bg-file" accept="image/*" class="text-xs text-slate-300" />
             <input type="url" id="t-bg-url" placeholder="Atau tempel URL foto background langsung" class="w-full px-4 py-2 rounded-xl bg-slate-800 border border-white/10 text-xs" />
           </div>
-
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs text-slate-400 mb-1">Mode Kontras Teks</label>
@@ -468,14 +473,12 @@
               <input type="range" id="t-overlay" min="0" max="0.9" step="0.05" oninput="document.getElementById('overlay-val').textContent = Math.round(this.value*100)+'%'" class="w-full mt-2 accent-amber-500" />
             </div>
           </div>
-
           <button type="submit" id="t-save-btn" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-amber-400">
             Simpan Tampilan
           </button>
         </form>
       </div>
 
-      <!-- TAB 5: PROFILE & CV -->
       <div id="tab-profile" class="admin-panel hidden space-y-6">
         <form id="profile-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-4">
           <h3 class="font-bold text-lg">Pengaturan Profil, Kontak & CV</h3>
@@ -508,7 +511,6 @@
           </button>
         </form>
 
-        <!-- Ganti Password -->
         <form id="pass-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-3 max-w-md">
           <h3 class="font-bold text-base">Ganti Password Admin</h3>
           <input type="password" id="new-pass" required minlength="4" placeholder="Password Baru" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
@@ -516,37 +518,31 @@
         </form>
       </div>
 
-      <!-- TAB 6: MESSAGES -->
       <div id="tab-messages" class="admin-panel hidden space-y-3"></div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // TEMPEL URL WEB APP APPS SCRIPT KAMU DI BAWAH INI:
-    // =========================================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxmFrtZx_aS78_1nadt2DqYQluvfYyXLfpy5oiyApKW3JfOVW7VOi2zPKbzZ0P2B2BZ/exec";
 
     let publicData = { settings: {}, projects: [], articles: [] };
     let adminData = { settings: {}, projects: [], articles: [], messages: [] };
     let activeCategory = 'All';
     let currentShareUrl = '';
+    let isFocusedMode = false;
 
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
-    // ==================== HELPER UI, SHARE LINK & API ====================
     function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       t.textContent = msg;
-      t.className = `fixed bottom-5 right-5 z-[100] px-5 py-3 rounded-xl shadow-2xl font-medium text-sm text-white border border-white/15 ${isError ? 'bg-red-600' : 'bg-emerald-600'}`;
+      t.className = `fixed bottom-5 right-5 z-[120] px-5 py-3 rounded-xl shadow-2xl font-medium text-sm text-white border border-white/15 ${isError ? 'bg-red-600' : 'bg-emerald-600'}`;
       t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 3200);
     }
 
     function buildShareUrl(type, id) {
-      const url = new URL(window.location.href);
-      url.search = '';
-      url.hash = '';
+      const url = new URL(window.location.origin + window.location.pathname);
       url.searchParams.set(type, id);
       return url.toString();
     }
@@ -566,29 +562,89 @@
       }
     }
 
-    function copyCurrentDetailLink() {
-      if (currentShareUrl) copyTextToClipboard(currentShareUrl, 'Link halaman berhasil disalin!');
+    function copyCurrentShareLink() {
+      if (currentShareUrl) copyTextToClipboard(currentShareUrl, 'Link siap dibagikan (langsung buka halaman ini)!');
     }
 
-    function updateUrlQuery(type, id) {
+    function setQueryParam(type, id) {
       const url = new URL(window.location.href);
-      if (type && id) {
-        url.searchParams.delete('project');
-        url.searchParams.delete('article');
-        url.searchParams.set(type, id);
-      } else {
-        url.searchParams.delete('project');
-        url.searchParams.delete('article');
-      }
+      url.hash = '';
+      url.searchParams.delete('project');
+      url.searchParams.delete('article');
+      if (type && id) url.searchParams.set(type, id);
       window.history.replaceState({}, '', url.toString());
+    }
+
+    function buildProjectHtml(p) {
+      return `
+        ${p.image_url ? `<img src="${p.image_url}" class="w-full max-h-80 object-cover rounded-2xl mb-6" />` : ''}
+        <span class="text-xs font-bold uppercase accent-text">${p.category || 'Project'}</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-3">${p.title}</h2>
+        <p class="text-muted text-sm sm:text-base leading-relaxed whitespace-pre-line mb-6">${p.summary}</p>
+        <div class="flex flex-wrap gap-2 mb-6">
+          ${String(p.tech_stack || '').split(',').filter(Boolean).map(t => `<span class="text-xs px-3 py-1 rounded-lg bg-white/10">${t.trim()}</span>`).join('')}
+        </div>
+        <div class="flex flex-wrap gap-3">
+          ${p.apk_url ? `<a href="${p.apk_url}" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-brands fa-android mr-1.5"></i> Download APK</a>` : ''}
+          ${p.demo_url ? `<a href="${p.demo_url}" target="_blank" class="accent-bg font-bold px-5 py-2.5 rounded-xl text-sm hover:opacity-90"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Live Demo</a>` : ''}
+          ${p.github_url ? `<a href="${p.github_url}" target="_blank" class="glass-card px-5 py-2.5 rounded-xl text-sm font-semibold hover:opacity-85"><i class="fa-brands fa-github mr-1"></i> GitHub</a>` : ''}
+        </div>
+      `;
+    }
+
+    function buildArticleHtml(a) {
+      const isHtml = /<[a-z][\s\S]*>/i.test(a.content || '');
+      return `
+        ${a.thumbnail_url ? `<img src="${a.thumbnail_url}" class="w-full max-h-80 object-cover rounded-2xl mb-6" />` : ''}
+        <div class="flex items-center gap-3 text-xs text-muted mb-2">
+          <span class="accent-text font-semibold">${a.category || 'Artikel'}</span>
+          <span>•</span>
+          <span>${a.created_at ? new Date(a.created_at).toLocaleDateString('id-ID', { dateStyle: 'long' }) : ''}</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-5">${a.title}</h2>
+        <div class="article-body text-sm sm:text-base ${isHtml ? '' : 'whitespace-pre-line'}">${a.content}</div>
+      `;
+    }
+
+    function openFocusedView(type, item) {
+      isFocusedMode = true;
+      currentShareUrl = buildShareUrl(type, item.id);
+      setQueryParam(type, item.id);
+
+      const brand = (publicData.settings && publicData.settings.name) ? `• ${publicData.settings.name}` : '';
+      document.getElementById('focused-label').textContent = type === 'project' ? `Proyek • ${item.category || 'Detail'}` : `Artikel • ${item.category || 'Baca'}`;
+      document.getElementById('focused-brand').textContent = brand;
+      document.getElementById('focused-content').innerHTML = type === 'project' ? buildProjectHtml(item) : buildArticleHtml(item);
+
+      document.getElementById('detail-modal').classList.add('hidden');
+      document.getElementById('public-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('focused-view').classList.remove('hidden');
+      document.body.style.overflow = '';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function exitFocusedView() {
+      isFocusedMode = false;
+      currentShareUrl = '';
+      setQueryParam(null, null);
+      document.getElementById('focused-view').classList.add('hidden');
+      document.getElementById('public-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function checkDeepLinkOnLoad() {
       const params = new URLSearchParams(window.location.search);
       const pid = params.get('project');
       const aid = params.get('article');
-      if (pid) openProjectDetail(pid);
-      else if (aid) openArticleDetail(aid);
+      if (pid) {
+        const p = publicData.projects.find(x => String(x.id) === String(pid));
+        if (p) { openFocusedView('project', p); return; }
+      }
+      if (aid) {
+        const a = publicData.articles.find(x => String(x.id) === String(aid));
+        if (a) { openFocusedView('article', a); return; }
+      }
     }
 
     async function apiPost(payload) {
@@ -641,7 +697,6 @@
       });
     }
 
-    // ==================== THEME & BACKGROUND ENGINE ====================
     function applyTheme(s) {
       const root = document.documentElement;
       const bgEl = document.getElementById('dynamic-bg');
@@ -654,11 +709,8 @@
       root.style.setProperty('--accent', accent);
       root.style.setProperty('--bg-overlay', bgType === 'image' ? overlay : 0);
 
-      if (s.text_mode === 'light') {
-        document.body.classList.add('light-mode');
-      } else {
-        document.body.classList.remove('light-mode');
-      }
+      if (s.text_mode === 'light') document.body.classList.add('light-mode');
+      else document.body.classList.remove('light-mode');
 
       if (bgType === 'solid') {
         bgEl.style.backgroundImage = 'none';
@@ -672,13 +724,7 @@
       }
     }
 
-    // ==================== LOAD PUBLIC DATA ====================
     async function loadPublicPortfolio() {
-      if (SCRIPT_URL === "TEMPEL_URL_WEB_APP_DISINI") {
-        document.getElementById('global-loader').classList.add('hidden');
-        showToast('Silakan tempel URL Web App Apps Script di variabel SCRIPT_URL', true);
-        return;
-      }
       try {
         const res = await fetch(`${SCRIPT_URL}?action=getPublicData`);
         const json = await res.json();
@@ -689,7 +735,7 @@
         } else {
           showToast(json.message || 'Gagal memuat data', true);
         }
-      } catch (err) {
+      } catch {
         showToast('Gagal terhubung ke server Apps Script', true);
       } finally {
         document.getElementById('global-loader').classList.add('hidden');
@@ -808,24 +854,10 @@
       const p = publicData.projects.find(x => String(x.id) === String(id));
       if (!p) return;
       currentShareUrl = buildShareUrl('project', p.id);
-      updateUrlQuery('project', p.id);
+      setQueryParam('project', p.id);
       document.getElementById('detail-modal-label').textContent = `Proyek • ${p.category || 'Detail'}`;
-      document.getElementById('detail-content').innerHTML = `
-        ${p.image_url ? `<img src="${p.image_url}" class="w-full max-h-72 object-cover rounded-xl mb-5" />` : ''}
-        <span class="text-xs font-bold uppercase text-amber-400">${p.category}</span>
-        <h3 class="text-2xl font-bold mt-1 mb-3">${p.title}</h3>
-        <p class="text-slate-300 text-sm leading-relaxed whitespace-pre-line mb-5">${p.summary}</p>
-        <div class="flex flex-wrap gap-2 mb-6">
-          ${String(p.tech_stack || '').split(',').filter(Boolean).map(t => `<span class="text-xs px-3 py-1 rounded-lg bg-white/10">${t.trim()}</span>`).join('')}
-        </div>
-        <div class="flex flex-wrap gap-3">
-          ${p.apk_url ? `<a href="${p.apk_url}" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-brands fa-android mr-1.5"></i> Download APK</a>` : ''}
-          ${p.demo_url ? `<a href="${p.demo_url}" target="_blank" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Live Demo</a>` : ''}
-          ${p.github_url ? `<a href="${p.github_url}" target="_blank" class="bg-slate-800 hover:bg-slate-700 border border-white/15 px-5 py-2.5 rounded-xl text-sm font-semibold"><i class="fa-brands fa-github mr-1"></i> GitHub</a>` : ''}
-        </div>
-      `;
-      const contentEl = document.getElementById('detail-content');
-      contentEl.scrollTop = 0;
+      document.getElementById('detail-content').innerHTML = buildProjectHtml(p);
+      document.getElementById('detail-content').scrollTop = 0;
       document.getElementById('detail-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -834,21 +866,10 @@
       const a = publicData.articles.find(x => String(x.id) === String(id));
       if (!a) return;
       currentShareUrl = buildShareUrl('article', a.id);
-      updateUrlQuery('article', a.id);
+      setQueryParam('article', a.id);
       document.getElementById('detail-modal-label').textContent = `Artikel • ${a.category || 'Baca'}`;
-      const isHtml = /<[a-z][\s\S]*>/i.test(a.content || '');
-      document.getElementById('detail-content').innerHTML = `
-        ${a.thumbnail_url ? `<img src="${a.thumbnail_url}" class="w-full max-h-72 object-cover rounded-xl mb-5" />` : ''}
-        <div class="flex items-center gap-3 text-xs text-slate-400 mb-2">
-          <span class="text-amber-400 font-semibold">${a.category || 'Artikel'}</span>
-          <span>•</span>
-          <span>${a.created_at ? new Date(a.created_at).toLocaleDateString('id-ID', { dateStyle: 'long' }) : ''}</span>
-        </div>
-        <h3 class="text-2xl font-bold mb-4">${a.title}</h3>
-        <div class="article-body text-slate-200 text-sm ${isHtml ? '' : 'whitespace-pre-line'}">${a.content}</div>
-      `;
-      const contentEl = document.getElementById('detail-content');
-      contentEl.scrollTop = 0;
+      document.getElementById('detail-content').innerHTML = buildArticleHtml(a);
+      document.getElementById('detail-content').scrollTop = 0;
       document.getElementById('detail-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -856,11 +877,12 @@
     function closeDetailModal() {
       document.getElementById('detail-modal').classList.add('hidden');
       document.body.style.overflow = '';
-      currentShareUrl = '';
-      updateUrlQuery(null, null);
+      if (!isFocusedMode) {
+        currentShareUrl = '';
+        setQueryParam(null, null);
+      }
     }
 
-    // ==================== CONTACT FORM ====================
     document.getElementById('contact-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('c-submit');
@@ -873,10 +895,8 @@
           subject: document.getElementById('c-subject').value,
           message: document.getElementById('c-message').value
         });
-        if (res.status === 'success') {
-          showToast(res.message);
-          e.target.reset();
-        } else showToast(res.message, true);
+        if (res.status === 'success') { showToast(res.message); e.target.reset(); }
+        else showToast(res.message, true);
       } catch {
         showToast('Gagal mengirim pesan', true);
       } finally {
@@ -884,13 +904,9 @@
       }
     });
 
-    // ==================== ADMIN AUTH & NAVIGATION ====================
     function openAdminGate() {
-      if (getAuth()) {
-        openAdminDashboard();
-      } else {
-        document.getElementById('login-modal').classList.remove('hidden');
-      }
+      if (getAuth()) openAdminDashboard();
+      else document.getElementById('login-modal').classList.remove('hidden');
     }
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
@@ -907,9 +923,7 @@
           document.getElementById('login-modal').classList.add('hidden');
           showAdminUI();
           showToast('Selamat datang di Dashboard Admin!');
-        } else {
-          showToast(res.message, true);
-        }
+        } else showToast(res.message, true);
       } catch {
         showToast('Gagal login ke server', true);
       } finally {
@@ -923,19 +937,15 @@
       document.getElementById('global-loader').classList.remove('hidden');
       try {
         const res = await apiPost({ action: 'getAdminData', auth });
-        if (res.status === 'success') {
-          adminData = res.data;
-          showAdminUI();
-        } else {
-          sessionStorage.removeItem('porto_admin_auth');
-          document.getElementById('login-modal').classList.remove('hidden');
-        }
+        if (res.status === 'success') { adminData = res.data; showAdminUI(); }
+        else { sessionStorage.removeItem('porto_admin_auth'); document.getElementById('login-modal').classList.remove('hidden'); }
       } finally {
         document.getElementById('global-loader').classList.add('hidden');
       }
     }
 
     function showAdminUI() {
+      document.getElementById('focused-view').classList.add('hidden');
       document.getElementById('public-view').classList.add('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
       renderAdminAll();
@@ -957,15 +967,12 @@
       document.querySelectorAll('.admin-panel').forEach(el => el.classList.add('hidden'));
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
       document.querySelectorAll('.admin-tab').forEach(btn => {
-        if (btn.dataset.tab === tab) {
-          btn.className = 'admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-amber-500 text-slate-950';
-        } else {
-          btn.className = 'admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300';
-        }
+        btn.className = btn.dataset.tab === tab
+          ? 'admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-amber-500 text-slate-950'
+          : 'admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300';
       });
     }
 
-    // ==================== RENDER ADMIN DATA ====================
     function renderAdminAll() {
       const s = adminData.settings || {};
       document.getElementById('stat-projects').textContent = adminData.projects.length;
@@ -1054,8 +1061,6 @@
       document.getElementById('wrap-bg-image').style.display = type === 'image' ? 'block' : 'none';
     }
 
-    // ==================== CRUD HANDLERS ====================
-    // 1. Projects
     function resetProjectForm() {
       document.getElementById('project-form').reset();
       document.getElementById('p-id').value = '';
@@ -1109,14 +1114,10 @@
             featured: document.getElementById('p-featured').checked
           }
         });
-        if (res.status === 'success') {
-          adminData = res.data;
-          resetProjectForm();
-          renderAdminAll();
-          showToast(res.message);
-        } else showToast(res.message, true);
-      } catch (err) {
-        showToast('Gagal menyimpan proyek. Jika file APK terlalu besar, upload manual ke Drive lalu tempel link-nya.', true);
+        if (res.status === 'success') { adminData = res.data; resetProjectForm(); renderAdminAll(); showToast(res.message); }
+        else showToast(res.message, true);
+      } catch {
+        showToast('Gagal menyimpan proyek. Jika APK besar, upload ke Drive lalu tempel link-nya.', true);
       } finally {
         btn.disabled = false; btn.textContent = 'Simpan Proyek';
       }
@@ -1128,7 +1129,6 @@
       if (res.status === 'success') { adminData = res.data; renderAdminAll(); showToast(res.message); }
     }
 
-    // 2. Articles + Import Word (.docx)
     function resetArticleForm() {
       document.getElementById('article-form').reset();
       document.getElementById('a-id').value = '';
@@ -1140,7 +1140,6 @@
     async function handleWordUpload(input) {
       const file = input.files[0];
       if (!file) return;
-
       const statusEl = document.getElementById('word-status');
       const saveBtn = document.getElementById('a-save-btn');
       statusEl.classList.remove('hidden');
@@ -1166,7 +1165,6 @@
                 mimeType: image.contentType,
                 fileName: `word_${Date.now()}_${imgCount}.jpg`
               });
-
               if (uploadRes.status === 'success') {
                 if (!firstImageUrl) firstImageUrl = uploadRes.url;
                 return { src: uploadRes.url };
@@ -1177,21 +1175,14 @@
         );
 
         document.getElementById('a-content').value = result.value;
-
         const titleInput = document.getElementById('a-title');
-        if (!titleInput.value.trim()) {
-          titleInput.value = file.name.replace(/\.docx$/i, '').replace(/[-_]/g, ' ');
-        }
-
+        if (!titleInput.value.trim()) titleInput.value = file.name.replace(/\.docx$/i, '').replace(/[-_]/g, ' ');
         const thumbInput = document.getElementById('a-thumb-url');
-        if (!thumbInput.value && firstImageUrl) {
-          thumbInput.value = firstImageUrl;
-        }
-
-        statusEl.textContent = `Selesai! File Word berhasil diubah ke format web (${imgCount} foto tersimpan di Drive). Klik "Simpan Artikel" untuk publish.`;
+        if (!thumbInput.value && firstImageUrl) thumbInput.value = firstImageUrl;
+        statusEl.textContent = `Selesai! (${imgCount} foto tersimpan di Drive). Klik "Simpan Artikel" untuk publish.`;
         showToast('File Word berhasil diimpor!');
-      } catch (err) {
-        statusEl.textContent = 'Gagal memproses file Word. Pastikan formatnya .docx (bukan .doc lama).';
+      } catch {
+        statusEl.textContent = 'Gagal memproses file Word. Pastikan formatnya .docx.';
         showToast('Gagal impor file Word', true);
       } finally {
         saveBtn.disabled = false;
@@ -1232,12 +1223,8 @@
             thumbnail_url: document.getElementById('a-thumb-url').value
           }
         });
-        if (res.status === 'success') {
-          adminData = res.data;
-          resetArticleForm();
-          renderAdminAll();
-          showToast(res.message);
-        } else showToast(res.message, true);
+        if (res.status === 'success') { adminData = res.data; resetArticleForm(); renderAdminAll(); showToast(res.message); }
+        else showToast(res.message, true);
       } finally {
         btn.disabled = false; btn.textContent = 'Simpan Artikel';
       }
@@ -1249,7 +1236,6 @@
       if (res.status === 'success') { adminData = res.data; renderAdminAll(); showToast(res.message); }
     }
 
-    // 3. Appearance (Background & Warna)
     document.getElementById('appearance-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('t-save-btn');
@@ -1271,18 +1257,13 @@
             bg_overlay: document.getElementById('t-overlay').value
           }
         });
-        if (res.status === 'success') {
-          adminData.settings = res.settings;
-          document.getElementById('t-bg-file').value = '';
-          renderAdminAll();
-          showToast('Tampilan & Background berhasil diperbarui!');
-        } else showToast(res.message, true);
+        if (res.status === 'success') { adminData.settings = res.settings; document.getElementById('t-bg-file').value = ''; renderAdminAll(); showToast('Tampilan & Background berhasil diperbarui!'); }
+        else showToast(res.message, true);
       } finally {
         btn.disabled = false; btn.textContent = 'Simpan Tampilan';
       }
     });
 
-    // 4. Profile & CV
     document.getElementById('profile-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('pr-save-btn');
@@ -1311,19 +1292,13 @@
             cv_url: document.getElementById('pr-cv-url').value
           }
         });
-        if (res.status === 'success') {
-          adminData.settings = res.settings;
-          document.getElementById('pr-photo-file').value = '';
-          document.getElementById('pr-cv-file').value = '';
-          renderAdminAll();
-          showToast('Profil & CV berhasil disimpan!');
-        } else showToast(res.message, true);
+        if (res.status === 'success') { adminData.settings = res.settings; document.getElementById('pr-photo-file').value = ''; document.getElementById('pr-cv-file').value = ''; renderAdminAll(); showToast('Profil & CV berhasil disimpan!'); }
+        else showToast(res.message, true);
       } finally {
         btn.disabled = false; btn.textContent = 'Simpan Profil';
       }
     });
 
-    // 5. Change Password
     document.getElementById('pass-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const newPassword = document.getElementById('new-pass').value;
@@ -1336,7 +1311,6 @@
       } else showToast(res.message, true);
     });
 
-    // 6. Messages
     async function markRead(id) {
       const res = await apiPost({ action: 'markMessageRead', auth: getAuth(), id });
       if (res.status === 'success') { adminData = res.data; renderAdminAll(); }
@@ -1348,7 +1322,6 @@
       if (res.status === 'success') { adminData = res.data; renderAdminAll(); showToast('Pesan dihapus'); }
     }
 
-    // Init
     loadPublicPortfolio();
   </script>
 </body>
