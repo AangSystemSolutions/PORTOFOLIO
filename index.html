@@ -182,7 +182,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <h2 class="text-2xl sm:text-3xl font-bold">Proyek <span class="accent-text">Unggulan</span></h2>
-            <p class="text-muted text-sm mt-1">Klik proyek untuk melihat detail fitur, teknologi, dan tautan demo.</p>
+            <p class="text-muted text-sm mt-1">Klik proyek untuk melihat detail fitur, teknologi, tautan demo, dan unduhan APK.</p>
           </div>
           <div id="project-filters" class="flex flex-wrap gap-2"></div>
         </div>
@@ -231,13 +231,23 @@
     </footer>
   </div>
 
-  <!-- ==================== DETAIL MODAL (PROJECT / ARTICLE) ==================== -->
-  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 text-slate-100 border border-white/15 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
-      <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div id="detail-content"></div>
+  <!-- ==================== DETAIL MODAL (PROJECT / ARTICLE) — STICKY HEADER ==================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-slate-900 text-slate-100 border border-white/15 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Header tetap (sticky) saat isi di-scroll -->
+      <div class="shrink-0 flex items-center justify-between px-5 sm:px-7 py-3.5 bg-slate-900/95 border-b border-white/10">
+        <span id="detail-modal-label" class="text-xs font-bold uppercase tracking-wider text-amber-400">Detail</span>
+        <div class="flex items-center gap-2">
+          <button id="detail-share-btn" onclick="copyCurrentDetailLink()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-share-nodes"></i> Salin Link
+          </button>
+          <button onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-red-500/80 flex items-center justify-center transition" title="Tutup">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Area konten yang bisa di-scroll -->
+      <div id="detail-content" class="flex-1 overflow-y-auto p-5 sm:p-8"></div>
     </div>
   </div>
 
@@ -324,6 +334,25 @@
             <input type="url" id="p-demo" placeholder="Link Live Demo (opsional)" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
             <input type="url" id="p-github" placeholder="Link GitHub (opsional)" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm" />
           </div>
+
+          <!-- Upload APK Android -->
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+            <p class="text-sm font-bold text-emerald-400">
+              <i class="fa-brands fa-android mr-1.5"></i> File Aplikasi Android (.apk) — Opsional
+            </p>
+            <div class="grid sm:grid-cols-2 gap-3 items-center">
+              <div>
+                <label class="block text-xs text-slate-300 mb-1">Upload File .apk langsung ke Google Drive</label>
+                <input type="file" id="p-apk-file" accept=".apk,application/vnd.android.package-archive" class="text-xs text-slate-300" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-300 mb-1">Atau tempel link download APK (Google Drive / MediaFire)</label>
+                <input type="url" id="p-apk-url" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-white/10 text-xs" />
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400">Tips: Untuk file APK ukuran kecil (&lt; 25 MB) bisa upload langsung. Jika di atas 25 MB, upload manual ke Drive lalu tempel link-nya di sebelah kanan.</p>
+          </div>
+
           <div class="grid sm:grid-cols-2 gap-4 items-center">
             <div>
               <label class="block text-xs text-slate-400 mb-1">Upload Screenshot Proyek (otomatis simpan ke Drive)</label>
@@ -496,21 +525,70 @@
     // =========================================================================
     // TEMPEL URL WEB APP APPS SCRIPT KAMU DI BAWAH INI:
     // =========================================================================
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz79mDCokqL90z6HvmO8Sx5QD5i4R3b3wxRpOaFEF72ttHinlP06ohHiUIqpoW3j3rJ/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxmFrtZx_aS78_1nadt2DqYQluvfYyXLfpy5oiyApKW3JfOVW7VOi2zPKbzZ0P2B2BZ/exec";
 
     let publicData = { settings: {}, projects: [], articles: [] };
     let adminData = { settings: {}, projects: [], articles: [], messages: [] };
     let activeCategory = 'All';
+    let currentShareUrl = '';
 
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
-    // ==================== HELPER UI & API ====================
+    // ==================== HELPER UI, SHARE LINK & API ====================
     function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.className = `fixed bottom-5 right-5 z-[100] px-5 py-3 rounded-xl shadow-2xl font-medium text-sm text-white border border-white/15 ${isError ? 'bg-red-600' : 'bg-emerald-600'}`;
       t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function buildShareUrl(type, id) {
+      const url = new URL(window.location.href);
+      url.search = '';
+      url.hash = '';
+      url.searchParams.set(type, id);
+      return url.toString();
+    }
+
+    async function copyTextToClipboard(text, successMsg = 'Link berhasil disalin!') {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch {
+        const tmp = document.createElement('textarea');
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast(successMsg);
+      }
+    }
+
+    function copyCurrentDetailLink() {
+      if (currentShareUrl) copyTextToClipboard(currentShareUrl, 'Link halaman berhasil disalin!');
+    }
+
+    function updateUrlQuery(type, id) {
+      const url = new URL(window.location.href);
+      if (type && id) {
+        url.searchParams.delete('project');
+        url.searchParams.delete('article');
+        url.searchParams.set(type, id);
+      } else {
+        url.searchParams.delete('project');
+        url.searchParams.delete('article');
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function checkDeepLinkOnLoad() {
+      const params = new URLSearchParams(window.location.search);
+      const pid = params.get('project');
+      const aid = params.get('article');
+      if (pid) openProjectDetail(pid);
+      else if (aid) openArticleDetail(aid);
     }
 
     async function apiPost(payload) {
@@ -607,6 +685,7 @@
         if (json.status === 'success') {
           publicData = json;
           renderPublic();
+          checkDeepLinkOnLoad();
         } else {
           showToast(json.message || 'Gagal memuat data', true);
         }
@@ -685,6 +764,7 @@
               ? `<img src="${p.image_url}" alt="${p.title}" class="w-full h-full object-cover" />`
               : `<div class="w-full h-full flex items-center justify-center text-3xl opacity-30"><i class="fa-solid fa-code"></i></div>`}
             <span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-black/70 text-white">${p.category || 'Project'}</span>
+            ${p.apk_url ? `<span class="absolute top-3 right-3 text-[10px] font-bold px-2 py-1 rounded-lg bg-emerald-600/90 text-white"><i class="fa-brands fa-android mr-1"></i>APK</span>` : ''}
           </div>
           <div class="p-5 flex-1 flex flex-col">
             <h3 class="font-bold text-lg mb-1">${p.title}</h3>
@@ -727,6 +807,9 @@
     function openProjectDetail(id) {
       const p = publicData.projects.find(x => String(x.id) === String(id));
       if (!p) return;
+      currentShareUrl = buildShareUrl('project', p.id);
+      updateUrlQuery('project', p.id);
+      document.getElementById('detail-modal-label').textContent = `Proyek • ${p.category || 'Detail'}`;
       document.getElementById('detail-content').innerHTML = `
         ${p.image_url ? `<img src="${p.image_url}" class="w-full max-h-72 object-cover rounded-xl mb-5" />` : ''}
         <span class="text-xs font-bold uppercase text-amber-400">${p.category}</span>
@@ -736,16 +819,23 @@
           ${String(p.tech_stack || '').split(',').filter(Boolean).map(t => `<span class="text-xs px-3 py-1 rounded-lg bg-white/10">${t.trim()}</span>`).join('')}
         </div>
         <div class="flex flex-wrap gap-3">
-          ${p.demo_url ? `<a href="${p.demo_url}" target="_blank" class="bg-amber-500 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Live Demo</a>` : ''}
-          ${p.github_url ? `<a href="${p.github_url}" target="_blank" class="bg-slate-800 border border-white/15 px-5 py-2.5 rounded-xl text-sm font-semibold"><i class="fa-brands fa-github mr-1"></i> GitHub</a>` : ''}
+          ${p.apk_url ? `<a href="${p.apk_url}" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-brands fa-android mr-1.5"></i> Download APK</a>` : ''}
+          ${p.demo_url ? `<a href="${p.demo_url}" target="_blank" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Live Demo</a>` : ''}
+          ${p.github_url ? `<a href="${p.github_url}" target="_blank" class="bg-slate-800 hover:bg-slate-700 border border-white/15 px-5 py-2.5 rounded-xl text-sm font-semibold"><i class="fa-brands fa-github mr-1"></i> GitHub</a>` : ''}
         </div>
       `;
+      const contentEl = document.getElementById('detail-content');
+      contentEl.scrollTop = 0;
       document.getElementById('detail-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
     function openArticleDetail(id) {
       const a = publicData.articles.find(x => String(x.id) === String(id));
       if (!a) return;
+      currentShareUrl = buildShareUrl('article', a.id);
+      updateUrlQuery('article', a.id);
+      document.getElementById('detail-modal-label').textContent = `Artikel • ${a.category || 'Baca'}`;
       const isHtml = /<[a-z][\s\S]*>/i.test(a.content || '');
       document.getElementById('detail-content').innerHTML = `
         ${a.thumbnail_url ? `<img src="${a.thumbnail_url}" class="w-full max-h-72 object-cover rounded-xl mb-5" />` : ''}
@@ -757,11 +847,17 @@
         <h3 class="text-2xl font-bold mb-4">${a.title}</h3>
         <div class="article-body text-slate-200 text-sm ${isHtml ? '' : 'whitespace-pre-line'}">${a.content}</div>
       `;
+      const contentEl = document.getElementById('detail-content');
+      contentEl.scrollTop = 0;
       document.getElementById('detail-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeDetailModal() {
       document.getElementById('detail-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      currentShareUrl = '';
+      updateUrlQuery(null, null);
     }
 
     // ==================== CONTACT FORM ====================
@@ -907,11 +1003,12 @@
           <div class="flex items-center gap-3 min-w-0">
             ${p.image_url ? `<img src="${p.image_url}" class="w-12 h-12 rounded-lg object-cover shrink-0" />` : ''}
             <div class="min-w-0">
-              <p class="font-bold text-sm truncate">${p.title}</p>
-              <p class="text-xs text-slate-400">${p.category} • ${p.tech_stack}</p>
+              <p class="font-bold text-sm truncate">${p.title} ${p.apk_url ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">APK</span>' : ''}</p>
+              <p class="text-xs text-slate-400 truncate">${p.category} • ${p.tech_stack}</p>
             </div>
           </div>
           <div class="flex gap-2 shrink-0">
+            <button onclick="copyTextToClipboard(buildShareUrl('project','${p.id}'), 'Link proyek disalin!')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs" title="Salin Link"><i class="fa-solid fa-share-nodes"></i></button>
             <button onclick="editProject('${p.id}')" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs">Edit</button>
             <button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs">Hapus</button>
           </div>
@@ -927,6 +1024,7 @@
             </p>
           </div>
           <div class="flex gap-2 shrink-0">
+            <button onclick="copyTextToClipboard(buildShareUrl('article','${a.id}'), 'Link artikel disalin!')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs" title="Salin Link"><i class="fa-solid fa-share-nodes"></i></button>
             <button onclick="editArticle('${a.id}')" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs">Edit</button>
             <button onclick="deleteArticle('${a.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs">Hapus</button>
           </div>
@@ -962,6 +1060,7 @@
       document.getElementById('project-form').reset();
       document.getElementById('p-id').value = '';
       document.getElementById('p-image-url').value = '';
+      document.getElementById('p-apk-url').value = '';
       document.getElementById('p-form-title').textContent = 'Tambah Proyek Baru';
     }
 
@@ -976,6 +1075,7 @@
       document.getElementById('p-demo').value = p.demo_url;
       document.getElementById('p-github').value = p.github_url;
       document.getElementById('p-image-url').value = p.image_url;
+      document.getElementById('p-apk-url').value = p.apk_url || '';
       document.getElementById('p-featured').checked = String(p.featured) === 'TRUE';
       document.getElementById('p-form-title').textContent = 'Edit Proyek';
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -984,14 +1084,18 @@
     document.getElementById('project-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('p-save-btn');
-      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      btn.disabled = true; btn.textContent = 'Menyimpan & Upload...';
       try {
         const file = document.getElementById('p-file').files[0];
+        const apkInputFile = document.getElementById('p-apk-file').files[0];
         const imageFile = file ? await readImageCompressed(file) : null;
+        const apkFile = apkInputFile ? await readRawFile(apkInputFile) : null;
+
         const res = await apiPost({
           action: 'saveProject',
           auth: getAuth(),
           imageFile,
+          apkFile,
           project: {
             id: document.getElementById('p-id').value,
             title: document.getElementById('p-title').value,
@@ -1001,6 +1105,7 @@
             demo_url: document.getElementById('p-demo').value,
             github_url: document.getElementById('p-github').value,
             image_url: document.getElementById('p-image-url').value,
+            apk_url: document.getElementById('p-apk-url').value,
             featured: document.getElementById('p-featured').checked
           }
         });
@@ -1010,6 +1115,8 @@
           renderAdminAll();
           showToast(res.message);
         } else showToast(res.message, true);
+      } catch (err) {
+        showToast('Gagal menyimpan proyek. Jika file APK terlalu besar, upload manual ke Drive lalu tempel link-nya.', true);
       } finally {
         btn.disabled = false; btn.textContent = 'Simpan Proyek';
       }
