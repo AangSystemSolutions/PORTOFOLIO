@@ -3,26 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portofolio Profesional</title>
+  <title>Portofolio Profesional — Holographic Command Center</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     :root {
-      --accent: #f59e0b;
-      --bg-overlay: 0.65;
+      --metal-bg-1: #040914;
+      --metal-bg-2: #0c2348;
+      --metal-bg-3: #1b437a;
+      --metal-sheen: rgba(125, 211, 252, 0.22);
+      --accent: #38bdf8;
+      --accent-soft: #bae6fd;
+      --accent-dark: #0284c7;
+      --btn-text: #041122;
+      --holo-core: #7dd3fc;
+      --holo-mid: #0ea5e9;
+      --holo-glow: rgba(56, 189, 248, 0.55);
+      --bg-overlay: 0;
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
-      --card-bg: rgba(15, 23, 42, 0.72);
-      --card-border: rgba(255, 255, 255, 0.14);
-      --nav-bg: rgba(15, 23, 42, 0.85);
+      --card-bg: rgba(7, 17, 36, 0.72);
+      --card-border: rgba(56, 189, 248, 0.32);
+      --nav-bg: rgba(5, 12, 26, 0.86);
     }
 
     body.light-mode {
       --text-primary: #0f172a;
       --text-secondary: #334155;
       --card-bg: rgba(255, 255, 255, 0.82);
-      --card-border: rgba(15, 23, 42, 0.12);
+      --card-border: rgba(15, 23, 42, 0.14);
       --nav-bg: rgba(255, 255, 255, 0.88);
     }
 
@@ -30,16 +40,53 @@
       color: var(--text-primary);
       min-height: 100vh;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
     }
 
+    /* ===== METALLIC DYNAMIC BACKGROUND ===== */
     #dynamic-bg {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: -3;
+      background-color: var(--metal-bg-1);
+      background-image:
+        radial-gradient(circle at 18% 20%, var(--holo-glow) 0%, transparent 42%),
+        radial-gradient(circle at 82% 78%, var(--metal-sheen) 0%, transparent 46%),
+        linear-gradient(135deg, var(--metal-bg-1) 0%, var(--metal-bg-2) 48%, var(--metal-bg-3) 72%, var(--metal-bg-1) 100%);
       background-size: cover;
       background-position: center;
-      background-repeat: no-repeat;
-      transition: all 0.4s ease;
+      transition: background 1.4s ease, filter 1.4s ease;
+    }
+
+    #metallic-sheen-layer {
+      position: fixed;
+      inset: -50%;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          115deg,
+          transparent 0px,
+          transparent 2px,
+          rgba(255, 255, 255, 0.018) 2px,
+          rgba(255, 255, 255, 0.018) 4px
+        ),
+        linear-gradient(
+          120deg,
+          transparent 25%,
+          var(--metal-sheen) 48%,
+          rgba(255, 255, 255, 0.16) 50%,
+          var(--metal-sheen) 52%,
+          transparent 75%
+        );
+      animation: metallicSweep 12s ease-in-out infinite;
+      transition: opacity 0.8s ease;
+    }
+
+    @keyframes metallicSweep {
+      0% { transform: translateX(-18%) translateY(-6%) rotate(0deg); }
+      50% { transform: translateX(18%) translateY(6%) rotate(2deg); }
+      100% { transform: translateX(-18%) translateY(-6%) rotate(0deg); }
     }
 
     #dynamic-overlay {
@@ -48,30 +95,231 @@
       z-index: -1;
       background: #000000;
       opacity: var(--bg-overlay);
-      transition: opacity 0.3s ease, background 0.3s ease;
+      transition: opacity 0.4s ease, background 0.4s ease;
     }
 
     body.light-mode #dynamic-overlay {
       background: #ffffff;
     }
 
+    /* ===== METALLIC GLASS CARDS ===== */
     .glass-card {
-      background: var(--card-bg);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01)), var(--card-bg);
       border: 1px solid var(--card-border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 1.2s ease, box-shadow 1.2s ease, background 1.2s ease, transform 0.25s ease;
+    }
+
+    .glass-card:hover {
+      box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.45),
+        0 0 22px var(--holo-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     .nav-bar {
       background: var(--nav-bg);
       border-bottom: 1px solid var(--card-border);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      transition: background 1.2s ease, border-color 1.2s ease;
     }
 
-    .accent-bg { background-color: var(--accent); color: #0f172a; }
-    .accent-text { color: var(--accent); }
-    .accent-border { border-color: var(--accent); }
+    .accent-bg {
+      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent) 45%, var(--accent-dark) 100%);
+      color: var(--btn-text);
+      box-shadow: 0 4px 18px var(--holo-glow), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: all 1.2s ease;
+    }
+
+    .accent-text {
+      color: var(--accent);
+      transition: color 1.2s ease;
+    }
+
+    .metallic-gradient-text {
+      background: linear-gradient(135deg, #ffffff 10%, var(--accent-soft) 45%, var(--accent) 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: all 1.2s ease;
+    }
+
+    .accent-border { border-color: var(--accent); transition: border-color 1.2s ease; }
     .text-muted { color: var(--text-secondary); }
+
+    /* ===== HOLOGRAM CHAMBER & ZORDON HEAD ANIMATIONS ===== */
+    .holo-chamber-wrap {
+      position: relative;
+      border-radius: 1.75rem;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.65));
+      border: 1px solid var(--card-border);
+      box-shadow: 0 0 45px var(--holo-glow), inset 0 0 30px rgba(0, 0, 0, 0.65);
+      transition: border-color 1.2s ease, box-shadow 1.2s ease;
+    }
+
+    .holo-tube-glass {
+      position: relative;
+      width: 240px;
+      height: 310px;
+      margin: 0 auto;
+      border-radius: 120px / 22px;
+      background:
+        linear-gradient(90deg,
+          rgba(255, 255, 255, 0.14) 0%,
+          rgba(255, 255, 255, 0.02) 18%,
+          transparent 50%,
+          rgba(255, 255, 255, 0.03) 82%,
+          rgba(255, 255, 255, 0.16) 100%
+        ),
+        radial-gradient(ellipse at 50% 50%, var(--holo-glow) 0%, transparent 72%);
+      border-left: 1.5px solid var(--accent);
+      border-right: 1.5px solid var(--accent);
+      box-shadow:
+        inset 0 0 28px var(--holo-glow),
+        0 0 28px var(--holo-glow);
+      overflow: hidden;
+      transition: border-color 1.2s ease, box-shadow 1.2s ease;
+    }
+
+    .holo-cap-top, .holo-cap-bottom {
+      width: 256px;
+      height: 22px;
+      margin: 0 auto;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #0f172a 0%, var(--accent-soft) 32%, var(--accent) 50%, var(--accent-dark) 75%, #0f172a 100%);
+      box-shadow: 0 0 20px var(--holo-glow), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      position: relative;
+      z-index: 3;
+      transition: background 1.2s ease, box-shadow 1.2s ease;
+    }
+
+    .holo-scanline {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.04) 0px,
+        rgba(255, 255, 255, 0.04) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      z-index: 4;
+    }
+
+    .holo-beam-sweep {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: linear-gradient(180deg, transparent, var(--holo-glow), transparent);
+      opacity: 0.45;
+      animation: scanSweep 3.8s linear infinite;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    @keyframes scanSweep {
+      0% { top: -40px; }
+      100% { top: 320px; }
+    }
+
+    .holo-head-svg {
+      animation: holoFloat 4.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px var(--holo-glow));
+      transition: filter 1.2s ease;
+    }
+
+    .holo-head-svg.is-speaking {
+      animation: holoFloatSpeak 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px var(--holo-core));
+    }
+
+    @keyframes holoFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.012); }
+    }
+
+    @keyframes holoFloatSpeak {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1.01); }
+      35% { transform: translateY(-4px) rotate(-0.9deg) scale(1.02); }
+      70% { transform: translateY(-2px) rotate(0.9deg) scale(1.015); }
+    }
+
+    .holo-eyelid {
+      transition: transform 0.09s ease-in-out;
+      transform-box: fill-box;
+      transform-origin: center top;
+    }
+
+    .holo-particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      box-shadow: 0 0 8px var(--accent);
+      animation: riseUp 4.5s linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes riseUp {
+      0% { transform: translateY(290px) scale(0.5); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-10px) scale(1.2); opacity: 0; }
+    }
+
+    /* ===== ROTATING DIAGRAMS & HUD RINGS ===== */
+    .spin-slow { animation: spinCW 26s linear infinite; transform-origin: center; }
+    .spin-med { animation: spinCW 14s linear infinite; transform-origin: center; }
+    .spin-ccw { animation: spinCCW 20s linear infinite; transform-origin: center; }
+    .spin-radar { animation: spinCW 5.5s linear infinite; transform-origin: center; }
+    .spin-gyro-x { animation: spinCW 11s linear infinite; transform-origin: center; }
+    .spin-gyro-y { animation: spinCCW 16s linear infinite; transform-origin: center; }
+
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .pulse-ring {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    /* Equalizer bars visual-only (silent speaking indicator) */
+    .silent-wave span {
+      display: inline-block;
+      width: 3px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--accent);
+      transition: height 0.12s ease;
+    }
+
+    .silent-wave.active span:nth-child(1) { animation: waveBar 0.45s ease-in-out infinite; }
+    .silent-wave.active span:nth-child(2) { animation: waveBar 0.35s ease-in-out 0.1s infinite; }
+    .silent-wave.active span:nth-child(3) { animation: waveBar 0.5s ease-in-out 0.2s infinite; }
+    .silent-wave.active span:nth-child(4) { animation: waveBar 0.38s ease-in-out 0.05s infinite; }
+    .silent-wave.active span:nth-child(5) { animation: waveBar 0.48s ease-in-out 0.15s infinite; }
+
+    @keyframes waveBar {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
 
     /* Styling hasil konversi Word ke halaman web */
     .article-body h1 { font-size: 1.75rem; font-weight: 800; margin: 1.25rem 0 0.75rem; }
@@ -86,15 +334,21 @@
   </style>
 </head>
 <body>
-  <!-- Dynamic Background Layers -->
+  <!-- Dynamic Metallic Background Layers -->
   <div id="dynamic-bg"></div>
+  <div id="metallic-sheen-layer"></div>
   <div id="dynamic-overlay"></div>
 
   <!-- Loading Overlay -->
-  <div id="global-loader" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 text-white">
+  <div id="global-loader" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 text-white">
     <div class="text-center">
-      <i class="fa-solid fa-circle-notch fa-spin text-4xl text-amber-400 mb-3"></i>
-      <p class="text-sm tracking-wide">Memuat Portofolio...</p>
+      <div class="w-16 h-16 mx-auto mb-3 relative">
+        <svg viewBox="0 0 100 100" class="w-full h-full spin-med">
+          <circle cx="50" cy="50" r="42" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="60 22" />
+          <circle cx="50" cy="50" r="30" fill="none" stroke="var(--accent-soft)" stroke-width="2" stroke-dasharray="25 18" />
+        </svg>
+      </div>
+      <p class="text-sm tracking-widest uppercase accent-text font-semibold">Menginisialisasi Sistem Hologram...</p>
     </div>
   </div>
 
@@ -127,70 +381,381 @@
   <div id="public-view">
     <!-- Navbar -->
     <header class="nav-bar fixed top-0 inset-x-0 z-30">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <a href="#home" id="nav-brand" class="font-bold text-lg tracking-tight">Portofolio</a>
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-          <a href="#home" class="hover:opacity-75">Home</a>
-          <a href="#about" class="hover:opacity-75">About</a>
-          <a href="#projects" class="hover:opacity-75">Projects</a>
-          <a href="#articles" class="hover:opacity-75">Articles</a>
-          <a href="#contact" class="hover:opacity-75">Contact</a>
-          <a id="nav-cv-btn" href="#" target="_blank" class="hidden accent-bg px-4 py-2 rounded-lg font-semibold text-xs hover:opacity-90 transition">
-            <i class="fa-solid fa-file-arrow-down mr-1"></i> Download CV
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="#home" id="nav-brand" class="font-extrabold text-lg tracking-tight metallic-gradient-text truncate">Portofolio</a>
+
+        <!-- Metallic Auto-Cycle HUD Indicator (30 detik) -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full glass-card text-[11px]">
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent); box-shadow: 0 0 8px var(--accent);"></span>
+          <span id="theme-status-name" class="font-bold accent-text">Biru Metalik</span>
+          <span id="theme-countdown" class="text-muted font-mono">30d</span>
+          <div class="flex items-center gap-1.5 pl-1 border-l border-white/15">
+            <button onclick="selectMetallicTheme(0)" title="Biru Metalik" class="w-3.5 h-3.5 rounded-full bg-sky-400 border border-white/40 hover:scale-125 transition"></button>
+            <button onclick="selectMetallicTheme(1)" title="Pink Metalik" class="w-3.5 h-3.5 rounded-full bg-pink-400 border border-white/40 hover:scale-125 transition"></button>
+            <button onclick="selectMetallicTheme(2)" title="Abu-abu Metalik" class="w-3.5 h-3.5 rounded-full bg-slate-300 border border-white/40 hover:scale-125 transition"></button>
+            <button onclick="selectMetallicTheme(3)" title="Emas Metalik" class="w-3.5 h-3.5 rounded-full bg-amber-400 border border-white/40 hover:scale-125 transition"></button>
+          </div>
+          <button onclick="toggleAutoMetallic()" id="btn-auto-metallic" title="Jeda / Lanjut Otomatis 30 Detik" class="ml-0.5 text-xs hover:opacity-80 accent-text">
+            <i class="fa-solid fa-pause"></i>
+          </button>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-medium">
+          <a href="#home" onclick="hologramSpeakSection('home')" class="hover:opacity-75">Home</a>
+          <a href="#telemetry" onclick="hologramSpeakSection('telemetry')" class="hover:opacity-75">Diagram</a>
+          <a href="#about" onclick="hologramSpeakSection('about')" class="hover:opacity-75">About</a>
+          <a href="#projects" onclick="hologramSpeakSection('projects')" class="hover:opacity-75">Projects</a>
+          <a href="#articles" onclick="hologramSpeakSection('articles')" class="hover:opacity-75">Articles</a>
+          <a href="#contact" onclick="hologramSpeakSection('contact')" class="hover:opacity-75">Contact</a>
+          <a id="nav-cv-btn" href="#" target="_blank" class="hidden accent-bg px-3.5 py-2 rounded-lg font-bold text-xs hover:opacity-90 transition">
+            <i class="fa-solid fa-file-arrow-down mr-1"></i> CV
           </a>
         </nav>
-        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-xl">
+
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="lg:hidden text-xl">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
+
       <!-- Mobile Menu -->
-      <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2 text-sm font-medium">
-        <a href="#home" onclick="this.parentElement.classList.add('hidden')" class="block py-1">Home</a>
-        <a href="#about" onclick="this.parentElement.classList.add('hidden')" class="block py-1">About</a>
-        <a href="#projects" onclick="this.parentElement.classList.add('hidden')" class="block py-1">Projects</a>
-        <a href="#articles" onclick="this.parentElement.classList.add('hidden')" class="block py-1">Articles</a>
-        <a href="#contact" onclick="this.parentElement.classList.add('hidden')" class="block py-1">Contact</a>
+      <div id="mobile-menu" class="hidden lg:hidden px-6 pb-4 space-y-2.5 text-sm font-medium border-t border-white/10 pt-3">
+        <!-- Mobile Metallic Switcher -->
+        <div class="flex items-center justify-between pb-2 border-b border-white/10 text-xs">
+          <span>Tema: <strong id="mobile-theme-name" class="accent-text">Biru Metalik</strong> (<span id="mobile-theme-countdown" class="font-mono">30d</span>)</span>
+          <div class="flex items-center gap-2">
+            <button onclick="selectMetallicTheme(0)" class="w-4 h-4 rounded-full bg-sky-400 border border-white/40"></button>
+            <button onclick="selectMetallicTheme(1)" class="w-4 h-4 rounded-full bg-pink-400 border border-white/40"></button>
+            <button onclick="selectMetallicTheme(2)" class="w-4 h-4 rounded-full bg-slate-300 border border-white/40"></button>
+            <button onclick="selectMetallicTheme(3)" class="w-4 h-4 rounded-full bg-amber-400 border border-white/40"></button>
+            <button onclick="toggleAutoMetallic()" id="mobile-btn-auto" class="accent-text ml-1"><i class="fa-solid fa-pause"></i></button>
+          </div>
+        </div>
+        <a href="#home" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('home')" class="block py-1">Home</a>
+        <a href="#telemetry" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('telemetry')" class="block py-1">Diagram HUD</a>
+        <a href="#about" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('about')" class="block py-1">About</a>
+        <a href="#projects" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('projects')" class="block py-1">Projects</a>
+        <a href="#articles" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('articles')" class="block py-1">Articles</a>
+        <a href="#contact" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('contact')" class="block py-1">Contact</a>
       </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="pt-32 pb-20 px-4 sm:px-6">
-      <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
-        <div class="md:col-span-7 space-y-5">
-          <span class="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full glass-card accent-text">
-            Open for Opportunities
-          </span>
-          <h1 id="hero-name" class="text-4xl sm:text-5xl font-extrabold leading-tight">Nama Anda</h1>
+    <!-- Hero Section + Zordon Holographic AI Chamber -->
+    <section id="home" class="pt-28 pb-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Left: Profile Identity -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex items-center gap-4">
+            <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden glass-card p-1 shrink-0">
+              <img id="hero-photo" src="https://ui-avatars.com/api/?name=Portfolio&size=512&background=0f172a&color=38bdf8" alt="Foto Profil" class="w-full h-full object-cover rounded-xl" />
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full glass-card accent-text">
+                <i class="fa-solid fa-microchip"></i> Interactive Hologram Portfolio
+              </span>
+              <p class="text-xs text-muted mt-1.5">Tema metalik berganti otomatis setiap 30 detik</p>
+            </div>
+          </div>
+
+          <h1 id="hero-name" class="text-4xl sm:text-5xl font-extrabold leading-tight metallic-gradient-text">Nama Anda</h1>
           <p id="hero-role" class="text-xl sm:text-2xl font-semibold accent-text">Full-Stack Developer</p>
           <p id="hero-bio" class="text-muted text-base sm:text-lg leading-relaxed max-w-2xl"></p>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <a href="#projects" class="accent-bg px-6 py-3 rounded-xl font-bold text-sm hover:opacity-90 transition shadow-lg">
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#projects" onclick="hologramSpeakSection('projects')" class="accent-bg px-6 py-3 rounded-xl font-bold text-sm hover:opacity-90 transition">
               Lihat Proyek <i class="fa-solid fa-arrow-right ml-1"></i>
             </a>
             <a id="hero-cv-btn" href="#" target="_blank" class="hidden glass-card px-6 py-3 rounded-xl font-semibold text-sm hover:opacity-85 transition">
               <i class="fa-solid fa-download mr-1"></i> Download CV
             </a>
-            <a href="#contact" class="glass-card px-6 py-3 rounded-xl font-semibold text-sm hover:opacity-85 transition">
+            <a href="#contact" onclick="hologramSpeakSection('contact')" class="glass-card px-6 py-3 rounded-xl font-semibold text-sm hover:opacity-85 transition">
               Hubungi Saya
             </a>
           </div>
-          <div class="flex items-center gap-4 pt-3 text-xl">
-            <a id="link-github" href="#" target="_blank" class="hidden hover:scale-110 transition"><i class="fa-brands fa-github"></i></a>
-            <a id="link-linkedin" href="#" target="_blank" class="hidden hover:scale-110 transition"><i class="fa-brands fa-linkedin"></i></a>
-            <a id="link-whatsapp" href="#" target="_blank" class="hidden hover:scale-110 transition"><i class="fa-brands fa-whatsapp"></i></a>
-            <a id="link-email" href="#" class="hidden hover:scale-110 transition"><i class="fa-solid fa-envelope"></i></a>
+
+          <div class="flex items-center gap-4 pt-2 text-xl">
+            <a id="link-github" href="#" target="_blank" class="hidden hover:scale-110 transition accent-text"><i class="fa-brands fa-github"></i></a>
+            <a id="link-linkedin" href="#" target="_blank" class="hidden hover:scale-110 transition accent-text"><i class="fa-brands fa-linkedin"></i></a>
+            <a id="link-whatsapp" href="#" target="_blank" class="hidden hover:scale-110 transition accent-text"><i class="fa-brands fa-whatsapp"></i></a>
+            <a id="link-email" href="#" class="hidden hover:scale-110 transition accent-text"><i class="fa-solid fa-envelope"></i></a>
           </div>
         </div>
-        <div class="md:col-span-5 flex justify-center">
-          <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-3xl overflow-hidden glass-card p-2 shadow-2xl">
-            <img id="hero-photo" src="https://ui-avatars.com/api/?name=Portfolio&size=512&background=0f172a&color=f59e0b" alt="Foto Profil" class="w-full h-full object-cover rounded-2xl" />
+
+        <!-- Right: Holographic Head-to-Neck Chamber (Blinking & Talking Mouth - Silent) -->
+        <div class="lg:col-span-5">
+          <div class="holo-chamber-wrap p-5 sm:p-6">
+            <!-- Top HUD Header -->
+            <div class="flex items-center justify-between text-[11px] font-mono mb-3">
+              <span class="flex items-center gap-1.5 accent-text font-bold">
+                <i class="fa-solid fa-satellite-dish"></i> HOLO-GUIDE v3.0
+              </span>
+              <div class="flex items-center gap-2">
+                <div id="silent-wave" class="silent-wave flex items-center gap-0.5 h-4">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span id="holo-state-badge" class="px-2 py-0.5 rounded bg-white/10 accent-text font-bold text-[10px]">ACTIVE</span>
+              </div>
+            </div>
+
+            <!-- Chamber Stage with Orbiting Rotating Rings -->
+            <div class="relative flex flex-col items-center justify-center py-2">
+              <!-- Background Rotating HUD Rings behind the Tube -->
+              <svg viewBox="0 0 340 340" class="absolute w-[315px] h-[315px] pointer-events-none opacity-65">
+                <g class="spin-slow">
+                  <circle cx="170" cy="170" r="158" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="14 8 3 8" />
+                  <circle cx="170" cy="12" r="3.5" fill="var(--accent-soft)" />
+                  <circle cx="170" cy="328" r="3.5" fill="var(--accent-soft)" />
+                </g>
+                <g class="spin-ccw">
+                  <circle cx="170" cy="170" r="138" fill="none" stroke="var(--accent-soft)" stroke-width="1.2" stroke-dasharray="42 18 8 18" opacity="0.6" />
+                </g>
+              </svg>
+
+              <!-- Top Emitter Cap -->
+              <div class="holo-cap-top"></div>
+
+              <!-- Glass Energy Cylinder -->
+              <div class="holo-tube-glass flex items-center justify-center">
+                <div class="holo-scanline"></div>
+                <div class="holo-beam-sweep"></div>
+
+                <!-- Floating Energy Particles -->
+                <span class="holo-particle" style="left: 16%; animation-delay: 0s;"></span>
+                <span class="holo-particle" style="left: 34%; animation-delay: 1.2s;"></span>
+                <span class="holo-particle" style="left: 52%; animation-delay: 2.4s;"></span>
+                <span class="holo-particle" style="left: 72%; animation-delay: 0.7s;"></span>
+                <span class="holo-particle" style="left: 84%; animation-delay: 1.9s;"></span>
+
+                <!-- Sculpted Holographic Human Head to Neck SVG (Blinks + Moves Mouth) -->
+                <svg id="holo-head-svg" viewBox="0 0 240 300" class="holo-head-svg w-[215px] h-[275px] relative z-10">
+                  <defs>
+                    <linearGradient id="holoSkinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: var(--accent-soft); stop-opacity: 0.92;" />
+                      <stop offset="45%" style="stop-color: var(--holo-mid); stop-opacity: 0.62;" />
+                      <stop offset="82%" style="stop-color: var(--accent-dark); stop-opacity: 0.45;" />
+                      <stop offset="100%" style="stop-color: var(--accent-dark); stop-opacity: 0.04;" />
+                    </linearGradient>
+                    <radialGradient id="holoFaceHighlight" cx="50%" cy="38%" r="55%">
+                      <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.52;" />
+                      <stop offset="55%" style="stop-color: var(--holo-core); stop-opacity: 0.2;" />
+                      <stop offset="100%" style="stop-color: transparent; stop-opacity: 0;" />
+                    </radialGradient>
+                    <linearGradient id="holoNeckFade" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: var(--holo-core); stop-opacity: 0.55;" />
+                      <stop offset="100%" style="stop-color: var(--holo-mid); stop-opacity: 0;" />
+                    </linearGradient>
+                    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="2.5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Back Aura Halo -->
+                  <ellipse cx="120" cy="130" rx="76" ry="96" fill="var(--holo-glow)" opacity="0.18" />
+
+                  <!-- Neck & Collar Energy Base (Kepala sampai Leher) -->
+                  <path d="M88 198 C88 225, 76 244, 52 258 L62 278 C95 290, 145 290, 178 278 L188 258 C164 244, 152 225, 152 198 Z"
+                        fill="url(#holoNeckFade)" stroke="var(--accent-soft)" stroke-width="1.3" stroke-opacity="0.7" />
+                  <!-- Neck Sternocleidomastoid & Tech Circuit Lines -->
+                  <path d="M98 205 L82 268 M142 205 L158 268 M120 212 L120 278"
+                        fill="none" stroke="var(--accent-soft)" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="4 3" />
+                  <path d="M74 252 Q120 268 166 252" fill="none" stroke="var(--accent)" stroke-width="1.2" opacity="0.65" />
+
+                  <!-- Ears -->
+                  <path d="M58 118 C50 120, 49 144, 57 154 C60 158, 64 156, 65 150"
+                        fill="url(#holoSkinGrad)" stroke="var(--accent-soft)" stroke-width="1.2" />
+                  <path d="M182 118 C190 120, 191 144, 183 154 C180 158, 176 156, 175 150"
+                        fill="url(#holoSkinGrad)" stroke="var(--accent-soft)" stroke-width="1.2" />
+
+                  <!-- Main Head Contour (Futuristic Zordon Bust) -->
+                  <path d="M120 28
+                           C78 28, 56 60, 58 110
+                           C59 142, 66 168, 82 188
+                           C94 203, 108 214, 120 214
+                           C132 214, 146 203, 158 188
+                           C174 168, 181 142, 182 110
+                           C184 60, 162 28, 120 28 Z"
+                        fill="url(#holoSkinGrad)" stroke="var(--accent-soft)" stroke-width="1.8" filter="url(#neonGlow)" />
+
+                  <!-- Inner Specular Glow -->
+                  <path d="M120 32 C84 32, 64 62, 65 110 C66 140, 72 164, 86 183 C97 197, 109 208, 120 208 C131 208, 143 197, 154 183 C168 164, 174 140, 175 110 C176 62, 156 32, 120 32 Z"
+                        fill="url(#holoFaceHighlight)" />
+
+                  <!-- Holographic Facial Grid / Cybernetic Wireframe -->
+                  <g stroke="var(--accent-soft)" stroke-width="0.7" opacity="0.34" fill="none">
+                    <path d="M120 30 L120 96" stroke-dasharray="3 3" />
+                    <path d="M74 78 Q120 66 166 78" />
+                    <path d="M64 144 Q120 156 176 144" />
+                    <path d="M84 52 L96 76 M156 52 L144 76" />
+                    <path d="M66 128 L84 146 L94 188 M174 128 L156 146 L146 188" />
+                  </g>
+
+                  <!-- Brow Ridges -->
+                  <path d="M77 104 Q94 96 110 103" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.85" />
+                  <path d="M163 104 Q146 96 130 103" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.85" />
+
+                  <!-- Nose Bridge & Sculpt -->
+                  <path d="M116 106 L113 142 Q120 148 127 142 L124 106"
+                        fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.75" stroke-linejoin="round" />
+                  <path d="M111 144 Q120 150 129 144" fill="none" stroke="var(--accent-soft)" stroke-width="1.5" opacity="0.85" />
+
+                  <!-- Cheekbone Highlights -->
+                  <path d="M72 134 Q86 144 102 140" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.45" />
+                  <path d="M168 134 Q154 144 138 140" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.45" />
+
+                  <!-- LEFT EYE (Blinking Animated) -->
+                  <g id="holo-eye-left">
+                    <path d="M78 118 Q94 108 109 118 Q94 127 78 118 Z"
+                          fill="#04101f" fill-opacity="0.65" stroke="#ffffff" stroke-width="1.5" />
+                    <circle cx="94" cy="118" r="5.5" fill="var(--accent)" filter="url(#neonGlow)" />
+                    <circle cx="94" cy="118" r="2.4" fill="#ffffff" />
+                    <!-- Eyelid Overlay -->
+                    <path id="holo-lid-left" class="holo-eyelid"
+                          d="M76 118 Q94 105 111 118 Q94 129 76 118 Z"
+                          fill="var(--holo-mid)" stroke="var(--accent-soft)" stroke-width="1.2"
+                          style="transform: scaleY(0);" />
+                  </g>
+
+                  <!-- RIGHT EYE (Blinking Animated) -->
+                  <g id="holo-eye-right">
+                    <path d="M131 118 Q146 108 162 118 Q146 127 131 118 Z"
+                          fill="#04101f" fill-opacity="0.65" stroke="#ffffff" stroke-width="1.5" />
+                    <circle cx="146" cy="118" r="5.5" fill="var(--accent)" filter="url(#neonGlow)" />
+                    <circle cx="146" cy="118" r="2.4" fill="#ffffff" />
+                    <!-- Eyelid Overlay -->
+                    <path id="holo-lid-right" class="holo-eyelid"
+                          d="M129 118 Q146 105 164 118 Q146 129 129 118 Z"
+                          fill="var(--holo-mid)" stroke="var(--accent-soft)" stroke-width="1.2"
+                          style="transform: scaleY(0);" />
+                  </g>
+
+                  <!-- ANIMATED TALKING MOUTH (Silent Lip Movement) -->
+                  <g id="holo-mouth-group" filter="url(#neonGlow)">
+                    <!-- Inner glowing oral cavity (visible when open) -->
+                    <ellipse id="holo-mouth-cavity" cx="120" cy="171" rx="18" ry="1.5" fill="#031124" opacity="0.88" />
+                    <!-- Glowing vocal pulse bar inside mouth -->
+                    <ellipse id="holo-mouth-energy" cx="120" cy="171" rx="13" ry="0.8" fill="#ffffff" opacity="0.35" />
+                    <!-- Upper Lip -->
+                    <path id="holo-lip-upper"
+                          d="M98 171 Q110 165 120 168 Q130 165 142 171"
+                          fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" />
+                    <!-- Lower Lip -->
+                    <path id="holo-lip-lower"
+                          d="M99 171 Q120 176 141 171"
+                          fill="none" stroke="var(--accent-soft)" stroke-width="2.1" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Chin Contour -->
+                  <path d="M107 196 Q120 202 133 196" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.55" />
+                </svg>
+              </div>
+
+              <!-- Bottom Emitter Cap -->
+              <div class="holo-cap-bottom"></div>
+            </div>
+
+            <!-- Live Silent Speech Subtitle Box -->
+            <div class="mt-4 rounded-2xl bg-black/45 border border-white/15 p-3.5 min-h-[78px] flex flex-col justify-between">
+              <p id="holo-speech-text" class="text-xs sm:text-sm leading-relaxed text-slate-100 font-medium">
+                Menghubungkan ke database portofolio...
+              </p>
+              <div class="flex items-center justify-between mt-2 pt-2 border-t border-white/10">
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="hologramSpeakSection('home')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Sambutan</button>
+                  <button onclick="hologramSpeakSection('telemetry')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Statistik</button>
+                  <button onclick="hologramSpeakSection('about')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Tech Stack</button>
+                  <button onclick="hologramSpeakSection('latest')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Proyek Terbaru</button>
+                </div>
+                <button onclick="toggleHoloAutoTalk()" id="holo-talk-toggle" class="text-[10px] accent-text font-bold hover:opacity-80 ml-2 shrink-0" title="Aktif/Nonaktif Auto Bicara">
+                  <i class="fa-solid fa-comment-dots"></i> Auto
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROTATING DIAGRAMS & HUD TELEMETRY ==================== -->
+    <section id="telemetry" class="py-12 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest accent-text">Live Holographic Telemetry</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Diagram <span class="accent-text">Analitik Berputar</span></h2>
+          </div>
+          <p class="text-xs text-muted">Data ditarik otomatis secara real-time dari Google Sheets Portofolio.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Diagram 1: Rotating Portfolio Donut Chart -->
+          <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center">
+            <div class="w-full flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm uppercase tracking-wider accent-text">Distribusi Karya</h3>
+              <span class="text-[10px] font-mono text-muted">ROTATING DONUT</span>
+            </div>
+            <div class="relative w-52 h-52 flex items-center justify-center my-2">
+              <svg id="rotating-donut-svg" viewBox="0 0 220 220" class="w-full h-full"></svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span id="donut-total-num" class="text-3xl font-extrabold metallic-gradient-text">0</span>
+                <span class="text-[10px] uppercase tracking-widest text-muted">Total Karya</span>
+              </div>
+            </div>
+            <div id="donut-legend" class="w-full grid grid-cols-3 gap-2 mt-3 text-[11px]"></div>
+          </div>
+
+          <!-- Diagram 2: Rotating Tech Stack Radar -->
+          <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center">
+            <div class="w-full flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm uppercase tracking-wider accent-text">Radar Tech Stack</h3>
+              <span class="text-[10px] font-mono text-muted">SCANNING HUD</span>
+            </div>
+            <div class="relative w-52 h-52 flex items-center justify-center my-2">
+              <svg id="rotating-radar-svg" viewBox="0 0 220 220" class="w-full h-full"></svg>
+            </div>
+            <p id="radar-caption" class="text-xs text-muted mt-3">Memindai keahlian inti dari database...</p>
+          </div>
+
+          <!-- Diagram 3: Rotating Gyroscope System Matrix -->
+          <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center">
+            <div class="w-full flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm uppercase tracking-wider accent-text">Giroskop Sistem</h3>
+              <span class="text-[10px] font-mono text-muted">ORBITAL MATRIX</span>
+            </div>
+            <div class="relative w-52 h-52 flex items-center justify-center my-2">
+              <svg id="rotating-gyro-svg" viewBox="0 0 220 220" class="w-full h-full">
+                <g class="spin-slow">
+                  <circle cx="110" cy="110" r="96" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="18 8 4 8" opacity="0.85" />
+                  <circle cx="110" cy="14" r="4" fill="var(--accent-soft)" />
+                  <circle cx="206" cy="110" r="4" fill="var(--accent)" />
+                  <circle cx="110" cy="206" r="4" fill="var(--accent-soft)" />
+                </g>
+                <g class="spin-ccw">
+                  <ellipse cx="110" cy="110" rx="82" ry="44" fill="none" stroke="var(--accent-soft)" stroke-width="1.5" opacity="0.7" />
+                </g>
+                <g class="spin-gyro-x">
+                  <ellipse cx="110" cy="110" rx="44" ry="82" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.7" />
+                </g>
+                <g class="spin-gyro-y">
+                  <circle cx="110" cy="110" r="56" fill="none" stroke="var(--accent-soft)" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.65" />
+                </g>
+                <circle cx="110" cy="110" r="38" fill="rgba(0,0,0,0.45)" stroke="var(--accent)" stroke-width="1.5" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span id="gyro-apk-count" class="text-2xl font-extrabold accent-text">0</span>
+                <span class="text-[9px] uppercase tracking-wider text-muted">APK Siap Unduh</span>
+              </div>
+            </div>
+            <div id="gyro-metrics" class="w-full grid grid-cols-2 gap-2 mt-3 text-[11px]"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- About & Tech Stack -->
-    <section id="about" class="py-16 px-4 sm:px-6">
+    <section id="about" class="py-14 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto glass-card rounded-3xl p-8 sm:p-10">
         <h2 class="text-2xl sm:text-3xl font-bold mb-4">Tentang Saya & <span class="accent-text">Tech Stack</span></h2>
         <p id="about-text" class="text-muted leading-relaxed whitespace-pre-line mb-6"></p>
@@ -199,7 +764,7 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="py-16 px-4 sm:px-6">
+    <section id="projects" class="py-14 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -213,7 +778,7 @@
     </section>
 
     <!-- Articles Section -->
-    <section id="articles" class="py-16 px-4 sm:px-6">
+    <section id="articles" class="py-14 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
         <div class="mb-8">
           <h2 class="text-2xl sm:text-3xl font-bold">Artikel & <span class="accent-text">Studi Kasus</span></h2>
@@ -224,17 +789,17 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-16 px-4 sm:px-6">
+    <section id="contact" class="py-14 px-4 sm:px-6">
       <div class="max-w-4xl mx-auto glass-card rounded-3xl p-8 sm:p-10">
         <h2 class="text-2xl sm:text-3xl font-bold mb-2">Mari <span class="accent-text">Berkolaborasi</span></h2>
         <p class="text-muted text-sm mb-6">Kirim pesan langsung untuk kebutuhan rekrutmen, diskusi proyek, atau kerja sama.</p>
         <form id="contact-form" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
-            <input type="text" id="c-name" required placeholder="Nama Anda / Perusahaan" class="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/15 focus:outline-none focus:border-amber-400" />
-            <input type="email" id="c-email" required placeholder="Email Anda" class="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/15 focus:outline-none focus:border-amber-400" />
+            <input type="text" id="c-name" required placeholder="Nama Anda / Perusahaan" class="w-full px-4 py-3 rounded-xl bg-black/25 border border-white/15 focus:outline-none focus:border-white/50" />
+            <input type="email" id="c-email" required placeholder="Email Anda" class="w-full px-4 py-3 rounded-xl bg-black/25 border border-white/15 focus:outline-none focus:border-white/50" />
           </div>
-          <input type="text" id="c-subject" required placeholder="Subjek (misal: Undangan Interview / Proyek)" class="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/15 focus:outline-none focus:border-amber-400" />
-          <textarea id="c-message" rows="4" required placeholder="Tulis pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl bg-black/20 border border-white/15 focus:outline-none focus:border-amber-400"></textarea>
+          <input type="text" id="c-subject" required placeholder="Subjek (misal: Undangan Interview / Proyek)" class="w-full px-4 py-3 rounded-xl bg-black/25 border border-white/15 focus:outline-none focus:border-white/50" />
+          <textarea id="c-message" rows="4" required placeholder="Tulis pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl bg-black/25 border border-white/15 focus:outline-none focus:border-white/50"></textarea>
           <button type="submit" id="c-submit" class="accent-bg px-6 py-3 rounded-xl font-bold text-sm hover:opacity-90 transition">
             <i class="fa-solid fa-paper-plane mr-1"></i> Kirim Pesan
           </button>
@@ -257,9 +822,9 @@
   <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-slate-900 text-slate-100 border border-white/15 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="shrink-0 flex items-center justify-between px-5 sm:px-7 py-3.5 bg-slate-900/95 border-b border-white/10">
-        <span id="detail-modal-label" class="text-xs font-bold uppercase tracking-wider text-amber-400">Detail</span>
+        <span id="detail-modal-label" class="text-xs font-bold uppercase tracking-wider accent-text">Detail</span>
         <div class="flex items-center gap-2">
-          <button onclick="copyCurrentShareLink()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition" title="Salin link langsung ke halaman ini">
+          <button onclick="copyCurrentShareLink()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 accent-text text-xs font-semibold flex items-center gap-1.5 transition" title="Salin link langsung ke halaman ini">
             <i class="fa-solid fa-share-nodes"></i> Share Link
           </button>
           <button onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-red-500/80 flex items-center justify-center transition" title="Tutup">
@@ -278,7 +843,7 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
       <h3 class="text-xl font-bold mb-1"><i class="fa-solid fa-shield-halved text-amber-400 mr-2"></i>Login Admin</h3>
-      <p class="text-xs text-slate-400 mb-5">Default awal: <code class="text-amber-300">admin</code> / <code class="text-amber-300">admin123</code></p>
+      <p class="text-xs text-slate-400 mb-5">Masuk menggunakan akun admin dari tab Admin di Spreadsheet.</p>
       <form id="login-form" class="space-y-4">
         <input type="text" id="login-user" required placeholder="Username" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm focus:outline-none focus:border-amber-400" />
         <input type="password" id="login-pass" required placeholder="Password" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm focus:outline-none focus:border-amber-400" />
@@ -433,11 +998,15 @@
       <div id="tab-appearance" class="admin-panel hidden">
         <form id="appearance-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-5 max-w-2xl">
           <h3 class="font-bold text-lg">Pengaturan Background & Tema Warna</h3>
+          <p class="text-xs text-sky-300 bg-sky-500/10 border border-sky-500/30 rounded-xl p-3">
+            Mode <strong>Metalik Otomatis 30 Detik</strong> (Biru, Pink, Abu-abu, Emas) aktif otomatis sebagai tampilan utama portofolio. Anda tetap dapat menyimpan foto background jika ingin menggantinya sewaktu-waktu.
+          </p>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Tipe Background Halaman Publik</label>
             <select id="t-bg-type" onchange="toggleBgInputs()" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm">
+              <option value="metallic_auto">Metalik Otomatis 30 Detik (Biru / Pink / Abu / Emas)</option>
+              <option value="gradient">Gradasi 2 Warna (Tetap Aktif Metalik Otomatis)</option>
               <option value="solid">Warna Solid</option>
-              <option value="gradient">Gradasi 2 Warna</option>
               <option value="image">Foto Background (Upload ke Drive)</option>
             </select>
           </div>
@@ -533,6 +1102,433 @@
 
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
+    /* ==================== 1. AUTO METALLIC THEME ENGINE (30 DETIK) ==================== */
+    const METALLIC_THEMES = [
+      {
+        id: 'blue',
+        name: 'Biru Metalik',
+        bg1: '#040914',
+        bg2: '#0c2348',
+        bg3: '#1b437a',
+        sheen: 'rgba(125, 211, 252, 0.24)',
+        accent: '#38bdf8',
+        accentSoft: '#bae6fd',
+        accentDark: '#0284c7',
+        btnText: '#041122',
+        holoCore: '#7dd3fc',
+        holoMid: '#0ea5e9',
+        holoGlow: 'rgba(56, 189, 248, 0.55)',
+        cardBg: 'rgba(7, 17, 36, 0.74)',
+        cardBorder: 'rgba(56, 189, 248, 0.34)',
+        navBg: 'rgba(5, 12, 26, 0.88)'
+      },
+      {
+        id: 'pink',
+        name: 'Pink Metalik',
+        bg1: '#160510',
+        bg2: '#431032',
+        bg3: '#7d1d58',
+        sheen: 'rgba(249, 168, 212, 0.24)',
+        accent: '#f472b6',
+        accentSoft: '#fbcfe8',
+        accentDark: '#db2777',
+        btnText: '#1f0515',
+        holoCore: '#f9a8d4',
+        holoMid: '#ec4899',
+        holoGlow: 'rgba(244, 114, 182, 0.55)',
+        cardBg: 'rgba(30, 8, 23, 0.74)',
+        cardBorder: 'rgba(244, 114, 182, 0.36)',
+        navBg: 'rgba(22, 6, 16, 0.88)'
+      },
+      {
+        id: 'silver',
+        name: 'Abu-abu Metalik',
+        bg1: '#0b0d11',
+        bg2: '#242933',
+        bg3: '#4b5563',
+        sheen: 'rgba(226, 232, 240, 0.26)',
+        accent: '#cbd5e1',
+        accentSoft: '#f8fafc',
+        accentDark: '#64748b',
+        btnText: '#0f172a',
+        holoCore: '#f1f5f9',
+        holoMid: '#94a3b8',
+        holoGlow: 'rgba(203, 213, 225, 0.5)',
+        cardBg: 'rgba(17, 20, 26, 0.76)',
+        cardBorder: 'rgba(203, 213, 225, 0.34)',
+        navBg: 'rgba(12, 15, 20, 0.88)'
+      },
+      {
+        id: 'gold',
+        name: 'Emas Metalik',
+        bg1: '#120d04',
+        bg2: '#3b2a09',
+        bg3: '#755312',
+        sheen: 'rgba(253, 224, 71, 0.24)',
+        accent: '#fbbf24',
+        accentSoft: '#fef08a',
+        accentDark: '#d97706',
+        btnText: '#1c1303',
+        holoCore: '#fde68a',
+        holoMid: '#f59e0b',
+        holoGlow: 'rgba(251, 191, 36, 0.55)',
+        cardBg: 'rgba(24, 18, 6, 0.76)',
+        cardBorder: 'rgba(251, 191, 36, 0.36)',
+        navBg: 'rgba(18, 13, 4, 0.88)'
+      }
+    ];
+
+    let currentMetallicIdx = 0;
+    let metallicCountdown = 30;
+    let autoMetallicEnabled = true;
+    let metallicIntervalId = null;
+
+    function applyMetallicTheme(idx) {
+      currentMetallicIdx = idx % METALLIC_THEMES.length;
+      const t = METALLIC_THEMES[currentMetallicIdx];
+      const root = document.documentElement;
+      const bgEl = document.getElementById('dynamic-bg');
+      const sheenEl = document.getElementById('metallic-sheen-layer');
+
+      document.body.classList.remove('light-mode');
+      root.style.setProperty('--metal-bg-1', t.bg1);
+      root.style.setProperty('--metal-bg-2', t.bg2);
+      root.style.setProperty('--metal-bg-3', t.bg3);
+      root.style.setProperty('--metal-sheen', t.sheen);
+      root.style.setProperty('--accent', t.accent);
+      root.style.setProperty('--accent-soft', t.accentSoft);
+      root.style.setProperty('--accent-dark', t.accentDark);
+      root.style.setProperty('--btn-text', t.btnText);
+      root.style.setProperty('--holo-core', t.holoCore);
+      root.style.setProperty('--holo-mid', t.holoMid);
+      root.style.setProperty('--holo-glow', t.holoGlow);
+      root.style.setProperty('--card-bg', t.cardBg);
+      root.style.setProperty('--card-border', t.cardBorder);
+      root.style.setProperty('--nav-bg', t.navBg);
+      root.style.setProperty('--bg-overlay', 0);
+
+      bgEl.style.backgroundColor = t.bg1;
+      bgEl.style.backgroundImage = `
+        radial-gradient(circle at 18% 20%, ${t.holoGlow} 0%, transparent 42%),
+        radial-gradient(circle at 82% 78%, ${t.sheen} 0%, transparent 46%),
+        linear-gradient(135deg, ${t.bg1} 0%, ${t.bg2} 48%, ${t.bg3} 72%, ${t.bg1} 100%)
+      `;
+      sheenEl.style.opacity = '1';
+
+      const nameEl = document.getElementById('theme-status-name');
+      const mobNameEl = document.getElementById('mobile-theme-name');
+      if (nameEl) nameEl.textContent = t.name;
+      if (mobNameEl) mobNameEl.textContent = t.name;
+    }
+
+    function updateCountdownDisplay() {
+      const text = autoMetallicEnabled ? `${metallicCountdown}d` : 'Jeda';
+      const el = document.getElementById('theme-countdown');
+      const mobEl = document.getElementById('mobile-theme-countdown');
+      if (el) el.textContent = text;
+      if (mobEl) mobEl.textContent = text;
+    }
+
+    function startMetallicAutoCycle() {
+      applyMetallicTheme(currentMetallicIdx);
+      updateCountdownDisplay();
+      if (metallicIntervalId) clearInterval(metallicIntervalId);
+      metallicIntervalId = setInterval(() => {
+        if (!autoMetallicEnabled) return;
+        metallicCountdown--;
+        if (metallicCountdown <= 0) {
+          metallicCountdown = 30;
+          applyMetallicTheme((currentMetallicIdx + 1) % METALLIC_THEMES.length);
+        }
+        updateCountdownDisplay();
+      }, 1000);
+    }
+
+    function selectMetallicTheme(idx) {
+      metallicCountdown = 30;
+      applyMetallicTheme(idx);
+      updateCountdownDisplay();
+      showToast(`Tema diubah ke ${METALLIC_THEMES[idx].name}`);
+    }
+
+    function toggleAutoMetallic() {
+      autoMetallicEnabled = !autoMetallicEnabled;
+      const iconHtml = autoMetallicEnabled ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+      const btn = document.getElementById('btn-auto-metallic');
+      const mobBtn = document.getElementById('mobile-btn-auto');
+      if (btn) btn.innerHTML = iconHtml;
+      if (mobBtn) mobBtn.innerHTML = iconHtml;
+      updateCountdownDisplay();
+      showToast(autoMetallicEnabled ? 'Rotasi warna metalik 30 detik dilanjutkan' : 'Rotasi warna metalik dijeda');
+    }
+
+    /* ==================== 2. HOLOGRAM HEAD ANIMATOR (BLINK + SILENT MOUTH) ==================== */
+    let isHoloSpeaking = false;
+    let holoAutoTalk = true;
+    let holoTypeTimer = null;
+    let holoMouthTimer = null;
+    let holoAutoCycleTimer = null;
+    let holoScriptIndex = 0;
+
+    function triggerSingleBlink(duration = 135) {
+      const lidL = document.getElementById('holo-lid-left');
+      const lidR = document.getElementById('holo-lid-right');
+      if (!lidL || !lidR) return;
+      lidL.style.transform = 'scaleY(1)';
+      lidR.style.transform = 'scaleY(1)';
+      setTimeout(() => {
+        lidL.style.transform = 'scaleY(0)';
+        lidR.style.transform = 'scaleY(0)';
+      }, duration);
+    }
+
+    function startBlinkLoop() {
+      const scheduleNext = () => {
+        const delay = 2200 + Math.random() * 3200;
+        setTimeout(() => {
+          triggerSingleBlink(130);
+          // Sesekali kedip ganda agar tampak alami
+          if (Math.random() < 0.28) {
+            setTimeout(() => triggerSingleBlink(110), 230);
+          }
+          scheduleNext();
+        }, delay);
+      };
+      scheduleNext();
+    }
+
+    function setMouthOpenLevel(level) {
+      // level: 0 (tutup), 1 (sedikit), 2 (sedang), 3 (lebar)
+      const upper = document.getElementById('holo-lip-upper');
+      const lower = document.getElementById('holo-lip-lower');
+      const cavity = document.getElementById('holo-mouth-cavity');
+      const energy = document.getElementById('holo-mouth-energy');
+      if (!upper || !lower || !cavity || !energy) return;
+
+      const states = [
+        { u: 'M98 171 Q110 165 120 168 Q130 165 142 171', l: 'M99 171 Q120 176 141 171', ry: 1.2, ery: 0.6, op: 0.3 },
+        { u: 'M98 170 Q110 163 120 166 Q130 163 142 170', l: 'M99 172 Q120 182 141 172', ry: 4.5, ery: 2.2, op: 0.7 },
+        { u: 'M97 169 Q110 161 120 164 Q130 161 143 169', l: 'M98 173 Q120 188 142 173', ry: 7.5, ery: 3.8, op: 0.9 },
+        { u: 'M98 168 Q110 159 120 162 Q130 159 142 168', l: 'M99 174 Q120 193 141 174', ry: 10.2, ery: 5.2, op: 1.0 }
+      ];
+      const st = states[level] || states[0];
+      upper.setAttribute('d', st.u);
+      lower.setAttribute('d', st.l);
+      cavity.setAttribute('ry', st.ry);
+      energy.setAttribute('ry', st.ery);
+      energy.setAttribute('opacity', st.op);
+    }
+
+    function setSpeakingVisual(active) {
+      isHoloSpeaking = active;
+      const svg = document.getElementById('holo-head-svg');
+      const wave = document.getElementById('silent-wave');
+      const badge = document.getElementById('holo-state-badge');
+
+      if (svg) svg.classList.toggle('is-speaking', active);
+      if (wave) wave.classList.toggle('active', active);
+      if (badge) badge.textContent = active ? 'SPEAKING' : 'STANDBY';
+
+      if (holoMouthTimer) {
+        clearInterval(holoMouthTimer);
+        holoMouthTimer = null;
+      }
+
+      if (active) {
+        const pattern = [1, 3, 2, 1, 2, 3, 0, 2, 1, 3, 2];
+        let step = 0;
+        holoMouthTimer = setInterval(() => {
+          const level = pattern[step % pattern.length];
+          setMouthOpenLevel(level);
+          step++;
+        }, 105);
+      } else {
+        setMouthOpenLevel(0);
+      }
+    }
+
+    function hologramSpeak(message) {
+      const box = document.getElementById('holo-speech-text');
+      if (!box) return;
+      if (holoTypeTimer) clearInterval(holoTypeTimer);
+
+      box.textContent = '';
+      setSpeakingVisual(true);
+
+      let idx = 0;
+      const text = String(message || '');
+      holoTypeTimer = setInterval(() => {
+        idx++;
+        box.textContent = text.slice(0, idx) + (idx < text.length ? '▌' : '');
+        if (idx >= text.length) {
+          clearInterval(holoTypeTimer);
+          holoTypeTimer = null;
+          setSpeakingVisual(false);
+        }
+      }, 34);
+    }
+
+    function getDynamicHoloScripts() {
+      const s = publicData.settings || {};
+      const name = s.name || 'Developer';
+      const role = s.role || 'Full-Stack Developer';
+      const projCount = publicData.projects.length;
+      const artCount = publicData.articles.length;
+      const apkCount = publicData.projects.filter(p => p.apk_url).length;
+      const skillsArr = String(s.skills || '').split(',').map(x => x.trim()).filter(Boolean);
+      const topSkills = skillsArr.slice(0, 5).join(', ') || 'Full-Stack Technologies';
+      const latestProj = publicData.projects[0] ? publicData.projects[0].title : 'portofolio terbaru';
+
+      return {
+        home: `Halo! Saya pemandu hologram portofolio ${name} (${role}). Seluruh data proyek & studi kasus di sini tersinkronisasi langsung dari database.`,
+        telemetry: `Status sistem aktif: terdeteksi ${projCount} proyek unggulan, ${apkCount} aplikasi Android (.apk) siap unduh, dan ${artCount} artikel studi kasus terpublikasi.`,
+        about: `Keahlian utama yang dipindai pada radar meliputi ${topSkills}${skillsArr.length > 5 ? ` serta ${skillsArr.length - 5} teknologi lainnya` : ''}.`,
+        projects: `Menampilkan ${projCount} proyek terintegrasi. Klik salah satu kartu proyek untuk membuka detail fitur, live demo, atau unduhan APK.`,
+        articles: `Tersedia ${artCount} artikel & studi kasus mendalam yang membahas arsitektur sistem dan implementasi nyata.`,
+        contact: `Siap berkolaborasi untuk proyek sistem informasi, aplikasi Android, atau peluang karier? Silakan kirim pesan lewat formulir di bawah.`,
+        latest: `Sorotan proyek terbaru: "${latestProj}". Gulir ke bagian Proyek untuk mengeksplorasi detail lengkapnya.`
+      };
+    }
+
+    function hologramSpeakSection(sectionKey) {
+      const scripts = getDynamicHoloScripts();
+      hologramSpeak(scripts[sectionKey] || scripts.home);
+    }
+
+    function startHoloAutoTalkLoop() {
+      if (holoAutoCycleTimer) clearInterval(holoAutoCycleTimer);
+      const keys = ['home', 'telemetry', 'about', 'latest'];
+      holoAutoCycleTimer = setInterval(() => {
+        if (!holoAutoTalk || isHoloSpeaking) return;
+        holoScriptIndex = (holoScriptIndex + 1) % keys.length;
+        hologramSpeakSection(keys[holoScriptIndex]);
+      }, 14000);
+    }
+
+    function toggleHoloAutoTalk() {
+      holoAutoTalk = !holoAutoTalk;
+      const btn = document.getElementById('holo-talk-toggle');
+      if (btn) {
+        btn.innerHTML = holoAutoTalk
+          ? '<i class="fa-solid fa-comment-dots"></i> Auto'
+          : '<i class="fa-solid fa-comment-slash"></i> Manual';
+      }
+      if (!holoAutoTalk) setSpeakingVisual(false);
+    }
+
+    /* ==================== 3. ROTATING DIAGRAMS (REAL DATA FROM SHEETS) ==================== */
+    function renderRotatingDiagrams() {
+      const projTotal = publicData.projects.length;
+      const apkTotal = publicData.projects.filter(p => String(p.apk_url || '').trim() !== '').length;
+      const webDemoTotal = publicData.projects.filter(p => String(p.demo_url || '').trim() !== '').length;
+      const artTotal = publicData.articles.length;
+      const skills = String((publicData.settings || {}).skills || '')
+        .split(',').map(x => x.trim()).filter(Boolean);
+      const categories = [...new Set(publicData.projects.map(p => p.category).filter(Boolean))];
+
+      // --- 1. Rotating Donut Chart ---
+      const totalItems = projTotal + artTotal;
+      document.getElementById('donut-total-num').textContent = totalItems;
+
+      const segments = [
+        { label: 'Web/Demo', val: webDemoTotal, color: 'var(--accent)' },
+        { label: 'Android APK', val: apkTotal, color: 'var(--accent-soft)' },
+        { label: 'Studi Kasus', val: artTotal, color: 'var(--holo-mid)' }
+      ];
+      const segSum = segments.reduce((a, b) => a + b.val, 0) || 1;
+      const r = 74;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+
+      const donutCircles = segments.map(seg => {
+        const dash = (seg.val / segSum) * circ;
+        const gap = Math.max(0, circ - dash);
+        const circleMarkup = `
+          <circle cx="110" cy="110" r="${r}" fill="none"
+            stroke="${seg.color}" stroke-width="14" stroke-linecap="round"
+            stroke-dasharray="${Math.max(4, dash - 6)} ${gap + 6}"
+            stroke-dashoffset="${-offset}" opacity="0.92" />
+        `;
+        offset += dash;
+        return circleMarkup;
+      }).join('');
+
+      document.getElementById('rotating-donut-svg').innerHTML = `
+        <g class="spin-ccw">
+          <circle cx="110" cy="110" r="96" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="10 6 2 6" opacity="0.65" />
+        </g>
+        <g class="spin-slow">
+          <circle cx="110" cy="110" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14" />
+          ${donutCircles}
+        </g>
+        <g class="spin-med">
+          <circle cx="110" cy="110" r="56" fill="none" stroke="var(--accent-soft)" stroke-width="1" stroke-dasharray="4 8" opacity="0.55" />
+          <circle cx="110" cy="54" r="3" fill="#ffffff" />
+        </g>
+      `;
+
+      document.getElementById('donut-legend').innerHTML = segments.map(seg => `
+        <div class="rounded-xl bg-black/30 border border-white/10 py-2 px-1">
+          <p class="font-extrabold text-sm accent-text">${seg.val}</p>
+          <p class="text-[10px] text-muted truncate">${seg.label}</p>
+        </div>
+      `).join('');
+
+      // --- 2. Rotating Tech Stack Radar ---
+      const radarSkills = skills.slice(0, 8);
+      const count = radarSkills.length || 1;
+      const skillNodes = radarSkills.map((sk, idx) => {
+        const angle = (idx / count) * Math.PI * 2 - Math.PI / 2;
+        const dist = idx % 2 === 0 ? 74 : 52;
+        const x = 110 + Math.cos(angle) * dist;
+        const y = 110 + Math.sin(angle) * dist;
+        const shortName = sk.length > 10 ? sk.slice(0, 9) + '…' : sk;
+        return `
+          <line x1="110" y1="110" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--accent)" stroke-width="0.7" opacity="0.35" />
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--accent-soft)" class="pulse-ring" />
+          <text x="${x.toFixed(1)}" y="${(y - 7).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="600">${shortName}</text>
+        `;
+      }).join('');
+
+      document.getElementById('rotating-radar-svg').innerHTML = `
+        <defs>
+          <linearGradient id="radarSweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color: var(--accent); stop-opacity: 0.52;" />
+            <stop offset="100%" style="stop-color: var(--accent); stop-opacity: 0;" />
+          </linearGradient>
+        </defs>
+        <g class="spin-ccw">
+          <circle cx="110" cy="110" r="98" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="14 6" opacity="0.6" />
+        </g>
+        <circle cx="110" cy="110" r="78" fill="none" stroke="var(--accent-soft)" stroke-width="0.9" opacity="0.35" />
+        <circle cx="110" cy="110" r="52" fill="none" stroke="var(--accent-soft)" stroke-width="0.9" opacity="0.35" />
+        <circle cx="110" cy="110" r="26" fill="none" stroke="var(--accent-soft)" stroke-width="0.9" opacity="0.35" />
+        <line x1="110" y1="14" x2="110" y2="206" stroke="var(--accent)" stroke-width="0.6" opacity="0.28" />
+        <line x1="14" y1="110" x2="206" y2="110" stroke="var(--accent)" stroke-width="0.6" opacity="0.28" />
+        <g class="spin-radar">
+          <path d="M110 110 L110 16 A94 94 0 0 1 190 62 Z" fill="url(#radarSweepGrad)" />
+          <line x1="110" y1="110" x2="110" y2="16" stroke="var(--accent-soft)" stroke-width="1.6" />
+        </g>
+        ${skillNodes}
+        <circle cx="110" cy="110" r="5" fill="var(--accent)" />
+      `;
+      document.getElementById('radar-caption').textContent = `${skills.length} Tech Stack terdeteksi aktif pada profil.`;
+
+      // --- 3. Gyroscope Metrics ---
+      document.getElementById('gyro-apk-count').textContent = apkTotal;
+      document.getElementById('gyro-metrics').innerHTML = `
+        <div class="rounded-xl bg-black/30 border border-white/10 py-2 px-2">
+          <p class="font-extrabold text-sm accent-text">${projTotal}</p>
+          <p class="text-[10px] text-muted">Proyek Aktif</p>
+        </div>
+        <div class="rounded-xl bg-black/30 border border-white/10 py-2 px-2">
+          <p class="font-extrabold text-sm accent-text">${categories.length}</p>
+          <p class="text-[10px] text-muted">Domain Sistem</p>
+        </div>
+      `;
+    }
+
+    /* ==================== 4. UTILITIES & EXISTING PORTFOLIO LOGIC ==================== */
     function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -586,6 +1582,7 @@
       a.click();
       document.body.removeChild(a);
 
+      hologramSpeak(`Memulai unduhan file APK untuk ${p.title}.`);
       showToast(`Mengunduh ${p.title}.apk...`);
     }
 
@@ -622,7 +1619,7 @@
         ${p.image_url ? `<img src="${p.image_url}" class="w-full max-h-80 object-cover rounded-2xl mb-6" />` : ''}
         <span class="text-xs font-bold uppercase accent-text">${p.category || 'Project'}</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-3">${p.title}</h2>
-        <p class="text-muted text-sm sm:text-base leading-relaxed whitespace-pre-line mb-6">${p.summary}</p>
+        <p class="text-muted text-sm sm:text-base leading-relaxed whitespace-pre-line mb-6">${p.summary || ''}</p>
         <div class="flex flex-wrap gap-2 mb-6">
           ${String(p.tech_stack || '').split(',').filter(Boolean).map(t => `<span class="text-xs px-3 py-1 rounded-lg bg-white/10">${t.trim()}</span>`).join('')}
         </div>
@@ -740,29 +1737,16 @@
     }
 
     function applyTheme(s) {
-      const root = document.documentElement;
-      const bgEl = document.getElementById('dynamic-bg');
-      const accent = s.accent_color || '#f59e0b';
-      const overlay = s.bg_overlay !== undefined && s.bg_overlay !== '' ? s.bg_overlay : 0.65;
-      const bgType = s.bg_type || 'gradient';
-      const c1 = s.bg_color || '#0f172a';
-      const c2 = s.bg_color_2 || '#1e293b';
-
-      root.style.setProperty('--accent', accent);
-      root.style.setProperty('--bg-overlay', bgType === 'image' ? overlay : 0);
-
-      if (s.text_mode === 'light') document.body.classList.add('light-mode');
-      else document.body.classList.remove('light-mode');
-
-      if (bgType === 'solid') {
-        bgEl.style.backgroundImage = 'none';
-        bgEl.style.backgroundColor = c1;
-      } else if (bgType === 'image' && s.bg_image_url) {
-        bgEl.style.backgroundColor = c1;
+      // Tetap jalankan mode Metalik Otomatis 30 Detik secara default meskipun data Sheet lama tidak diubah.
+      // Jika admin secara khusus memilih 'image' dan sudah mengisi bg_image_url, tetap didukung.
+      if (s && s.bg_type === 'image' && s.bg_image_url) {
+        const bgEl = document.getElementById('dynamic-bg');
+        const overlay = s.bg_overlay !== undefined && s.bg_overlay !== '' ? s.bg_overlay : 0.65;
+        document.documentElement.style.setProperty('--bg-overlay', overlay);
         bgEl.style.backgroundImage = `url('${s.bg_image_url}')`;
+        document.getElementById('metallic-sheen-layer').style.opacity = '0.35';
       } else {
-        bgEl.style.backgroundColor = c1;
-        bgEl.style.backgroundImage = `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`;
+        applyMetallicTheme(currentMetallicIdx);
       }
     }
 
@@ -819,19 +1803,34 @@
         `<span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card">${sk}</span>`
       ).join('');
 
+      renderRotatingDiagrams();
       renderProjectFilters();
       renderProjects();
       renderArticles();
+
+      // Mulai sambutan hologram & loop auto-talk berdasarkan data asli
+      hologramSpeakSection('home');
+      startHoloAutoTalkLoop();
     }
 
     function renderProjectFilters() {
       const cats = ['All', ...new Set(publicData.projects.map(p => p.category).filter(Boolean))];
       document.getElementById('project-filters').innerHTML = cats.map(c => `
-        <button onclick="activeCategory='${c}'; renderProjectFilters(); renderProjects();"
+        <button onclick="selectCategoryFilter('${c.replace(/'/g, "\\'")}')"
           class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${activeCategory === c ? 'accent-bg' : 'glass-card hover:opacity-80'}">
           ${c}
         </button>
       `).join('');
+    }
+
+    function selectCategoryFilter(cat) {
+      activeCategory = cat;
+      renderProjectFilters();
+      renderProjects();
+      const filteredCount = cat === 'All'
+        ? publicData.projects.length
+        : publicData.projects.filter(p => p.category === cat).length;
+      hologramSpeak(`Filter aktif: ${cat}. Ditemukan ${filteredCount} proyek yang sesuai.`);
     }
 
     function renderProjects() {
@@ -851,12 +1850,12 @@
             ${p.image_url
               ? `<img src="${p.image_url}" alt="${p.title}" class="w-full h-full object-cover" />`
               : `<div class="w-full h-full flex items-center justify-center text-3xl opacity-30"><i class="fa-solid fa-code"></i></div>`}
-            <span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-black/70 text-white">${p.category || 'Project'}</span>
+            <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-black/75 text-white max-w-[72%] truncate">${p.category || 'Project'}</span>
             ${p.apk_url ? `<span class="absolute top-3 right-3 text-[10px] font-bold px-2 py-1 rounded-lg bg-emerald-600/90 text-white"><i class="fa-brands fa-android mr-1"></i>APK</span>` : ''}
           </div>
           <div class="p-5 flex-1 flex flex-col">
-            <h3 class="font-bold text-lg mb-1">${p.title}</h3>
-            <p class="text-muted text-xs line-clamp-3 mb-4 flex-1">${p.summary}</p>
+            <h3 class="font-bold text-base mb-1.5 line-clamp-2">${p.title}</h3>
+            <p class="text-muted text-xs line-clamp-3 mb-4 flex-1">${p.summary || 'Klik untuk melihat detail proyek, demo, dan tautan unduhan.'}</p>
             <div class="flex flex-wrap gap-1.5">
               ${String(p.tech_stack || '').split(',').filter(Boolean).slice(0, 4).map(t =>
                 `<span class="text-[10px] px-2 py-0.5 rounded-md bg-white/10">${t.trim()}</span>`
@@ -881,11 +1880,11 @@
               : `<div class="w-full h-full flex items-center justify-center text-3xl opacity-30"><i class="fa-solid fa-newspaper"></i></div>`}
           </div>
           <div class="p-5 flex-1 flex flex-col">
-            <div class="flex items-center justify-between text-[11px] text-muted mb-2">
-              <span class="accent-text font-semibold">${a.category || 'Artikel'}</span>
-              <span>${a.created_at ? new Date(a.created_at).toLocaleDateString('id-ID') : ''}</span>
+            <div class="flex items-center justify-between gap-2 text-[11px] text-muted mb-2">
+              <span class="accent-text font-semibold truncate">${a.category || 'Artikel'}</span>
+              <span class="shrink-0">${a.created_at ? new Date(a.created_at).toLocaleDateString('id-ID') : ''}</span>
             </div>
-            <h3 class="font-bold text-base mb-2">${a.title}</h3>
+            <h3 class="font-bold text-base mb-2 line-clamp-2">${a.title}</h3>
             <p class="text-muted text-xs line-clamp-3 flex-1">${stripHtml(a.content)}</p>
           </div>
         </div>
@@ -902,6 +1901,7 @@
       document.getElementById('detail-content').scrollTop = 0;
       document.getElementById('detail-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      hologramSpeak(`Membuka detail proyek: ${p.title}.`);
     }
 
     function openArticleDetail(id) {
@@ -914,6 +1914,7 @@
       document.getElementById('detail-content').scrollTop = 0;
       document.getElementById('detail-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      hologramSpeak(`Membuka studi kasus: ${a.title}.`);
     }
 
     function closeDetailModal() {
@@ -937,8 +1938,11 @@
           subject: document.getElementById('c-subject').value,
           message: document.getElementById('c-message').value
         });
-        if (res.status === 'success') { showToast(res.message); e.target.reset(); }
-        else showToast(res.message, true);
+        if (res.status === 'success') {
+          showToast(res.message);
+          hologramSpeak('Terima kasih! Pesan Anda berhasil dikirim ke database inbox.');
+          e.target.reset();
+        } else showToast(res.message, true);
       } catch {
         showToast('Gagal mengirim pesan', true);
       } finally {
@@ -946,6 +1950,7 @@
       }
     });
 
+    /* ==================== 5. ADMIN DASHBOARD LOGIC ==================== */
     function openAdminGate() {
       if (getAuth()) openAdminDashboard();
       else document.getElementById('login-modal').classList.remove('hidden');
@@ -1026,10 +2031,10 @@
       badge.textContent = unread;
       badge.classList.toggle('hidden', unread === 0);
 
-      document.getElementById('t-bg-type').value = s.bg_type || 'gradient';
+      document.getElementById('t-bg-type').value = s.bg_type || 'metallic_auto';
       document.getElementById('t-bg-color').value = s.bg_color || '#0f172a';
       document.getElementById('t-bg-color-2').value = s.bg_color_2 || '#1e293b';
-      document.getElementById('t-accent').value = s.accent_color || '#f59e0b';
+      document.getElementById('t-accent').value = s.accent_color || '#38bdf8';
       document.getElementById('t-bg-url').value = s.bg_image_url || '';
       document.getElementById('t-text-mode').value = s.text_mode || 'dark';
       document.getElementById('t-overlay').value = s.bg_overlay || '0.65';
@@ -1364,6 +2369,9 @@
       if (res.status === 'success') { adminData = res.data; renderAdminAll(); showToast('Pesan dihapus'); }
     }
 
+    /* ==================== INIT ==================== */
+    startMetallicAutoCycle();
+    startBlinkLoop();
     loadPublicPortfolio();
   </script>
 </body>
