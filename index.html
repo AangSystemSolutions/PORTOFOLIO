@@ -43,7 +43,7 @@
       overflow-x: hidden;
     }
 
-    /* ===== METALLIC DYNAMIC BACKGROUND ===== */
+    /* ===== METALLIC DYNAMIC BACKGROUND (5 DETIK) ===== */
     #dynamic-bg {
       position: fixed;
       inset: 0;
@@ -55,7 +55,7 @@
         linear-gradient(135deg, var(--metal-bg-1) 0%, var(--metal-bg-2) 48%, var(--metal-bg-3) 72%, var(--metal-bg-1) 100%);
       background-size: cover;
       background-position: center;
-      transition: background 1.4s ease, filter 1.4s ease;
+      transition: background 0.9s ease, background-color 0.9s ease, filter 0.9s ease;
     }
 
     #metallic-sheen-layer {
@@ -79,7 +79,7 @@
           var(--metal-sheen) 52%,
           transparent 75%
         );
-      animation: metallicSweep 12s ease-in-out infinite;
+      animation: metallicSweep 10s ease-in-out infinite;
       transition: opacity 0.8s ease;
     }
 
@@ -111,7 +111,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      transition: border-color 1.2s ease, box-shadow 1.2s ease, background 1.2s ease, transform 0.25s ease;
+      transition: border-color 0.85s ease, box-shadow 0.85s ease, background 0.85s ease, transform 0.25s ease;
     }
 
     .glass-card:hover {
@@ -121,80 +121,92 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
+    .hero-photo-frame {
+      background: linear-gradient(145deg, var(--accent-soft), var(--accent), var(--accent-dark));
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.45),
+        0 0 28px var(--holo-glow);
+      transition: background 0.85s ease, box-shadow 0.85s ease, transform 0.3s ease;
+    }
+
+    .hero-photo-frame:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
     .nav-bar {
       background: var(--nav-bg);
       border-bottom: 1px solid var(--card-border);
       backdrop-filter: blur(16px);
-      transition: background 1.2s ease, border-color 1.2s ease;
+      transition: background 0.85s ease, border-color 0.85s ease;
     }
 
     .accent-bg {
       background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent) 45%, var(--accent-dark) 100%);
       color: var(--btn-text);
       box-shadow: 0 4px 18px var(--holo-glow), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-      transition: all 1.2s ease;
+      transition: all 0.85s ease;
     }
 
     .accent-text {
       color: var(--accent);
-      transition: color 1.2s ease;
+      transition: color 0.85s ease;
     }
 
     .metallic-gradient-text {
       background: linear-gradient(135deg, #ffffff 10%, var(--accent-soft) 45%, var(--accent) 85%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      transition: all 1.2s ease;
+      transition: all 0.85s ease;
     }
 
-    .accent-border { border-color: var(--accent); transition: border-color 1.2s ease; }
+    .accent-border { border-color: var(--accent); transition: border-color 0.85s ease; }
     .text-muted { color: var(--text-secondary); }
 
-    /* ===== HOLOGRAM CHAMBER & ZORDON HEAD ANIMATIONS ===== */
+    /* ===== HOLOGRAM CHAMBER & GREEK GOD SCULPTED HEAD ===== */
     .holo-chamber-wrap {
       position: relative;
       border-radius: 1.75rem;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.65));
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.68));
       border: 1px solid var(--card-border);
-      box-shadow: 0 0 45px var(--holo-glow), inset 0 0 30px rgba(0, 0, 0, 0.65);
-      transition: border-color 1.2s ease, box-shadow 1.2s ease;
+      box-shadow: 0 0 48px var(--holo-glow), inset 0 0 34px rgba(0, 0, 0, 0.68);
+      transition: border-color 0.85s ease, box-shadow 0.85s ease;
     }
 
     .holo-tube-glass {
       position: relative;
-      width: 240px;
-      height: 310px;
+      width: 262px;
+      height: 328px;
       margin: 0 auto;
-      border-radius: 120px / 22px;
+      border-radius: 132px / 24px;
       background:
         linear-gradient(90deg,
-          rgba(255, 255, 255, 0.14) 0%,
-          rgba(255, 255, 255, 0.02) 18%,
+          rgba(255, 255, 255, 0.16) 0%,
+          rgba(255, 255, 255, 0.03) 16%,
           transparent 50%,
-          rgba(255, 255, 255, 0.03) 82%,
-          rgba(255, 255, 255, 0.16) 100%
+          rgba(255, 255, 255, 0.03) 84%,
+          rgba(255, 255, 255, 0.18) 100%
         ),
-        radial-gradient(ellipse at 50% 50%, var(--holo-glow) 0%, transparent 72%);
+        radial-gradient(ellipse at 50% 46%, var(--holo-glow) 0%, rgba(255, 255, 255, 0.04) 44%, transparent 74%);
       border-left: 1.5px solid var(--accent);
       border-right: 1.5px solid var(--accent);
       box-shadow:
-        inset 0 0 28px var(--holo-glow),
-        0 0 28px var(--holo-glow);
+        inset 0 0 34px var(--holo-glow),
+        0 0 30px var(--holo-glow);
       overflow: hidden;
-      transition: border-color 1.2s ease, box-shadow 1.2s ease;
+      transition: border-color 0.85s ease, box-shadow 0.85s ease;
     }
 
     .holo-cap-top, .holo-cap-bottom {
-      width: 256px;
+      width: 278px;
       height: 22px;
       margin: 0 auto;
       border-radius: 9999px;
       background: linear-gradient(90deg, #0f172a 0%, var(--accent-soft) 32%, var(--accent) 50%, var(--accent-dark) 75%, #0f172a 100%);
-      box-shadow: 0 0 20px var(--holo-glow), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 22px var(--holo-glow), inset 0 2px 3px rgba(255, 255, 255, 0.5);
       position: relative;
-      z-index: 3;
-      transition: background 1.2s ease, box-shadow 1.2s ease;
+      z-index: 4;
+      transition: background 0.85s ease, box-shadow 0.85s ease;
     }
 
     .holo-scanline {
@@ -203,57 +215,67 @@
       pointer-events: none;
       background: repeating-linear-gradient(
         0deg,
-        rgba(255, 255, 255, 0.04) 0px,
-        rgba(255, 255, 255, 0.04) 1px,
+        rgba(255, 255, 255, 0.038) 0px,
+        rgba(255, 255, 255, 0.038) 1px,
         transparent 1px,
-        transparent 4px
+        transparent 3.5px
       );
-      z-index: 4;
+      z-index: 5;
     }
 
     .holo-beam-sweep {
       position: absolute;
       left: 0;
       right: 0;
-      height: 36px;
+      height: 44px;
       background: linear-gradient(180deg, transparent, var(--holo-glow), transparent);
-      opacity: 0.45;
-      animation: scanSweep 3.8s linear infinite;
+      opacity: 0.42;
+      animation: scanSweep 3.6s linear infinite;
       pointer-events: none;
-      z-index: 4;
+      z-index: 5;
     }
 
     @keyframes scanSweep {
-      0% { top: -40px; }
-      100% { top: 320px; }
+      0% { top: -48px; }
+      100% { top: 336px; }
     }
 
     .holo-head-svg {
-      animation: holoFloat 4.2s ease-in-out infinite;
-      filter: drop-shadow(0 0 12px var(--holo-glow));
-      transition: filter 1.2s ease;
+      animation: holoFloat 4.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 14px var(--holo-glow));
+      transition: filter 0.85s ease;
     }
 
     .holo-head-svg.is-speaking {
-      animation: holoFloatSpeak 1.8s ease-in-out infinite;
-      filter: drop-shadow(0 0 18px var(--holo-core));
+      animation: holoFloatSpeak 1.9s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px var(--holo-core));
     }
 
     @keyframes holoFloat {
       0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-6px) scale(1.012); }
+      50% { transform: translateY(-5px) scale(1.012); }
     }
 
     @keyframes holoFloatSpeak {
-      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1.01); }
-      35% { transform: translateY(-4px) rotate(-0.9deg) scale(1.02); }
-      70% { transform: translateY(-2px) rotate(0.9deg) scale(1.015); }
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1.012); }
+      35% { transform: translateY(-3.5px) rotate(-0.75deg) scale(1.022); }
+      70% { transform: translateY(-1.5px) rotate(0.75deg) scale(1.016); }
     }
 
     .holo-eyelid {
-      transition: transform 0.09s ease-in-out;
+      transition: transform 0.085s ease-in-out;
       transform-box: fill-box;
       transform-origin: center top;
+    }
+
+    .holo-orbit-ring {
+      animation: orbitTiltPulse 6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes orbitTiltPulse {
+      0%, 100% { opacity: 0.72; transform: scale(1) rotate(0deg); }
+      50% { opacity: 0.98; transform: scale(1.02) rotate(1.5deg); }
     }
 
     .holo-particle {
@@ -265,13 +287,14 @@
       box-shadow: 0 0 8px var(--accent);
       animation: riseUp 4.5s linear infinite;
       opacity: 0;
+      z-index: 4;
     }
 
     @keyframes riseUp {
-      0% { transform: translateY(290px) scale(0.5); opacity: 0; }
-      20% { opacity: 0.9; }
-      80% { opacity: 0.6; }
-      100% { transform: translateY(-10px) scale(1.2); opacity: 0; }
+      0% { transform: translateY(310px) scale(0.5); opacity: 0; }
+      20% { opacity: 0.92; }
+      80% { opacity: 0.65; }
+      100% { transform: translateY(-12px) scale(1.25); opacity: 0; }
     }
 
     /* ===== ROTATING DIAGRAMS & HUD RINGS ===== */
@@ -384,18 +407,18 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <a href="#home" id="nav-brand" class="font-extrabold text-lg tracking-tight metallic-gradient-text truncate">Portofolio</a>
 
-        <!-- Metallic Auto-Cycle HUD Indicator (30 detik) -->
+        <!-- Metallic Auto-Cycle HUD Indicator (5 detik) -->
         <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full glass-card text-[11px]">
           <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent); box-shadow: 0 0 8px var(--accent);"></span>
           <span id="theme-status-name" class="font-bold accent-text">Biru Metalik</span>
-          <span id="theme-countdown" class="text-muted font-mono">30d</span>
+          <span id="theme-countdown" class="text-muted font-mono">5 dtk</span>
           <div class="flex items-center gap-1.5 pl-1 border-l border-white/15">
             <button onclick="selectMetallicTheme(0)" title="Biru Metalik" class="w-3.5 h-3.5 rounded-full bg-sky-400 border border-white/40 hover:scale-125 transition"></button>
             <button onclick="selectMetallicTheme(1)" title="Pink Metalik" class="w-3.5 h-3.5 rounded-full bg-pink-400 border border-white/40 hover:scale-125 transition"></button>
             <button onclick="selectMetallicTheme(2)" title="Abu-abu Metalik" class="w-3.5 h-3.5 rounded-full bg-slate-300 border border-white/40 hover:scale-125 transition"></button>
             <button onclick="selectMetallicTheme(3)" title="Emas Metalik" class="w-3.5 h-3.5 rounded-full bg-amber-400 border border-white/40 hover:scale-125 transition"></button>
           </div>
-          <button onclick="toggleAutoMetallic()" id="btn-auto-metallic" title="Jeda / Lanjut Otomatis 30 Detik" class="ml-0.5 text-xs hover:opacity-80 accent-text">
+          <button onclick="toggleAutoMetallic()" id="btn-auto-metallic" title="Jeda / Lanjut Otomatis 5 Detik" class="ml-0.5 text-xs hover:opacity-80 accent-text">
             <i class="fa-solid fa-pause"></i>
           </button>
         </div>
@@ -421,7 +444,7 @@
       <div id="mobile-menu" class="hidden lg:hidden px-6 pb-4 space-y-2.5 text-sm font-medium border-t border-white/10 pt-3">
         <!-- Mobile Metallic Switcher -->
         <div class="flex items-center justify-between pb-2 border-b border-white/10 text-xs">
-          <span>Tema: <strong id="mobile-theme-name" class="accent-text">Biru Metalik</strong> (<span id="mobile-theme-countdown" class="font-mono">30d</span>)</span>
+          <span>Tema: <strong id="mobile-theme-name" class="accent-text">Biru Metalik</strong> (<span id="mobile-theme-countdown" class="font-mono">5 dtk</span>)</span>
           <div class="flex items-center gap-2">
             <button onclick="selectMetallicTheme(0)" class="w-4 h-4 rounded-full bg-sky-400 border border-white/40"></button>
             <button onclick="selectMetallicTheme(1)" class="w-4 h-4 rounded-full bg-pink-400 border border-white/40"></button>
@@ -439,20 +462,27 @@
       </div>
     </header>
 
-    <!-- Hero Section + Zordon Holographic AI Chamber -->
+    <!-- Hero Section + Sculpted Greek God Holographic AI Chamber -->
     <section id="home" class="pt-28 pb-16 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
-        <!-- Left: Profile Identity -->
+        <!-- Left: Profile Identity (Larger Profile Photo) -->
         <div class="lg:col-span-7 space-y-5">
-          <div class="flex items-center gap-4">
-            <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden glass-card p-1 shrink-0">
-              <img id="hero-photo" src="https://ui-avatars.com/api/?name=Portfolio&size=512&background=0f172a&color=38bdf8" alt="Foto Profil" class="w-full h-full object-cover rounded-xl" />
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+            <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-3xl p-1 hero-photo-frame shrink-0">
+              <div class="w-full h-full rounded-[1.25rem] overflow-hidden bg-slate-950/60">
+                <img id="hero-photo" src="https://ui-avatars.com/api/?name=Portfolio&size=512&background=0f172a&color=38bdf8" alt="Foto Profil" class="w-full h-full object-cover object-top" />
+              </div>
+              <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-emerald-400 border-[3px] border-slate-950 shadow-lg" title="Online & Siap Berkolaborasi"></span>
             </div>
-            <div>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full glass-card accent-text">
+            <div class="space-y-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full glass-card accent-text">
                 <i class="fa-solid fa-microchip"></i> Interactive Hologram Portfolio
               </span>
-              <p class="text-xs text-muted mt-1.5">Tema metalik berganti otomatis setiap 30 detik</p>
+              <p class="text-xs sm:text-sm text-muted">Tema metalik berganti otomatis setiap 5 detik</p>
+              <div class="flex items-center gap-2 text-[11px] text-muted">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Tersinkronisasi langsung dengan Google Sheets</span>
+              </div>
             </div>
           </div>
 
@@ -480,13 +510,13 @@
           </div>
         </div>
 
-        <!-- Right: Holographic Head-to-Neck Chamber (Blinking & Talking Mouth - Silent) -->
+        <!-- Right: Classical Greek God Holographic Chamber (Blinking & Realistic Talking Mouth) -->
         <div class="lg:col-span-5">
           <div class="holo-chamber-wrap p-5 sm:p-6">
             <!-- Top HUD Header -->
             <div class="flex items-center justify-between text-[11px] font-mono mb-3">
               <span class="flex items-center gap-1.5 accent-text font-bold">
-                <i class="fa-solid fa-satellite-dish"></i> HOLO-GUIDE v3.0
+                <i class="fa-solid fa-satellite-dish"></i> HOLO-GUIDE v3.5
               </span>
               <div class="flex items-center gap-2">
                 <div id="silent-wave" class="silent-wave flex items-center gap-0.5 h-4">
@@ -496,17 +526,30 @@
               </div>
             </div>
 
-            <!-- Chamber Stage with Orbiting Rotating Rings -->
+            <!-- Chamber Stage with 3D Orbiting Rings -->
             <div class="relative flex flex-col items-center justify-center py-2">
-              <!-- Background Rotating HUD Rings behind the Tube -->
-              <svg viewBox="0 0 340 340" class="absolute w-[315px] h-[315px] pointer-events-none opacity-65">
+              <!-- Back Rotating HUD & 3D Orbital Rings -->
+              <svg viewBox="0 0 360 360" class="absolute w-[345px] h-[345px] pointer-events-none opacity-80">
+                <defs>
+                  <linearGradient id="orbitRingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color: var(--accent-soft); stop-opacity: 0.9;" />
+                    <stop offset="50%" style="stop-color: #ffffff; stop-opacity: 0.95;" />
+                    <stop offset="100%" style="stop-color: var(--accent); stop-opacity: 0.35;" />
+                  </linearGradient>
+                </defs>
                 <g class="spin-slow">
-                  <circle cx="170" cy="170" r="158" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="14 8 3 8" />
-                  <circle cx="170" cy="12" r="3.5" fill="var(--accent-soft)" />
-                  <circle cx="170" cy="328" r="3.5" fill="var(--accent-soft)" />
+                  <circle cx="180" cy="180" r="164" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="14 8 3 8" opacity="0.65" />
+                  <circle cx="180" cy="16" r="3.5" fill="var(--accent-soft)" />
+                  <circle cx="180" cy="344" r="3.5" fill="var(--accent-soft)" />
                 </g>
                 <g class="spin-ccw">
-                  <circle cx="170" cy="170" r="138" fill="none" stroke="var(--accent-soft)" stroke-width="1.2" stroke-dasharray="42 18 8 18" opacity="0.6" />
+                  <circle cx="180" cy="180" r="144" fill="none" stroke="var(--accent-soft)" stroke-width="1.1" stroke-dasharray="40 18 8 18" opacity="0.45" />
+                </g>
+                <!-- Tilted 3D Energy Orbits like Apollo Hologram -->
+                <g class="holo-orbit-ring">
+                  <ellipse cx="180" cy="195" rx="160" ry="44" fill="none" stroke="url(#orbitRingGrad)" stroke-width="1.5" opacity="0.75" />
+                  <ellipse cx="180" cy="195" rx="134" ry="33" fill="none" stroke="var(--accent-soft)" stroke-width="1" stroke-dasharray="8 6" opacity="0.6" />
+                  <ellipse cx="180" cy="190" rx="152" ry="52" transform="rotate(-11 180 190)" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0.55" />
                 </g>
               </svg>
 
@@ -519,136 +562,305 @@
                 <div class="holo-beam-sweep"></div>
 
                 <!-- Floating Energy Particles -->
-                <span class="holo-particle" style="left: 16%; animation-delay: 0s;"></span>
-                <span class="holo-particle" style="left: 34%; animation-delay: 1.2s;"></span>
-                <span class="holo-particle" style="left: 52%; animation-delay: 2.4s;"></span>
-                <span class="holo-particle" style="left: 72%; animation-delay: 0.7s;"></span>
+                <span class="holo-particle" style="left: 14%; animation-delay: 0s;"></span>
+                <span class="holo-particle" style="left: 28%; animation-delay: 1.4s;"></span>
+                <span class="holo-particle" style="left: 48%; animation-delay: 2.3s;"></span>
+                <span class="holo-particle" style="left: 68%; animation-delay: 0.7s;"></span>
                 <span class="holo-particle" style="left: 84%; animation-delay: 1.9s;"></span>
 
-                <!-- Sculpted Holographic Human Head to Neck SVG (Blinks + Moves Mouth) -->
-                <svg id="holo-head-svg" viewBox="0 0 240 300" class="holo-head-svg w-[215px] h-[275px] relative z-10">
+                <!-- Sculpted Classical Greek God Hologram Bust (Apollo / David Inspired) -->
+                <svg id="holo-head-svg" viewBox="0 0 260 320" class="holo-head-svg w-[248px] h-[312px] relative z-10">
                   <defs>
-                    <linearGradient id="holoSkinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" style="stop-color: var(--accent-soft); stop-opacity: 0.92;" />
-                      <stop offset="45%" style="stop-color: var(--holo-mid); stop-opacity: 0.62;" />
-                      <stop offset="82%" style="stop-color: var(--accent-dark); stop-opacity: 0.45;" />
-                      <stop offset="100%" style="stop-color: var(--accent-dark); stop-opacity: 0.04;" />
-                    </linearGradient>
-                    <radialGradient id="holoFaceHighlight" cx="50%" cy="38%" r="55%">
-                      <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.52;" />
-                      <stop offset="55%" style="stop-color: var(--holo-core); stop-opacity: 0.2;" />
-                      <stop offset="100%" style="stop-color: transparent; stop-opacity: 0;" />
+                    <!-- Classical Marble-to-Hologram Skin Luminance -->
+                    <radialGradient id="greekMarbleBase" cx="46%" cy="34%" r="64%">
+                      <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.96;" />
+                      <stop offset="28%" style="stop-color: var(--accent-soft); stop-opacity: 0.92;" />
+                      <stop offset="65%" style="stop-color: var(--holo-mid); stop-opacity: 0.78;" />
+                      <stop offset="100%" style="stop-color: var(--metal-bg-2); stop-opacity: 0.88;" />
                     </radialGradient>
-                    <linearGradient id="holoNeckFade" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" style="stop-color: var(--holo-core); stop-opacity: 0.55;" />
-                      <stop offset="100%" style="stop-color: var(--holo-mid); stop-opacity: 0;" />
+
+                    <!-- Sculpted Hair Gradient -->
+                    <linearGradient id="greekHairGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                      <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.96;" />
+                      <stop offset="35%" style="stop-color: var(--accent-soft); stop-opacity: 0.88;" />
+                      <stop offset="72%" style="stop-color: var(--holo-mid); stop-opacity: 0.72;" />
+                      <stop offset="100%" style="stop-color: var(--metal-bg-2); stop-opacity: 0.82;" />
                     </linearGradient>
-                    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
-                      <feGaussianBlur stdDeviation="2.5" result="blur" />
+
+                    <!-- Deep Shadow Contour for Cheekbones & Eye Sockets -->
+                    <radialGradient id="sculptShadow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" style="stop-color: var(--metal-bg-1); stop-opacity: 0.52;" />
+                      <stop offset="100%" style="stop-color: var(--metal-bg-1); stop-opacity: 0;" />
+                    </radialGradient>
+
+                    <!-- Nose Bridge Specular Highlight -->
+                    <linearGradient id="noseLight" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.78;" />
+                      <stop offset="75%" style="stop-color: #ffffff; stop-opacity: 0.95;" />
+                      <stop offset="100%" style="stop-color: var(--accent-soft); stop-opacity: 0.25;" />
+                    </linearGradient>
+
+                    <!-- Neck & Collar Fade into Hologram Mist -->
+                    <linearGradient id="greekNeckFade" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: var(--accent-soft); stop-opacity: 0.88;" />
+                      <stop offset="48%" style="stop-color: var(--holo-mid); stop-opacity: 0.55;" />
+                      <stop offset="86%" style="stop-color: var(--accent-dark); stop-opacity: 0.16;" />
+                      <stop offset="100%" style="stop-color: var(--accent-dark); stop-opacity: 0;" />
+                    </linearGradient>
+
+                    <!-- Upper & Lower Lip Sculpting -->
+                    <linearGradient id="lipUpperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: var(--accent-dark); stop-opacity: 0.82;" />
+                      <stop offset="100%" style="stop-color: var(--metal-bg-2); stop-opacity: 0.9;" />
+                    </linearGradient>
+                    <linearGradient id="lipLowerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.85;" />
+                      <stop offset="55%" style="stop-color: var(--accent-soft); stop-opacity: 0.82;" />
+                      <stop offset="100%" style="stop-color: var(--accent-dark); stop-opacity: 0.65;" />
+                    </linearGradient>
+
+                    <!-- Soft Holographic Rim Filter -->
+                    <filter id="greekGlow" x="-25%" y="-25%" width="150%" height="150%">
+                      <feGaussianBlur stdDeviation="2.4" result="blur" />
                       <feMerge>
                         <feMergeNode in="blur" />
                         <feMergeNode in="SourceGraphic" />
                       </feMerge>
                     </filter>
+
+                    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="4" />
+                    </filter>
+
+                    <!-- Eye Clip Paths for Natural Eyelid Blinking -->
+                    <clipPath id="clipLeftEye">
+                      <path d="M88 121 Q103 111 118 121 Q103 128 88 121 Z" />
+                    </clipPath>
+                    <clipPath id="clipRightEye">
+                      <path d="M142 121 Q157 111 172 121 Q157 128 142 121 Z" />
+                    </clipPath>
                   </defs>
 
-                  <!-- Back Aura Halo -->
-                  <ellipse cx="120" cy="130" rx="76" ry="96" fill="var(--holo-glow)" opacity="0.18" />
+                  <!-- Ethereal Back Halo Aura -->
+                  <ellipse cx="130" cy="142" rx="92" ry="112" fill="var(--holo-glow)" opacity="0.22" filter="url(#softBlur)" />
 
-                  <!-- Neck & Collar Energy Base (Kepala sampai Leher) -->
-                  <path d="M88 198 C88 225, 76 244, 52 258 L62 278 C95 290, 145 290, 178 278 L188 258 C164 244, 152 225, 152 198 Z"
-                        fill="url(#holoNeckFade)" stroke="var(--accent-soft)" stroke-width="1.3" stroke-opacity="0.7" />
-                  <!-- Neck Sternocleidomastoid & Tech Circuit Lines -->
-                  <path d="M98 205 L82 268 M142 205 L158 268 M120 212 L120 278"
-                        fill="none" stroke="var(--accent-soft)" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="4 3" />
-                  <path d="M74 252 Q120 268 166 252" fill="none" stroke="var(--accent)" stroke-width="1.2" opacity="0.65" />
+                  <!-- Back Orbital Ring Segment (Behind Head) -->
+                  <path d="M22 184 A118 28 0 0 1 238 184" fill="none" stroke="var(--accent-soft)" stroke-width="1.2" opacity="0.45" stroke-dasharray="6 4" />
 
-                  <!-- Ears -->
-                  <path d="M58 118 C50 120, 49 144, 57 154 C60 158, 64 156, 65 150"
-                        fill="url(#holoSkinGrad)" stroke="var(--accent-soft)" stroke-width="1.2" />
-                  <path d="M182 118 C190 120, 191 144, 183 154 C180 158, 176 156, 175 150"
-                        fill="url(#holoSkinGrad)" stroke="var(--accent-soft)" stroke-width="1.2" />
-
-                  <!-- Main Head Contour (Futuristic Zordon Bust) -->
-                  <path d="M120 28
-                           C78 28, 56 60, 58 110
-                           C59 142, 66 168, 82 188
-                           C94 203, 108 214, 120 214
-                           C132 214, 146 203, 158 188
-                           C174 168, 181 142, 182 110
-                           C184 60, 162 28, 120 28 Z"
-                        fill="url(#holoSkinGrad)" stroke="var(--accent-soft)" stroke-width="1.8" filter="url(#neonGlow)" />
-
-                  <!-- Inner Specular Glow -->
-                  <path d="M120 32 C84 32, 64 62, 65 110 C66 140, 72 164, 86 183 C97 197, 109 208, 120 208 C131 208, 143 197, 154 183 C168 164, 174 140, 175 110 C176 62, 156 32, 120 32 Z"
-                        fill="url(#holoFaceHighlight)" />
-
-                  <!-- Holographic Facial Grid / Cybernetic Wireframe -->
-                  <g stroke="var(--accent-soft)" stroke-width="0.7" opacity="0.34" fill="none">
-                    <path d="M120 30 L120 96" stroke-dasharray="3 3" />
-                    <path d="M74 78 Q120 66 166 78" />
-                    <path d="M64 144 Q120 156 176 144" />
-                    <path d="M84 52 L96 76 M156 52 L144 76" />
-                    <path d="M66 128 L84 146 L94 188 M174 128 L156 146 L146 188" />
+                  <!-- BACK CURLS SILHOUETTE (Thick Classical Greek Hair Volume) -->
+                  <g fill="url(#greekHairGrad)" stroke="var(--accent-soft)" stroke-width="0.9" stroke-opacity="0.7">
+                    <path d="M62 122 C44 114, 42 84, 58 68 C52 50, 72 30, 96 28 C110 14, 150 14, 164 28 C188 30, 208 50, 202 68 C218 84, 216 114, 198 122 C206 142, 196 164, 182 172 L78 172 C64 164, 54 142, 62 122 Z" />
                   </g>
 
-                  <!-- Brow Ridges -->
-                  <path d="M77 104 Q94 96 110 103" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.85" />
-                  <path d="M163 104 Q146 96 130 103" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.85" />
+                  <!-- SCULPTED NECK, STERNOCLEIDOMASTOID & COLLARBONE BASE -->
+                  <g>
+                    <path d="M96 202 C95 228, 82 250, 48 266 L54 306 C96 318, 164 318, 206 306 L212 266 C178 250, 165 228, 164 202 Z"
+                          fill="url(#greekNeckFade)" stroke="var(--accent-soft)" stroke-width="1.1" stroke-opacity="0.55" />
+                    <!-- Under-jaw cast shadow on neck -->
+                    <path d="M96 202 Q130 232 164 202 C163 216, 154 226, 130 231 C106 226, 97 216, 96 202 Z"
+                          fill="var(--metal-bg-1)" opacity="0.48" />
+                    <!-- Sculpted Neck Muscles & Clavicle Ridges -->
+                    <path d="M101 215 C106 238, 114 256, 122 272" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.32" stroke-linecap="round" />
+                    <path d="M159 215 C154 238, 146 256, 138 272" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.32" stroke-linecap="round" />
+                    <!-- Supraternal notch (hollow of throat) -->
+                    <ellipse cx="130" cy="272" rx="10" ry="6" fill="var(--metal-bg-1)" opacity="0.35" />
+                    <!-- Clavicles -->
+                    <path d="M62 276 Q95 268 122 276" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round" />
+                    <path d="M198 276 Q165 268 138 276" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round" />
+                  </g>
 
-                  <!-- Nose Bridge & Sculpt -->
-                  <path d="M116 106 L113 142 Q120 148 127 142 L124 106"
-                        fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.75" stroke-linejoin="round" />
-                  <path d="M111 144 Q120 150 129 144" fill="none" stroke="var(--accent-soft)" stroke-width="1.5" opacity="0.85" />
+                  <!-- CLASSICAL EARS (Partially tucked under curls) -->
+                  <path d="M74 128 C66 130, 66 156, 75 164 C79 167, 83 163, 83 156"
+                        fill="url(#greekMarbleBase)" stroke="var(--accent-soft)" stroke-width="1.1" />
+                  <path d="M186 128 C194 130, 194 156, 185 164 C181 167, 177 163, 177 156"
+                        fill="url(#greekMarbleBase)" stroke="var(--accent-soft)" stroke-width="1.1" />
 
-                  <!-- Cheekbone Highlights -->
-                  <path d="M72 134 Q86 144 102 140" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.45" />
-                  <path d="M168 134 Q154 144 138 140" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.45" />
+                  <!-- CHISELED CLASSICAL FACE & JAWLINE (Apollo / David Proportions) -->
+                  <path d="M130 56
+                           C92 56, 75 78, 76 116
+                           C77 138, 78 162, 84 178
+                           C91 193, 108 206, 118 214
+                           C124 218, 136 218, 142 214
+                           C152 206, 169 193, 176 178
+                           C182 162, 183 138, 184 116
+                           C185 78, 168 56, 130 56 Z"
+                        fill="url(#greekMarbleBase)" stroke="var(--accent-soft)" stroke-width="1.5" filter="url(#greekGlow)" />
 
-                  <!-- LEFT EYE (Blinking Animated) -->
+                  <!-- FACIAL PLANES: CHIAROSCURO SHADING & MARBLE HIGHLIGHTS -->
+                  <!-- Forehead Light Plane -->
+                  <ellipse cx="130" cy="88" rx="34" ry="16" fill="#ffffff" opacity="0.28" filter="url(#softBlur)" />
+                  <!-- Temple Shadows -->
+                  <path d="M78 92 C86 92, 90 108, 86 126 L77 122 Z" fill="var(--metal-bg-1)" opacity="0.24" />
+                  <path d="M182 92 C174 92, 170 108, 174 126 L183 122 Z" fill="var(--metal-bg-1)" opacity="0.24" />
+                  <!-- Deep Eye Socket Shading (Classical Heroic Depth) -->
+                  <ellipse cx="104" cy="120" rx="20" ry="12" fill="url(#sculptShadow)" />
+                  <ellipse cx="156" cy="120" rx="20" ry="12" fill="url(#sculptShadow)" />
+                  <!-- Hollows under High Cheekbones (Masculine Sculpted Contours) -->
+                  <path d="M82 152 Q96 158 106 178 Q92 184 84 172 Z" fill="var(--metal-bg-1)" opacity="0.24" filter="url(#softBlur)" />
+                  <path d="M178 152 Q164 158 154 178 Q168 184 176 172 Z" fill="var(--metal-bg-1)" opacity="0.24" filter="url(#softBlur)" />
+                  <!-- Cheekbone Specular Highlights -->
+                  <ellipse cx="96" cy="143" rx="13" ry="6" transform="rotate(-14 96 143)" fill="#ffffff" opacity="0.34" filter="url(#softBlur)" />
+                  <ellipse cx="164" cy="143" rx="13" ry="6" transform="rotate(14 164 143)" fill="#ffffff" opacity="0.34" filter="url(#softBlur)" />
+                  <!-- Jawline Rim Lights -->
+                  <path d="M85 176 Q102 198 119 212" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.45" stroke-linecap="round" />
+                  <path d="M175 176 Q158 198 141 212" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.45" stroke-linecap="round" />
+
+                  <!-- STRONG CLASSICAL BROW RIDGE (Straight, Noble Greek Brows) -->
+                  <g>
+                    <!-- Left Brow -->
+                    <path d="M83 111 Q101 102 121 108 Q114 112 100 110 Q90 110 83 111 Z"
+                          fill="var(--metal-bg-2)" fill-opacity="0.72" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.55" />
+                    <!-- Right Brow -->
+                    <path d="M177 111 Q159 102 139 108 Q146 112 160 110 Q170 110 177 111 Z"
+                          fill="var(--metal-bg-2)" fill-opacity="0.72" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.55" />
+                    <!-- Glabella (subtle heroic frown line between brows) -->
+                    <path d="M126 105 L126 111 M134 105 L134 111" stroke="var(--metal-bg-1)" stroke-width="0.9" opacity="0.35" stroke-linecap="round" />
+                  </g>
+
+                  <!-- STRAIGHT GREEK NOSE (Classic Sculpted Bridge & Tip) -->
+                  <g>
+                    <!-- Side Shadows of Nose -->
+                    <path d="M123 111 L120 148 L125 153 L127 112 Z" fill="var(--metal-bg-1)" opacity="0.22" />
+                    <path d="M137 111 L140 148 L135 153 L133 112 Z" fill="var(--metal-bg-1)" opacity="0.28" />
+                    <!-- Bright Nose Bridge Highlight -->
+                    <path d="M127.5 109 L126 147 Q130 153 134 147 L132.5 109 Z" fill="url(#noseLight)" opacity="0.88" />
+                    <!-- Nose Tip Specular -->
+                    <ellipse cx="130" cy="148" rx="4.5" ry="3.2" fill="#ffffff" opacity="0.65" />
+                    <!-- Under-nose Shadow & Nostrils -->
+                    <path d="M118 152 Q124 157 130 156 Q136 157 142 152 Q136 154 130 153.5 Q124 154 118 152 Z"
+                          fill="var(--metal-bg-1)" opacity="0.55" />
+                    <path d="M118 147 C115 150, 116 154, 121 154" fill="none" stroke="var(--accent-soft)" stroke-width="1" opacity="0.7" />
+                    <path d="M142 147 C145 150, 144 154, 139 154" fill="none" stroke="var(--accent-soft)" stroke-width="1" opacity="0.7" />
+                    <!-- Philtrum (subtle vertical groove above Cupid's bow) -->
+                    <path d="M127 157 L126.5 168 M133 157 L133.5 168" stroke="var(--metal-bg-1)" stroke-width="0.9" opacity="0.25" stroke-linecap="round" />
+                  </g>
+
+                  <!-- REALISTIC ALMOND EYES (Blinking Animated) -->
+                  <!-- LEFT EYE -->
                   <g id="holo-eye-left">
-                    <path d="M78 118 Q94 108 109 118 Q94 127 78 118 Z"
-                          fill="#04101f" fill-opacity="0.65" stroke="#ffffff" stroke-width="1.5" />
-                    <circle cx="94" cy="118" r="5.5" fill="var(--accent)" filter="url(#neonGlow)" />
-                    <circle cx="94" cy="118" r="2.4" fill="#ffffff" />
-                    <!-- Eyelid Overlay -->
+                    <!-- Upper Eyelid Crease -->
+                    <path d="M87 117 Q103 108 119 117" fill="none" stroke="var(--metal-bg-1)" stroke-width="1.2" opacity="0.48" />
+                    <!-- Sclera / Eye Opening -->
+                    <path d="M88 121 Q103 111 118 121 Q103 128 88 121 Z"
+                          fill="#f8fafc" fill-opacity="0.88" stroke="var(--metal-bg-1)" stroke-width="1.2" />
+                    <!-- Iris & Pupil clipped neatly inside eye -->
+                    <g clip-path="url(#clipLeftEye)">
+                      <circle cx="104" cy="120.5" r="6.2" fill="var(--holo-mid)" />
+                      <circle cx="104" cy="120.5" r="4.6" fill="var(--accent)" />
+                      <circle cx="104" cy="120.5" r="2.5" fill="#04101f" />
+                      <!-- Eye Catchlight -->
+                      <circle cx="102" cy="118.6" r="1.4" fill="#ffffff" />
+                      <circle cx="106" cy="122" r="0.7" fill="#ffffff" opacity="0.7" />
+                      <!-- Upper Lid Shadow inside eye -->
+                      <path d="M86 113 H120 V118 Q103 114 86 118 Z" fill="#04101f" opacity="0.32" />
+                    </g>
+                    <!-- Upper Lash Line -->
+                    <path d="M88 121 Q103 111 118 121" fill="none" stroke="#061224" stroke-width="1.8" stroke-linecap="round" opacity="0.82" />
+                    <!-- Lower Rim Highlight -->
+                    <path d="M90 122.5 Q103 128.5 116 122.5" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.65" />
+                    <!-- Animated Blinking Eyelid -->
                     <path id="holo-lid-left" class="holo-eyelid"
-                          d="M76 118 Q94 105 111 118 Q94 129 76 118 Z"
-                          fill="var(--holo-mid)" stroke="var(--accent-soft)" stroke-width="1.2"
+                          d="M86 121 Q103 109 120 121 Q103 130 86 121 Z"
+                          fill="var(--accent-soft)" stroke="var(--metal-bg-2)" stroke-width="1"
                           style="transform: scaleY(0);" />
                   </g>
 
-                  <!-- RIGHT EYE (Blinking Animated) -->
+                  <!-- RIGHT EYE -->
                   <g id="holo-eye-right">
-                    <path d="M131 118 Q146 108 162 118 Q146 127 131 118 Z"
-                          fill="#04101f" fill-opacity="0.65" stroke="#ffffff" stroke-width="1.5" />
-                    <circle cx="146" cy="118" r="5.5" fill="var(--accent)" filter="url(#neonGlow)" />
-                    <circle cx="146" cy="118" r="2.4" fill="#ffffff" />
-                    <!-- Eyelid Overlay -->
+                    <!-- Upper Eyelid Crease -->
+                    <path d="M141 117 Q157 108 173 117" fill="none" stroke="var(--metal-bg-1)" stroke-width="1.2" opacity="0.48" />
+                    <!-- Sclera / Eye Opening -->
+                    <path d="M142 121 Q157 111 172 121 Q157 128 142 121 Z"
+                          fill="#f8fafc" fill-opacity="0.88" stroke="var(--metal-bg-1)" stroke-width="1.2" />
+                    <!-- Iris & Pupil clipped neatly inside eye -->
+                    <g clip-path="url(#clipRightEye)">
+                      <circle cx="156" cy="120.5" r="6.2" fill="var(--holo-mid)" />
+                      <circle cx="156" cy="120.5" r="4.6" fill="var(--accent)" />
+                      <circle cx="156" cy="120.5" r="2.5" fill="#04101f" />
+                      <!-- Eye Catchlight -->
+                      <circle cx="154" cy="118.6" r="1.4" fill="#ffffff" />
+                      <circle cx="158" cy="122" r="0.7" fill="#ffffff" opacity="0.7" />
+                      <!-- Upper Lid Shadow inside eye -->
+                      <path d="M140 113 H174 V118 Q157 114 140 118 Z" fill="#04101f" opacity="0.32" />
+                    </g>
+                    <!-- Upper Lash Line -->
+                    <path d="M142 121 Q157 111 172 121" fill="none" stroke="#061224" stroke-width="1.8" stroke-linecap="round" opacity="0.82" />
+                    <!-- Lower Rim Highlight -->
+                    <path d="M144 122.5 Q157 128.5 170 122.5" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.65" />
+                    <!-- Animated Blinking Eyelid -->
                     <path id="holo-lid-right" class="holo-eyelid"
-                          d="M129 118 Q146 105 164 118 Q146 129 129 118 Z"
-                          fill="var(--holo-mid)" stroke="var(--accent-soft)" stroke-width="1.2"
+                          d="M140 121 Q157 109 174 121 Q157 130 140 121 Z"
+                          fill="var(--accent-soft)" stroke="var(--metal-bg-2)" stroke-width="1"
                           style="transform: scaleY(0);" />
                   </g>
 
-                  <!-- ANIMATED TALKING MOUTH (Silent Lip Movement) -->
-                  <g id="holo-mouth-group" filter="url(#neonGlow)">
-                    <!-- Inner glowing oral cavity (visible when open) -->
-                    <ellipse id="holo-mouth-cavity" cx="120" cy="171" rx="18" ry="1.5" fill="#031124" opacity="0.88" />
-                    <!-- Glowing vocal pulse bar inside mouth -->
-                    <ellipse id="holo-mouth-energy" cx="120" cy="171" rx="13" ry="0.8" fill="#ffffff" opacity="0.35" />
-                    <!-- Upper Lip -->
+                  <!-- SCULPTED CLASSICAL LIPS (Realistic Cupid's Bow + Animated Silent Talking) -->
+                  <g id="holo-mouth-group">
+                    <!-- Oral Cavity (Visible when speaking) -->
+                    <ellipse id="holo-mouth-cavity" cx="130" cy="176.5" rx="15" ry="0.5" fill="#050c18" opacity="0.92" />
+                    <!-- Subtle Upper Teeth / Vocal Light when speaking -->
+                    <rect id="holo-mouth-teeth" x="119" y="174.5" width="22" height="0" rx="1.5" fill="#ffffff" opacity="0.85" />
+                    <ellipse id="holo-mouth-energy" cx="130" cy="177" rx="12" ry="0" fill="var(--accent-soft)" opacity="0.45" />
+
+                    <!-- Sculpted Upper Lip (Cupid's Bow) -->
                     <path id="holo-lip-upper"
-                          d="M98 171 Q110 165 120 168 Q130 165 142 171"
-                          fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" />
-                    <!-- Lower Lip -->
+                          d="M108 176 Q118 169.5 126 171.5 Q130 173.5 134 171.5 Q142 169.5 152 176 Q140 178 130 177 Q120 178 108 176 Z"
+                          fill="url(#lipUpperGrad)" stroke="#ffffff" stroke-width="0.65" stroke-opacity="0.5" />
+
+                    <!-- Sculpted Lower Lip (Fuller Classical Marble Lip) -->
                     <path id="holo-lip-lower"
-                          d="M99 171 Q120 176 141 171"
-                          fill="none" stroke="var(--accent-soft)" stroke-width="2.1" stroke-linecap="round" />
+                          d="M111 177 Q130 178.5 149 177 Q141 186.5 130 186.5 Q119 186.5 111 177 Z"
+                          fill="url(#lipLowerGrad)" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.45" />
+
+                    <!-- Lip Parting Line -->
+                    <path id="holo-mouth-line"
+                          d="M108 176.2 Q120 178.2 130 177.2 Q140 178.2 152 176.2"
+                          fill="none" stroke="#040b18" stroke-width="1.2" stroke-linecap="round" opacity="0.72" />
+
+                    <!-- Mentolabial Fold (Shadow directly under lower lip) -->
+                    <path id="holo-chin-shadow"
+                          d="M119 189.5 Q130 193 141 189.5"
+                          fill="none" stroke="var(--metal-bg-1)" stroke-width="2.2" stroke-linecap="round" opacity="0.34" />
                   </g>
 
-                  <!-- Chin Contour -->
-                  <path d="M107 196 Q120 202 133 196" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.55" />
+                  <!-- Sculpted Chin Highlight -->
+                  <ellipse cx="130" cy="204" rx="12" ry="6.5" fill="#ffffff" opacity="0.35" filter="url(#softBlur)" />
+
+                  <!-- FOREGROUND SCULPTED GREEK CURLS (Framing Forehead, Crown & Temples like Apollo/David) -->
+                  <g fill="url(#greekHairGrad)" stroke="#ffffff" stroke-width="0.85" stroke-opacity="0.65" filter="url(#greekGlow)">
+                    <!-- Crown & Center Flowing Curls -->
+                    <path d="M96 34 C112 18, 146 18, 162 34 C150 42, 134 38, 126 48 C118 38, 106 42, 96 34 Z" />
+                    <path d="M84 54 C96 32, 126 30, 134 46 C122 50, 114 58, 102 64 C92 64, 86 60, 84 54 Z" />
+                    <path d="M132 46 C144 30, 174 34, 182 56 C172 64, 156 64, 146 58 C139 54, 136 50, 132 46 Z" />
+                    <!-- Forehead Sweeping Locks -->
+                    <path d="M74 78 C78 56, 100 48, 116 60 C108 68, 96 72, 88 86 C80 88, 75 84, 74 78 Z" />
+                    <path d="M114 58 C126 48, 146 50, 154 62 C142 68, 130 68, 118 64 Z" />
+                    <path d="M150 60 C166 48, 186 58, 188 80 C182 86, 174 86, 168 78 C162 70, 156 66, 150 60 Z" />
+                    <!-- Left Cascading Temple Curls -->
+                    <path d="M58 84 C58 64, 76 54, 86 68 C78 78, 76 92, 74 106 C64 104, 58 94, 58 84 Z" />
+                    <path d="M54 114 C54 96, 68 88, 76 102 C74 116, 74 128, 72 138 C60 136, 54 126, 54 114 Z" />
+                    <path d="M62 142 C60 130, 72 126, 76 138 C76 150, 78 158, 74 166 C66 162, 62 152, 62 142 Z" />
+                    <!-- Right Cascading Temple Curls -->
+                    <path d="M202 84 C202 64, 184 54, 174 68 C182 78, 184 92, 186 106 C196 104, 202 94, 202 84 Z" />
+                    <path d="M206 114 C206 96, 192 88, 184 102 C186 116, 186 128, 188 138 C200 136, 206 126, 206 114 Z" />
+                    <path d="M198 142 C200 130, 188 126, 184 138 C184 150, 182 158, 186 166 C194 162, 198 152, 198 142 Z" />
+                  </g>
+
+                  <!-- Fine Specular Strands inside the Greek Curls -->
+                  <g fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.62">
+                    <path d="M104 34 Q122 26 144 34" />
+                    <path d="M88 58 Q104 46 120 54" />
+                    <path d="M142 52 Q160 46 174 58" />
+                    <path d="M65 82 Q70 72 78 76" />
+                    <path d="M195 82 Q190 72 182 76" />
+                    <path d="M62 114 Q67 106 72 112" />
+                    <path d="M198 114 Q193 106 188 112" />
+                  </g>
+
+                  <!-- Front Orbital Energy Arc (Wrapping across the lower neck in 3D space) -->
+                  <path d="M20 184 A118 28 0 0 0 240 184" fill="none" stroke="var(--accent-soft)" stroke-width="1.6" opacity="0.72" filter="url(#greekGlow)" />
+                  <circle cx="52" cy="202" r="2.8" fill="#ffffff" filter="url(#greekGlow)" />
+                  <circle cx="212" cy="200" r="2.4" fill="var(--accent-soft)" filter="url(#greekGlow)" />
                 </svg>
               </div>
 
@@ -999,12 +1211,12 @@
         <form id="appearance-form" class="bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-5 max-w-2xl">
           <h3 class="font-bold text-lg">Pengaturan Background & Tema Warna</h3>
           <p class="text-xs text-sky-300 bg-sky-500/10 border border-sky-500/30 rounded-xl p-3">
-            Mode <strong>Metalik Otomatis 30 Detik</strong> (Biru, Pink, Abu-abu, Emas) aktif otomatis sebagai tampilan utama portofolio. Anda tetap dapat menyimpan foto background jika ingin menggantinya sewaktu-waktu.
+            Mode <strong>Metalik Otomatis 5 Detik</strong> (Biru, Pink, Abu-abu, Emas) aktif otomatis sebagai tampilan utama portofolio. Anda tetap dapat menyimpan foto background jika ingin menggantinya sewaktu-waktu.
           </p>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Tipe Background Halaman Publik</label>
             <select id="t-bg-type" onchange="toggleBgInputs()" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm">
-              <option value="metallic_auto">Metalik Otomatis 30 Detik (Biru / Pink / Abu / Emas)</option>
+              <option value="metallic_auto">Metalik Otomatis 5 Detik (Biru / Pink / Abu / Emas)</option>
               <option value="gradient">Gradasi 2 Warna (Tetap Aktif Metalik Otomatis)</option>
               <option value="solid">Warna Solid</option>
               <option value="image">Foto Background (Upload ke Drive)</option>
@@ -1102,7 +1314,8 @@
 
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
-    /* ==================== 1. AUTO METALLIC THEME ENGINE (30 DETIK) ==================== */
+    /* ==================== 1. AUTO METALLIC THEME ENGINE (5 DETIK) ==================== */
+    const METALLIC_CYCLE_SECONDS = 5;
     const METALLIC_THEMES = [
       {
         id: 'blue',
@@ -1179,7 +1392,7 @@
     ];
 
     let currentMetallicIdx = 0;
-    let metallicCountdown = 30;
+    let metallicCountdown = METALLIC_CYCLE_SECONDS;
     let autoMetallicEnabled = true;
     let metallicIntervalId = null;
 
@@ -1222,7 +1435,7 @@
     }
 
     function updateCountdownDisplay() {
-      const text = autoMetallicEnabled ? `${metallicCountdown}d` : 'Jeda';
+      const text = autoMetallicEnabled ? `${metallicCountdown} dtk` : 'Jeda';
       const el = document.getElementById('theme-countdown');
       const mobEl = document.getElementById('mobile-theme-countdown');
       if (el) el.textContent = text;
@@ -1237,7 +1450,7 @@
         if (!autoMetallicEnabled) return;
         metallicCountdown--;
         if (metallicCountdown <= 0) {
-          metallicCountdown = 30;
+          metallicCountdown = METALLIC_CYCLE_SECONDS;
           applyMetallicTheme((currentMetallicIdx + 1) % METALLIC_THEMES.length);
         }
         updateCountdownDisplay();
@@ -1245,7 +1458,7 @@
     }
 
     function selectMetallicTheme(idx) {
-      metallicCountdown = 30;
+      metallicCountdown = METALLIC_CYCLE_SECONDS;
       applyMetallicTheme(idx);
       updateCountdownDisplay();
       showToast(`Tema diubah ke ${METALLIC_THEMES[idx].name}`);
@@ -1259,10 +1472,10 @@
       if (btn) btn.innerHTML = iconHtml;
       if (mobBtn) mobBtn.innerHTML = iconHtml;
       updateCountdownDisplay();
-      showToast(autoMetallicEnabled ? 'Rotasi warna metalik 30 detik dilanjutkan' : 'Rotasi warna metalik dijeda');
+      showToast(autoMetallicEnabled ? 'Rotasi warna metalik 5 detik dilanjutkan' : 'Rotasi warna metalik dijeda');
     }
 
-    /* ==================== 2. HOLOGRAM HEAD ANIMATOR (BLINK + SILENT MOUTH) ==================== */
+    /* ==================== 2. GREEK GOD HOLOGRAM ANIMATOR (BLINK + REALISTIC MOUTH) ==================== */
     let isHoloSpeaking = false;
     let holoAutoTalk = true;
     let holoTypeTimer = null;
@@ -1284,12 +1497,11 @@
 
     function startBlinkLoop() {
       const scheduleNext = () => {
-        const delay = 2200 + Math.random() * 3200;
+        const delay = 2300 + Math.random() * 3100;
         setTimeout(() => {
-          triggerSingleBlink(130);
-          // Sesekali kedip ganda agar tampak alami
+          triggerSingleBlink(125);
           if (Math.random() < 0.28) {
-            setTimeout(() => triggerSingleBlink(110), 230);
+            setTimeout(() => triggerSingleBlink(105), 220);
           }
           scheduleNext();
         }, delay);
@@ -1301,22 +1513,68 @@
       // level: 0 (tutup), 1 (sedikit), 2 (sedang), 3 (lebar)
       const upper = document.getElementById('holo-lip-upper');
       const lower = document.getElementById('holo-lip-lower');
+      const line = document.getElementById('holo-mouth-line');
       const cavity = document.getElementById('holo-mouth-cavity');
+      const teeth = document.getElementById('holo-mouth-teeth');
       const energy = document.getElementById('holo-mouth-energy');
-      if (!upper || !lower || !cavity || !energy) return;
+      const chinShadow = document.getElementById('holo-chin-shadow');
+      if (!upper || !lower || !cavity || !teeth || !energy || !line || !chinShadow) return;
 
       const states = [
-        { u: 'M98 171 Q110 165 120 168 Q130 165 142 171', l: 'M99 171 Q120 176 141 171', ry: 1.2, ery: 0.6, op: 0.3 },
-        { u: 'M98 170 Q110 163 120 166 Q130 163 142 170', l: 'M99 172 Q120 182 141 172', ry: 4.5, ery: 2.2, op: 0.7 },
-        { u: 'M97 169 Q110 161 120 164 Q130 161 143 169', l: 'M98 173 Q120 188 142 173', ry: 7.5, ery: 3.8, op: 0.9 },
-        { u: 'M98 168 Q110 159 120 162 Q130 159 142 168', l: 'M99 174 Q120 193 141 174', ry: 10.2, ery: 5.2, op: 1.0 }
+        {
+          u: 'M108 176 Q118 169.5 126 171.5 Q130 173.5 134 171.5 Q142 169.5 152 176 Q140 178 130 177 Q120 178 108 176 Z',
+          l: 'M111 177 Q130 178.5 149 177 Q141 186.5 130 186.5 Q119 186.5 111 177 Z',
+          ln: 'M108 176.2 Q120 178.2 130 177.2 Q140 178.2 152 176.2',
+          lnOp: 0.72,
+          cy: 176.5, rx: 14, ry: 0.4,
+          th: 0,
+          ey: 177, ery: 0,
+          cs: 'M119 189.5 Q130 193 141 189.5'
+        },
+        {
+          u: 'M108 175.5 Q118 168.5 126 170.5 Q130 172.5 134 170.5 Q142 168.5 152 175.5 Q140 176.5 130 175.8 Q120 176.5 108 175.5 Z',
+          l: 'M111 179.5 Q130 182.5 149 179.5 Q141 189.5 130 189.5 Q119 189.5 111 179.5 Z',
+          ln: 'M109 176 Q130 177 151 176',
+          lnOp: 0.2,
+          cy: 178.2, rx: 15, ry: 2.8,
+          th: 1.8,
+          ey: 178.8, ery: 1.1,
+          cs: 'M119 192 Q130 195.5 141 192'
+        },
+        {
+          u: 'M107.5 175 Q118 167.5 126 169.5 Q130 171.5 134 169.5 Q142 167.5 152.5 175 Q140 175.5 130 174.8 Q120 175.5 107.5 175 Z',
+          l: 'M110.5 182.5 Q130 186.5 149.5 182.5 Q141 192.5 130 192.5 Q119 192.5 110.5 182.5 Z',
+          ln: 'M109 175.5 Q130 176 151 175.5',
+          lnOp: 0.1,
+          cy: 179.8, rx: 16, ry: 5.2,
+          th: 2.8,
+          ey: 180.5, ery: 2.1,
+          cs: 'M119 194.5 Q130 198 141 194.5'
+        },
+        {
+          u: 'M108 174.5 Q118 167 126 169 Q130 171 134 169 Q142 167 152 174.5 Q140 175 130 174.2 Q120 175 108 174.5 Z',
+          l: 'M111 185 Q130 189.5 149 185 Q140 195 130 195 Q120 195 111 185 Z',
+          ln: 'M109 175 Q130 175.5 151 175',
+          lnOp: 0.05,
+          cy: 181, rx: 16.5, ry: 7.2,
+          th: 3.2,
+          ey: 182, ery: 3,
+          cs: 'M119 196.8 Q130 200 141 196.8'
+        }
       ];
+
       const st = states[level] || states[0];
       upper.setAttribute('d', st.u);
       lower.setAttribute('d', st.l);
+      line.setAttribute('d', st.ln);
+      line.setAttribute('opacity', st.lnOp);
+      cavity.setAttribute('cy', st.cy);
+      cavity.setAttribute('rx', st.rx);
       cavity.setAttribute('ry', st.ry);
+      teeth.setAttribute('height', st.th);
+      energy.setAttribute('cy', st.ey);
       energy.setAttribute('ry', st.ery);
-      energy.setAttribute('opacity', st.op);
+      chinShadow.setAttribute('d', st.cs);
     }
 
     function setSpeakingVisual(active) {
@@ -1335,7 +1593,7 @@
       }
 
       if (active) {
-        const pattern = [1, 3, 2, 1, 2, 3, 0, 2, 1, 3, 2];
+        const pattern = [1, 2, 3, 1, 2, 0, 2, 3, 1, 2, 1];
         let step = 0;
         holoMouthTimer = setInterval(() => {
           const level = pattern[step % pattern.length];
@@ -1737,8 +1995,6 @@
     }
 
     function applyTheme(s) {
-      // Tetap jalankan mode Metalik Otomatis 30 Detik secara default meskipun data Sheet lama tidak diubah.
-      // Jika admin secara khusus memilih 'image' dan sudah mengisi bg_image_url, tetap didukung.
       if (s && s.bg_type === 'image' && s.bg_image_url) {
         const bgEl = document.getElementById('dynamic-bg');
         const overlay = s.bg_overlay !== undefined && s.bg_overlay !== '' ? s.bg_overlay : 0.65;
@@ -1808,7 +2064,6 @@
       renderProjects();
       renderArticles();
 
-      // Mulai sambutan hologram & loop auto-talk berdasarkan data asli
       hologramSpeakSection('home');
       startHoloAutoTalkLoop();
     }
