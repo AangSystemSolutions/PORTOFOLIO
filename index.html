@@ -323,7 +323,7 @@
       50% { opacity: 1; }
     }
 
-    /* Equalizer bars visual-only (silent speaking indicator) */
+    /* Equalizer bars for voice speaking indicator */
     .silent-wave span {
       display: inline-block;
       width: 3px;
@@ -342,6 +342,114 @@
     @keyframes waveBar {
       0%, 100% { height: 4px; }
       50% { height: 16px; }
+    }
+
+    /* ===== FLOATING PiP MINI HOLOGRAM (ZOOM-STYLE) ===== */
+    #holo-pip-widget {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 90;
+      touch-action: none;
+      user-select: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    #holo-pip-widget.pip-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.92);
+    }
+
+    .holo-pip-card {
+      width: 220px;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.92), rgba(5, 10, 22, 0.95));
+      border: 1px solid var(--card-border);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.68),
+        0 0 28px var(--holo-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: border-color 0.85s ease, box-shadow 0.85s ease;
+    }
+
+    @media (min-width: 640px) {
+      .holo-pip-card {
+        width: 256px;
+      }
+    }
+
+    .holo-pip-tube {
+      position: relative;
+      width: 118px;
+      height: 142px;
+      margin: 0 auto;
+      border-radius: 62px / 14px;
+      background:
+        linear-gradient(90deg,
+          rgba(255, 255, 255, 0.16) 0%,
+          rgba(255, 255, 255, 0.03) 18%,
+          transparent 50%,
+          rgba(255, 255, 255, 0.03) 82%,
+          rgba(255, 255, 255, 0.18) 100%
+        ),
+        radial-gradient(ellipse at 50% 46%, var(--holo-glow) 0%, rgba(255, 255, 255, 0.04) 44%, transparent 74%);
+      border-left: 1.5px solid var(--accent);
+      border-right: 1.5px solid var(--accent);
+      box-shadow:
+        inset 0 0 22px var(--holo-glow),
+        0 0 18px var(--holo-glow);
+      overflow: hidden;
+      transition: border-color 0.85s ease, box-shadow 0.85s ease;
+    }
+
+    @media (min-width: 640px) {
+      .holo-pip-tube {
+        width: 132px;
+        height: 158px;
+      }
+    }
+
+    .holo-pip-cap {
+      width: 128px;
+      height: 11px;
+      margin: 0 auto;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #0f172a 0%, var(--accent-soft) 32%, var(--accent) 50%, var(--accent-dark) 75%, #0f172a 100%);
+      box-shadow: 0 0 14px var(--holo-glow), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+      position: relative;
+      z-index: 4;
+      transition: background 0.85s ease, box-shadow 0.85s ease;
+    }
+
+    @media (min-width: 640px) {
+      .holo-pip-cap {
+        width: 142px;
+        height: 12px;
+      }
+    }
+
+    .holo-pip-bubble {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(5, 10, 22, 0.96));
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px var(--holo-glow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: border-color 0.85s ease, box-shadow 0.85s ease, transform 0.2s ease;
+    }
+
+    .holo-pip-bubble:hover {
+      transform: scale(1.03);
+    }
+
+    .pip-drag-handle {
+      cursor: grab;
+    }
+    .pip-drag-handle:active {
+      cursor: grabbing;
     }
 
     /* Styling hasil konversi Word ke halaman web */
@@ -387,6 +495,9 @@
           <span id="focused-brand" class="text-xs text-muted truncate hidden sm:inline"></span>
         </div>
         <div class="flex items-center gap-2">
+          <button onclick="reopenCurrentHoloPip()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 accent-text text-xs font-semibold flex items-center gap-1.5 transition" title="Tampilkan / Dengarkan Penjelasan Hologram">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> <span class="hidden sm:inline">Hologram</span>
+          </button>
           <button onclick="copyCurrentShareLink()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 transition">
             <i class="fa-solid fa-share-nodes"></i> Salin Link
           </button>
@@ -424,12 +535,12 @@
         </div>
 
         <nav class="hidden lg:flex items-center gap-5 text-sm font-medium">
-          <a href="#home" onclick="hologramSpeakSection('home')" class="hover:opacity-75">Home</a>
-          <a href="#telemetry" onclick="hologramSpeakSection('telemetry')" class="hover:opacity-75">Diagram</a>
-          <a href="#about" onclick="hologramSpeakSection('about')" class="hover:opacity-75">About</a>
-          <a href="#projects" onclick="hologramSpeakSection('projects')" class="hover:opacity-75">Projects</a>
-          <a href="#articles" onclick="hologramSpeakSection('articles')" class="hover:opacity-75">Articles</a>
-          <a href="#contact" onclick="hologramSpeakSection('contact')" class="hover:opacity-75">Contact</a>
+          <a href="#home" onclick="hologramSpeakSection('home', true)" class="hover:opacity-75">Home</a>
+          <a href="#telemetry" onclick="hologramSpeakSection('telemetry', true)" class="hover:opacity-75">Diagram</a>
+          <a href="#about" onclick="hologramSpeakSection('about', true)" class="hover:opacity-75">About</a>
+          <a href="#projects" onclick="hologramSpeakSection('projects', true)" class="hover:opacity-75">Projects</a>
+          <a href="#articles" onclick="hologramSpeakSection('articles', true)" class="hover:opacity-75">Articles</a>
+          <a href="#contact" onclick="hologramSpeakSection('contact', true)" class="hover:opacity-75">Contact</a>
           <a id="nav-cv-btn" href="#" target="_blank" class="hidden accent-bg px-3.5 py-2 rounded-lg font-bold text-xs hover:opacity-90 transition">
             <i class="fa-solid fa-file-arrow-down mr-1"></i> CV
           </a>
@@ -453,12 +564,12 @@
             <button onclick="toggleAutoMetallic()" id="mobile-btn-auto" class="accent-text ml-1"><i class="fa-solid fa-pause"></i></button>
           </div>
         </div>
-        <a href="#home" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('home')" class="block py-1">Home</a>
-        <a href="#telemetry" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('telemetry')" class="block py-1">Diagram HUD</a>
-        <a href="#about" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('about')" class="block py-1">About</a>
-        <a href="#projects" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('projects')" class="block py-1">Projects</a>
-        <a href="#articles" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('articles')" class="block py-1">Articles</a>
-        <a href="#contact" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('contact')" class="block py-1">Contact</a>
+        <a href="#home" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('home', true)" class="block py-1">Home</a>
+        <a href="#telemetry" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('telemetry', true)" class="block py-1">Diagram HUD</a>
+        <a href="#about" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('about', true)" class="block py-1">About</a>
+        <a href="#projects" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('projects', true)" class="block py-1">Projects</a>
+        <a href="#articles" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('articles', true)" class="block py-1">Articles</a>
+        <a href="#contact" onclick="this.parentElement.classList.add('hidden'); hologramSpeakSection('contact', true)" class="block py-1">Contact</a>
       </div>
     </header>
 
@@ -491,13 +602,13 @@
           <p id="hero-bio" class="text-muted text-base sm:text-lg leading-relaxed max-w-2xl"></p>
 
           <div class="flex flex-wrap gap-3 pt-1">
-            <a href="#projects" onclick="hologramSpeakSection('projects')" class="accent-bg px-6 py-3 rounded-xl font-bold text-sm hover:opacity-90 transition">
+            <a href="#projects" onclick="hologramSpeakSection('projects', true)" class="accent-bg px-6 py-3 rounded-xl font-bold text-sm hover:opacity-90 transition">
               Lihat Proyek <i class="fa-solid fa-arrow-right ml-1"></i>
             </a>
             <a id="hero-cv-btn" href="#" target="_blank" class="hidden glass-card px-6 py-3 rounded-xl font-semibold text-sm hover:opacity-85 transition">
               <i class="fa-solid fa-download mr-1"></i> Download CV
             </a>
-            <a href="#contact" onclick="hologramSpeakSection('contact')" class="glass-card px-6 py-3 rounded-xl font-semibold text-sm hover:opacity-85 transition">
+            <a href="#contact" onclick="hologramSpeakSection('contact', true)" class="glass-card px-6 py-3 rounded-xl font-semibold text-sm hover:opacity-85 transition">
               Hubungi Saya
             </a>
           </div>
@@ -510,20 +621,38 @@
           </div>
         </div>
 
-        <!-- Right: Classical Greek God Holographic Chamber (Blinking & Realistic Talking Mouth) -->
+        <!-- Right: Classical Greek God Holographic Chamber (Blinking + Talking Mouth + Voice Audio) -->
         <div class="lg:col-span-5">
           <div class="holo-chamber-wrap p-5 sm:p-6">
-            <!-- Top HUD Header -->
-            <div class="flex items-center justify-between text-[11px] font-mono mb-3">
-              <span class="flex items-center gap-1.5 accent-text font-bold">
-                <i class="fa-solid fa-satellite-dish"></i> HOLO-GUIDE v3.5
+            <!-- Top HUD Header + Voice Controls -->
+            <div class="flex items-center justify-between gap-2 text-[11px] font-mono mb-3">
+              <span class="flex items-center gap-1.5 accent-text font-bold shrink-0">
+                <i class="fa-solid fa-satellite-dish"></i> HOLO-GUIDE v4.0
               </span>
-              <div class="flex items-center gap-2">
-                <div id="silent-wave" class="silent-wave flex items-center gap-0.5 h-4">
+              <div class="flex items-center gap-1.5">
+                <div id="silent-wave" class="silent-wave flex items-center gap-0.5 h-4 mr-0.5">
                   <span></span><span></span><span></span><span></span><span></span>
                 </div>
-                <span id="holo-state-badge" class="px-2 py-0.5 rounded bg-white/10 accent-text font-bold text-[10px]">ACTIVE</span>
+                <button onclick="toggleHoloVoice()" id="holo-voice-btn"
+                  class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 accent-text font-bold text-[10px] flex items-center gap-1 transition"
+                  title="Nyalakan / Bisukan Suara Hologram">
+                  <i class="fa-solid fa-volume-high"></i> <span id="holo-voice-label">Suara</span>
+                </button>
+                <button onclick="toggleHoloVoiceStyle()" id="holo-style-btn"
+                  class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-[10px] transition"
+                  title="Ganti Karakter Suara (Berwibawa / Natural)">
+                  <span id="holo-style-label">Berwibawa</span>
+                </button>
+                <span id="holo-state-badge" class="hidden sm:inline px-2 py-0.5 rounded bg-white/10 accent-text font-bold text-[10px]">ACTIVE</span>
               </div>
+            </div>
+
+            <!-- Autoplay Unlock Prompt (Hilang otomatis setelah klik pertama) -->
+            <div id="voice-unlock-banner" class="hidden mb-2.5 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px]">
+              <span class="text-slate-200"><i class="fa-solid fa-wave-square accent-text mr-1.5"></i>Klik untuk mendengar suara hologram</span>
+              <button onclick="unlockAndSpeakNow()" class="accent-bg px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 hover:opacity-90 transition">
+                <i class="fa-solid fa-volume-high mr-1"></i>Aktifkan
+              </button>
             </div>
 
             <!-- Chamber Stage with 3D Orbiting Rings -->
@@ -545,7 +674,7 @@
                 <g class="spin-ccw">
                   <circle cx="180" cy="180" r="144" fill="none" stroke="var(--accent-soft)" stroke-width="1.1" stroke-dasharray="40 18 8 18" opacity="0.45" />
                 </g>
-                <!-- Tilted 3D Energy Orbits like Apollo Hologram -->
+                <!-- Tilted 3D Energy Orbits -->
                 <g class="holo-orbit-ring">
                   <ellipse cx="180" cy="195" rx="160" ry="44" fill="none" stroke="url(#orbitRingGrad)" stroke-width="1.5" opacity="0.75" />
                   <ellipse cx="180" cy="195" rx="134" ry="33" fill="none" stroke="var(--accent-soft)" stroke-width="1" stroke-dasharray="8 6" opacity="0.6" />
@@ -556,8 +685,8 @@
               <!-- Top Emitter Cap -->
               <div class="holo-cap-top"></div>
 
-              <!-- Glass Energy Cylinder -->
-              <div class="holo-tube-glass flex items-center justify-center">
+              <!-- Glass Energy Cylinder (Klik tabung juga langsung membacakan ulang / aktifkan suara) -->
+              <div onclick="unlockAndSpeakNow()" class="holo-tube-glass flex items-center justify-center cursor-pointer" title="Klik untuk mendengar hologram berbicara">
                 <div class="holo-scanline"></div>
                 <div class="holo-beam-sweep"></div>
 
@@ -571,7 +700,6 @@
                 <!-- Sculpted Classical Greek God Hologram Bust (Apollo / David Inspired) -->
                 <svg id="holo-head-svg" viewBox="0 0 260 320" class="holo-head-svg w-[248px] h-[312px] relative z-10">
                   <defs>
-                    <!-- Classical Marble-to-Hologram Skin Luminance -->
                     <radialGradient id="greekMarbleBase" cx="46%" cy="34%" r="64%">
                       <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.96;" />
                       <stop offset="28%" style="stop-color: var(--accent-soft); stop-opacity: 0.92;" />
@@ -579,7 +707,6 @@
                       <stop offset="100%" style="stop-color: var(--metal-bg-2); stop-opacity: 0.88;" />
                     </radialGradient>
 
-                    <!-- Sculpted Hair Gradient -->
                     <linearGradient id="greekHairGrad" x1="15%" y1="0%" x2="85%" y2="100%">
                       <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.96;" />
                       <stop offset="35%" style="stop-color: var(--accent-soft); stop-opacity: 0.88;" />
@@ -587,20 +714,17 @@
                       <stop offset="100%" style="stop-color: var(--metal-bg-2); stop-opacity: 0.82;" />
                     </linearGradient>
 
-                    <!-- Deep Shadow Contour for Cheekbones & Eye Sockets -->
                     <radialGradient id="sculptShadow" cx="50%" cy="50%" r="50%">
                       <stop offset="0%" style="stop-color: var(--metal-bg-1); stop-opacity: 0.52;" />
                       <stop offset="100%" style="stop-color: var(--metal-bg-1); stop-opacity: 0;" />
                     </radialGradient>
 
-                    <!-- Nose Bridge Specular Highlight -->
                     <linearGradient id="noseLight" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.78;" />
                       <stop offset="75%" style="stop-color: #ffffff; stop-opacity: 0.95;" />
                       <stop offset="100%" style="stop-color: var(--accent-soft); stop-opacity: 0.25;" />
                     </linearGradient>
 
-                    <!-- Neck & Collar Fade into Hologram Mist -->
                     <linearGradient id="greekNeckFade" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" style="stop-color: var(--accent-soft); stop-opacity: 0.88;" />
                       <stop offset="48%" style="stop-color: var(--holo-mid); stop-opacity: 0.55;" />
@@ -608,7 +732,6 @@
                       <stop offset="100%" style="stop-color: var(--accent-dark); stop-opacity: 0;" />
                     </linearGradient>
 
-                    <!-- Upper & Lower Lip Sculpting -->
                     <linearGradient id="lipUpperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" style="stop-color: var(--accent-dark); stop-opacity: 0.82;" />
                       <stop offset="100%" style="stop-color: var(--metal-bg-2); stop-opacity: 0.9;" />
@@ -619,7 +742,6 @@
                       <stop offset="100%" style="stop-color: var(--accent-dark); stop-opacity: 0.65;" />
                     </linearGradient>
 
-                    <!-- Soft Holographic Rim Filter -->
                     <filter id="greekGlow" x="-25%" y="-25%" width="150%" height="150%">
                       <feGaussianBlur stdDeviation="2.4" result="blur" />
                       <feMerge>
@@ -632,7 +754,6 @@
                       <feGaussianBlur stdDeviation="4" />
                     </filter>
 
-                    <!-- Eye Clip Paths for Natural Eyelid Blinking -->
                     <clipPath id="clipLeftEye">
                       <path d="M88 121 Q103 111 118 121 Q103 128 88 121 Z" />
                     </clipPath>
@@ -644,38 +765,34 @@
                   <!-- Ethereal Back Halo Aura -->
                   <ellipse cx="130" cy="142" rx="92" ry="112" fill="var(--holo-glow)" opacity="0.22" filter="url(#softBlur)" />
 
-                  <!-- Back Orbital Ring Segment (Behind Head) -->
+                  <!-- Back Orbital Ring Segment -->
                   <path d="M22 184 A118 28 0 0 1 238 184" fill="none" stroke="var(--accent-soft)" stroke-width="1.2" opacity="0.45" stroke-dasharray="6 4" />
 
-                  <!-- BACK CURLS SILHOUETTE (Thick Classical Greek Hair Volume) -->
+                  <!-- BACK CURLS SILHOUETTE -->
                   <g fill="url(#greekHairGrad)" stroke="var(--accent-soft)" stroke-width="0.9" stroke-opacity="0.7">
                     <path d="M62 122 C44 114, 42 84, 58 68 C52 50, 72 30, 96 28 C110 14, 150 14, 164 28 C188 30, 208 50, 202 68 C218 84, 216 114, 198 122 C206 142, 196 164, 182 172 L78 172 C64 164, 54 142, 62 122 Z" />
                   </g>
 
-                  <!-- SCULPTED NECK, STERNOCLEIDOMASTOID & COLLARBONE BASE -->
+                  <!-- SCULPTED NECK & COLLARBONE BASE -->
                   <g>
                     <path d="M96 202 C95 228, 82 250, 48 266 L54 306 C96 318, 164 318, 206 306 L212 266 C178 250, 165 228, 164 202 Z"
                           fill="url(#greekNeckFade)" stroke="var(--accent-soft)" stroke-width="1.1" stroke-opacity="0.55" />
-                    <!-- Under-jaw cast shadow on neck -->
                     <path d="M96 202 Q130 232 164 202 C163 216, 154 226, 130 231 C106 226, 97 216, 96 202 Z"
                           fill="var(--metal-bg-1)" opacity="0.48" />
-                    <!-- Sculpted Neck Muscles & Clavicle Ridges -->
                     <path d="M101 215 C106 238, 114 256, 122 272" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.32" stroke-linecap="round" />
                     <path d="M159 215 C154 238, 146 256, 138 272" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.32" stroke-linecap="round" />
-                    <!-- Supraternal notch (hollow of throat) -->
                     <ellipse cx="130" cy="272" rx="10" ry="6" fill="var(--metal-bg-1)" opacity="0.35" />
-                    <!-- Clavicles -->
                     <path d="M62 276 Q95 268 122 276" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round" />
                     <path d="M198 276 Q165 268 138 276" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round" />
                   </g>
 
-                  <!-- CLASSICAL EARS (Partially tucked under curls) -->
+                  <!-- CLASSICAL EARS -->
                   <path d="M74 128 C66 130, 66 156, 75 164 C79 167, 83 163, 83 156"
                         fill="url(#greekMarbleBase)" stroke="var(--accent-soft)" stroke-width="1.1" />
                   <path d="M186 128 C194 130, 194 156, 185 164 C181 167, 177 163, 177 156"
                         fill="url(#greekMarbleBase)" stroke="var(--accent-soft)" stroke-width="1.1" />
 
-                  <!-- CHISELED CLASSICAL FACE & JAWLINE (Apollo / David Proportions) -->
+                  <!-- CHISELED CLASSICAL FACE & JAWLINE -->
                   <path d="M130 56
                            C92 56, 75 78, 76 116
                            C77 138, 78 162, 84 178
@@ -686,138 +803,100 @@
                            C185 78, 168 56, 130 56 Z"
                         fill="url(#greekMarbleBase)" stroke="var(--accent-soft)" stroke-width="1.5" filter="url(#greekGlow)" />
 
-                  <!-- FACIAL PLANES: CHIAROSCURO SHADING & MARBLE HIGHLIGHTS -->
-                  <!-- Forehead Light Plane -->
+                  <!-- FACIAL PLANES & CHIAROSCURO SHADING -->
                   <ellipse cx="130" cy="88" rx="34" ry="16" fill="#ffffff" opacity="0.28" filter="url(#softBlur)" />
-                  <!-- Temple Shadows -->
                   <path d="M78 92 C86 92, 90 108, 86 126 L77 122 Z" fill="var(--metal-bg-1)" opacity="0.24" />
                   <path d="M182 92 C174 92, 170 108, 174 126 L183 122 Z" fill="var(--metal-bg-1)" opacity="0.24" />
-                  <!-- Deep Eye Socket Shading (Classical Heroic Depth) -->
                   <ellipse cx="104" cy="120" rx="20" ry="12" fill="url(#sculptShadow)" />
                   <ellipse cx="156" cy="120" rx="20" ry="12" fill="url(#sculptShadow)" />
-                  <!-- Hollows under High Cheekbones (Masculine Sculpted Contours) -->
                   <path d="M82 152 Q96 158 106 178 Q92 184 84 172 Z" fill="var(--metal-bg-1)" opacity="0.24" filter="url(#softBlur)" />
                   <path d="M178 152 Q164 158 154 178 Q168 184 176 172 Z" fill="var(--metal-bg-1)" opacity="0.24" filter="url(#softBlur)" />
-                  <!-- Cheekbone Specular Highlights -->
                   <ellipse cx="96" cy="143" rx="13" ry="6" transform="rotate(-14 96 143)" fill="#ffffff" opacity="0.34" filter="url(#softBlur)" />
                   <ellipse cx="164" cy="143" rx="13" ry="6" transform="rotate(14 164 143)" fill="#ffffff" opacity="0.34" filter="url(#softBlur)" />
-                  <!-- Jawline Rim Lights -->
                   <path d="M85 176 Q102 198 119 212" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.45" stroke-linecap="round" />
                   <path d="M175 176 Q158 198 141 212" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.45" stroke-linecap="round" />
 
-                  <!-- STRONG CLASSICAL BROW RIDGE (Straight, Noble Greek Brows) -->
+                  <!-- STRONG CLASSICAL BROW RIDGE -->
                   <g>
-                    <!-- Left Brow -->
                     <path d="M83 111 Q101 102 121 108 Q114 112 100 110 Q90 110 83 111 Z"
                           fill="var(--metal-bg-2)" fill-opacity="0.72" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.55" />
-                    <!-- Right Brow -->
                     <path d="M177 111 Q159 102 139 108 Q146 112 160 110 Q170 110 177 111 Z"
                           fill="var(--metal-bg-2)" fill-opacity="0.72" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.55" />
-                    <!-- Glabella (subtle heroic frown line between brows) -->
                     <path d="M126 105 L126 111 M134 105 L134 111" stroke="var(--metal-bg-1)" stroke-width="0.9" opacity="0.35" stroke-linecap="round" />
                   </g>
 
-                  <!-- STRAIGHT GREEK NOSE (Classic Sculpted Bridge & Tip) -->
+                  <!-- STRAIGHT GREEK NOSE -->
                   <g>
-                    <!-- Side Shadows of Nose -->
                     <path d="M123 111 L120 148 L125 153 L127 112 Z" fill="var(--metal-bg-1)" opacity="0.22" />
                     <path d="M137 111 L140 148 L135 153 L133 112 Z" fill="var(--metal-bg-1)" opacity="0.28" />
-                    <!-- Bright Nose Bridge Highlight -->
                     <path d="M127.5 109 L126 147 Q130 153 134 147 L132.5 109 Z" fill="url(#noseLight)" opacity="0.88" />
-                    <!-- Nose Tip Specular -->
                     <ellipse cx="130" cy="148" rx="4.5" ry="3.2" fill="#ffffff" opacity="0.65" />
-                    <!-- Under-nose Shadow & Nostrils -->
                     <path d="M118 152 Q124 157 130 156 Q136 157 142 152 Q136 154 130 153.5 Q124 154 118 152 Z"
                           fill="var(--metal-bg-1)" opacity="0.55" />
                     <path d="M118 147 C115 150, 116 154, 121 154" fill="none" stroke="var(--accent-soft)" stroke-width="1" opacity="0.7" />
                     <path d="M142 147 C145 150, 144 154, 139 154" fill="none" stroke="var(--accent-soft)" stroke-width="1" opacity="0.7" />
-                    <!-- Philtrum (subtle vertical groove above Cupid's bow) -->
                     <path d="M127 157 L126.5 168 M133 157 L133.5 168" stroke="var(--metal-bg-1)" stroke-width="0.9" opacity="0.25" stroke-linecap="round" />
                   </g>
 
                   <!-- REALISTIC ALMOND EYES (Blinking Animated) -->
-                  <!-- LEFT EYE -->
                   <g id="holo-eye-left">
-                    <!-- Upper Eyelid Crease -->
                     <path d="M87 117 Q103 108 119 117" fill="none" stroke="var(--metal-bg-1)" stroke-width="1.2" opacity="0.48" />
-                    <!-- Sclera / Eye Opening -->
                     <path d="M88 121 Q103 111 118 121 Q103 128 88 121 Z"
                           fill="#f8fafc" fill-opacity="0.88" stroke="var(--metal-bg-1)" stroke-width="1.2" />
-                    <!-- Iris & Pupil clipped neatly inside eye -->
                     <g clip-path="url(#clipLeftEye)">
                       <circle cx="104" cy="120.5" r="6.2" fill="var(--holo-mid)" />
                       <circle cx="104" cy="120.5" r="4.6" fill="var(--accent)" />
                       <circle cx="104" cy="120.5" r="2.5" fill="#04101f" />
-                      <!-- Eye Catchlight -->
                       <circle cx="102" cy="118.6" r="1.4" fill="#ffffff" />
                       <circle cx="106" cy="122" r="0.7" fill="#ffffff" opacity="0.7" />
-                      <!-- Upper Lid Shadow inside eye -->
                       <path d="M86 113 H120 V118 Q103 114 86 118 Z" fill="#04101f" opacity="0.32" />
                     </g>
-                    <!-- Upper Lash Line -->
                     <path d="M88 121 Q103 111 118 121" fill="none" stroke="#061224" stroke-width="1.8" stroke-linecap="round" opacity="0.82" />
-                    <!-- Lower Rim Highlight -->
                     <path d="M90 122.5 Q103 128.5 116 122.5" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.65" />
-                    <!-- Animated Blinking Eyelid -->
                     <path id="holo-lid-left" class="holo-eyelid"
                           d="M86 121 Q103 109 120 121 Q103 130 86 121 Z"
                           fill="var(--accent-soft)" stroke="var(--metal-bg-2)" stroke-width="1"
                           style="transform: scaleY(0);" />
                   </g>
 
-                  <!-- RIGHT EYE -->
                   <g id="holo-eye-right">
-                    <!-- Upper Eyelid Crease -->
                     <path d="M141 117 Q157 108 173 117" fill="none" stroke="var(--metal-bg-1)" stroke-width="1.2" opacity="0.48" />
-                    <!-- Sclera / Eye Opening -->
                     <path d="M142 121 Q157 111 172 121 Q157 128 142 121 Z"
                           fill="#f8fafc" fill-opacity="0.88" stroke="var(--metal-bg-1)" stroke-width="1.2" />
-                    <!-- Iris & Pupil clipped neatly inside eye -->
                     <g clip-path="url(#clipRightEye)">
                       <circle cx="156" cy="120.5" r="6.2" fill="var(--holo-mid)" />
                       <circle cx="156" cy="120.5" r="4.6" fill="var(--accent)" />
                       <circle cx="156" cy="120.5" r="2.5" fill="#04101f" />
-                      <!-- Eye Catchlight -->
                       <circle cx="154" cy="118.6" r="1.4" fill="#ffffff" />
                       <circle cx="158" cy="122" r="0.7" fill="#ffffff" opacity="0.7" />
-                      <!-- Upper Lid Shadow inside eye -->
                       <path d="M140 113 H174 V118 Q157 114 140 118 Z" fill="#04101f" opacity="0.32" />
                     </g>
-                    <!-- Upper Lash Line -->
                     <path d="M142 121 Q157 111 172 121" fill="none" stroke="#061224" stroke-width="1.8" stroke-linecap="round" opacity="0.82" />
-                    <!-- Lower Rim Highlight -->
                     <path d="M144 122.5 Q157 128.5 170 122.5" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.65" />
-                    <!-- Animated Blinking Eyelid -->
                     <path id="holo-lid-right" class="holo-eyelid"
                           d="M140 121 Q157 109 174 121 Q157 130 140 121 Z"
                           fill="var(--accent-soft)" stroke="var(--metal-bg-2)" stroke-width="1"
                           style="transform: scaleY(0);" />
                   </g>
 
-                  <!-- SCULPTED CLASSICAL LIPS (Realistic Cupid's Bow + Animated Silent Talking) -->
+                  <!-- SCULPTED CLASSICAL LIPS (Animated with Voice) -->
                   <g id="holo-mouth-group">
-                    <!-- Oral Cavity (Visible when speaking) -->
                     <ellipse id="holo-mouth-cavity" cx="130" cy="176.5" rx="15" ry="0.5" fill="#050c18" opacity="0.92" />
-                    <!-- Subtle Upper Teeth / Vocal Light when speaking -->
                     <rect id="holo-mouth-teeth" x="119" y="174.5" width="22" height="0" rx="1.5" fill="#ffffff" opacity="0.85" />
                     <ellipse id="holo-mouth-energy" cx="130" cy="177" rx="12" ry="0" fill="var(--accent-soft)" opacity="0.45" />
 
-                    <!-- Sculpted Upper Lip (Cupid's Bow) -->
                     <path id="holo-lip-upper"
                           d="M108 176 Q118 169.5 126 171.5 Q130 173.5 134 171.5 Q142 169.5 152 176 Q140 178 130 177 Q120 178 108 176 Z"
                           fill="url(#lipUpperGrad)" stroke="#ffffff" stroke-width="0.65" stroke-opacity="0.5" />
 
-                    <!-- Sculpted Lower Lip (Fuller Classical Marble Lip) -->
                     <path id="holo-lip-lower"
                           d="M111 177 Q130 178.5 149 177 Q141 186.5 130 186.5 Q119 186.5 111 177 Z"
                           fill="url(#lipLowerGrad)" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.45" />
 
-                    <!-- Lip Parting Line -->
                     <path id="holo-mouth-line"
                           d="M108 176.2 Q120 178.2 130 177.2 Q140 178.2 152 176.2"
                           fill="none" stroke="#040b18" stroke-width="1.2" stroke-linecap="round" opacity="0.72" />
 
-                    <!-- Mentolabial Fold (Shadow directly under lower lip) -->
                     <path id="holo-chin-shadow"
                           d="M119 189.5 Q130 193 141 189.5"
                           fill="none" stroke="var(--metal-bg-1)" stroke-width="2.2" stroke-linecap="round" opacity="0.34" />
@@ -826,21 +905,17 @@
                   <!-- Sculpted Chin Highlight -->
                   <ellipse cx="130" cy="204" rx="12" ry="6.5" fill="#ffffff" opacity="0.35" filter="url(#softBlur)" />
 
-                  <!-- FOREGROUND SCULPTED GREEK CURLS (Framing Forehead, Crown & Temples like Apollo/David) -->
+                  <!-- FOREGROUND SCULPTED GREEK CURLS -->
                   <g fill="url(#greekHairGrad)" stroke="#ffffff" stroke-width="0.85" stroke-opacity="0.65" filter="url(#greekGlow)">
-                    <!-- Crown & Center Flowing Curls -->
                     <path d="M96 34 C112 18, 146 18, 162 34 C150 42, 134 38, 126 48 C118 38, 106 42, 96 34 Z" />
                     <path d="M84 54 C96 32, 126 30, 134 46 C122 50, 114 58, 102 64 C92 64, 86 60, 84 54 Z" />
                     <path d="M132 46 C144 30, 174 34, 182 56 C172 64, 156 64, 146 58 C139 54, 136 50, 132 46 Z" />
-                    <!-- Forehead Sweeping Locks -->
                     <path d="M74 78 C78 56, 100 48, 116 60 C108 68, 96 72, 88 86 C80 88, 75 84, 74 78 Z" />
                     <path d="M114 58 C126 48, 146 50, 154 62 C142 68, 130 68, 118 64 Z" />
                     <path d="M150 60 C166 48, 186 58, 188 80 C182 86, 174 86, 168 78 C162 70, 156 66, 150 60 Z" />
-                    <!-- Left Cascading Temple Curls -->
                     <path d="M58 84 C58 64, 76 54, 86 68 C78 78, 76 92, 74 106 C64 104, 58 94, 58 84 Z" />
                     <path d="M54 114 C54 96, 68 88, 76 102 C74 116, 74 128, 72 138 C60 136, 54 126, 54 114 Z" />
                     <path d="M62 142 C60 130, 72 126, 76 138 C76 150, 78 158, 74 166 C66 162, 62 152, 62 142 Z" />
-                    <!-- Right Cascading Temple Curls -->
                     <path d="M202 84 C202 64, 184 54, 174 68 C182 78, 184 92, 186 106 C196 104, 202 94, 202 84 Z" />
                     <path d="M206 114 C206 96, 192 88, 184 102 C186 116, 186 128, 188 138 C200 136, 206 126, 206 114 Z" />
                     <path d="M198 142 C200 130, 188 126, 184 138 C184 150, 182 158, 186 166 C194 162, 198 152, 198 142 Z" />
@@ -857,7 +932,7 @@
                     <path d="M198 114 Q193 106 188 112" />
                   </g>
 
-                  <!-- Front Orbital Energy Arc (Wrapping across the lower neck in 3D space) -->
+                  <!-- Front Orbital Energy Arc -->
                   <path d="M20 184 A118 28 0 0 0 240 184" fill="none" stroke="var(--accent-soft)" stroke-width="1.6" opacity="0.72" filter="url(#greekGlow)" />
                   <circle cx="52" cy="202" r="2.8" fill="#ffffff" filter="url(#greekGlow)" />
                   <circle cx="212" cy="200" r="2.4" fill="var(--accent-soft)" filter="url(#greekGlow)" />
@@ -868,17 +943,17 @@
               <div class="holo-cap-bottom"></div>
             </div>
 
-            <!-- Live Silent Speech Subtitle Box -->
+            <!-- Live Speech Subtitle Box -->
             <div class="mt-4 rounded-2xl bg-black/45 border border-white/15 p-3.5 min-h-[78px] flex flex-col justify-between">
               <p id="holo-speech-text" class="text-xs sm:text-sm leading-relaxed text-slate-100 font-medium">
                 Menghubungkan ke database portofolio...
               </p>
               <div class="flex items-center justify-between mt-2 pt-2 border-t border-white/10">
                 <div class="flex flex-wrap gap-1.5">
-                  <button onclick="hologramSpeakSection('home')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Sambutan</button>
-                  <button onclick="hologramSpeakSection('telemetry')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Statistik</button>
-                  <button onclick="hologramSpeakSection('about')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Tech Stack</button>
-                  <button onclick="hologramSpeakSection('latest')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Proyek Terbaru</button>
+                  <button onclick="hologramSpeakSection('home', true)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Sambutan</button>
+                  <button onclick="hologramSpeakSection('telemetry', true)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Statistik</button>
+                  <button onclick="hologramSpeakSection('about', true)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Tech Stack</button>
+                  <button onclick="hologramSpeakSection('latest', true)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold transition">Proyek Terbaru</button>
                 </div>
                 <button onclick="toggleHoloAutoTalk()" id="holo-talk-toggle" class="text-[10px] accent-text font-bold hover:opacity-80 ml-2 shrink-0" title="Aktif/Nonaktif Auto Bicara">
                   <i class="fa-solid fa-comment-dots"></i> Auto
@@ -1030,12 +1105,356 @@
     </footer>
   </div>
 
+  <!-- ==================== FLOATING PiP MINI HOLOGRAM (ZOOM-STYLE) ==================== -->
+  <div id="holo-pip-widget" class="pip-hidden" aria-live="polite">
+    <!-- Expanded Mini Hologram Card -->
+    <div id="holo-pip-expanded" class="holo-pip-card">
+      <!-- Top Drag Handle & Controls -->
+      <div class="pip-drag-handle flex items-center justify-between gap-1.5 px-3 py-2 bg-black/50 border-b border-white/10">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <i class="fa-solid fa-grip-vertical text-[10px] text-slate-400"></i>
+          <span id="pip-context-badge" class="text-[10px] font-bold uppercase tracking-wider accent-text truncate">Holo-Guide</span>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <div id="pip-silent-wave" class="silent-wave flex items-center gap-0.5 h-3.5 mr-1">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <button onclick="toggleHoloVoice()" id="pip-voice-btn"
+            class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 accent-text text-[10px] flex items-center justify-center transition"
+            title="Nyalakan / Bisukan Suara">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <button onclick="replayHoloPip()"
+            class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] flex items-center justify-center transition"
+            title="Ulangi Penjelasan">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+          <button onclick="toggleHoloPipMinimize(true)"
+            class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] flex items-center justify-center transition"
+            title="Kecilkan (Mode Mini)">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+          <button onclick="closeHoloPip()"
+            class="w-6 h-6 rounded-lg bg-white/10 hover:bg-red-500/80 text-slate-200 text-[10px] flex items-center justify-center transition"
+            title="Tutup Hologram">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mini Chamber Stage -->
+      <div class="px-3 pt-2.5 pb-2 relative">
+        <div id="pip-autoplay-prompt" class="hidden mb-2 flex items-center justify-between gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px]">
+          <span class="text-slate-200 truncate">Tap untuk dengar suara</span>
+          <button onclick="unlockAndSpeakNow()" class="accent-bg px-2 py-0.5 rounded font-bold text-[9px] shrink-0">Play</button>
+        </div>
+
+        <div class="relative flex flex-col items-center justify-center">
+          <div class="holo-pip-cap"></div>
+          <div onclick="replayHoloPip()" class="holo-pip-tube flex items-center justify-center cursor-pointer" title="Klik untuk ulangi penjelasan">
+            <div class="holo-scanline"></div>
+            <div class="holo-beam-sweep"></div>
+            <span class="holo-particle" style="left: 20%; animation-delay: 0.2s;"></span>
+            <span class="holo-particle" style="left: 55%; animation-delay: 1.5s;"></span>
+            <span class="holo-particle" style="left: 80%; animation-delay: 0.9s;"></span>
+            <svg id="pip-holo-head-svg" viewBox="0 0 260 320" class="holo-head-svg w-[108px] h-[136px] sm:w-[120px] sm:h-[150px] relative z-10">
+                  <defs>
+                    <radialGradient id="pip-greekMarbleBase" cx="46%" cy="34%" r="64%">
+                      <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.96;" />
+                      <stop offset="28%" style="stop-color: var(--accent-soft); stop-opacity: 0.92;" />
+                      <stop offset="65%" style="stop-color: var(--holo-mid); stop-opacity: 0.78;" />
+                      <stop offset="100%" style="stop-color: var(--metal-bg-2); stop-opacity: 0.88;" />
+                    </radialGradient>
+
+                    <linearGradient id="pip-greekHairGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                      <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.96;" />
+                      <stop offset="35%" style="stop-color: var(--accent-soft); stop-opacity: 0.88;" />
+                      <stop offset="72%" style="stop-color: var(--holo-mid); stop-opacity: 0.72;" />
+                      <stop offset="100%" style="stop-color: var(--metal-bg-2); stop-opacity: 0.82;" />
+                    </linearGradient>
+
+                    <radialGradient id="pip-sculptShadow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" style="stop-color: var(--metal-bg-1); stop-opacity: 0.52;" />
+                      <stop offset="100%" style="stop-color: var(--metal-bg-1); stop-opacity: 0;" />
+                    </radialGradient>
+
+                    <linearGradient id="pip-noseLight" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.78;" />
+                      <stop offset="75%" style="stop-color: #ffffff; stop-opacity: 0.95;" />
+                      <stop offset="100%" style="stop-color: var(--accent-soft); stop-opacity: 0.25;" />
+                    </linearGradient>
+
+                    <linearGradient id="pip-greekNeckFade" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: var(--accent-soft); stop-opacity: 0.88;" />
+                      <stop offset="48%" style="stop-color: var(--holo-mid); stop-opacity: 0.55;" />
+                      <stop offset="86%" style="stop-color: var(--accent-dark); stop-opacity: 0.16;" />
+                      <stop offset="100%" style="stop-color: var(--accent-dark); stop-opacity: 0;" />
+                    </linearGradient>
+
+                    <linearGradient id="pip-lipUpperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: var(--accent-dark); stop-opacity: 0.82;" />
+                      <stop offset="100%" style="stop-color: var(--metal-bg-2); stop-opacity: 0.9;" />
+                    </linearGradient>
+                    <linearGradient id="pip-lipLowerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.85;" />
+                      <stop offset="55%" style="stop-color: var(--accent-soft); stop-opacity: 0.82;" />
+                      <stop offset="100%" style="stop-color: var(--accent-dark); stop-opacity: 0.65;" />
+                    </linearGradient>
+
+                    <filter id="pip-greekGlow" x="-25%" y="-25%" width="150%" height="150%">
+                      <feGaussianBlur stdDeviation="2.4" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+
+                    <filter id="pip-softBlur" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="4" />
+                    </filter>
+
+                    <clipPath id="pip-clipLeftEye">
+                      <path d="M88 121 Q103 111 118 121 Q103 128 88 121 Z" />
+                    </clipPath>
+                    <clipPath id="pip-clipRightEye">
+                      <path d="M142 121 Q157 111 172 121 Q157 128 142 121 Z" />
+                    </clipPath>
+                  </defs>
+
+                  <!-- Ethereal Back Halo Aura -->
+                  <ellipse cx="130" cy="142" rx="92" ry="112" fill="var(--holo-glow)" opacity="0.22" filter="url(#pip-softBlur)" />
+
+                  <!-- Back Orbital Ring Segment -->
+                  <path d="M22 184 A118 28 0 0 1 238 184" fill="none" stroke="var(--accent-soft)" stroke-width="1.2" opacity="0.45" stroke-dasharray="6 4" />
+
+                  <!-- BACK CURLS SILHOUETTE -->
+                  <g fill="url(#pip-greekHairGrad)" stroke="var(--accent-soft)" stroke-width="0.9" stroke-opacity="0.7">
+                    <path d="M62 122 C44 114, 42 84, 58 68 C52 50, 72 30, 96 28 C110 14, 150 14, 164 28 C188 30, 208 50, 202 68 C218 84, 216 114, 198 122 C206 142, 196 164, 182 172 L78 172 C64 164, 54 142, 62 122 Z" />
+                  </g>
+
+                  <!-- SCULPTED NECK & COLLARBONE BASE -->
+                  <g>
+                    <path d="M96 202 C95 228, 82 250, 48 266 L54 306 C96 318, 164 318, 206 306 L212 266 C178 250, 165 228, 164 202 Z"
+                          fill="url(#pip-greekNeckFade)" stroke="var(--accent-soft)" stroke-width="1.1" stroke-opacity="0.55" />
+                    <path d="M96 202 Q130 232 164 202 C163 216, 154 226, 130 231 C106 226, 97 216, 96 202 Z"
+                          fill="var(--metal-bg-1)" opacity="0.48" />
+                    <path d="M101 215 C106 238, 114 256, 122 272" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.32" stroke-linecap="round" />
+                    <path d="M159 215 C154 238, 146 256, 138 272" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.32" stroke-linecap="round" />
+                    <ellipse cx="130" cy="272" rx="10" ry="6" fill="var(--metal-bg-1)" opacity="0.35" />
+                    <path d="M62 276 Q95 268 122 276" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round" />
+                    <path d="M198 276 Q165 268 138 276" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round" />
+                  </g>
+
+                  <!-- CLASSICAL EARS -->
+                  <path d="M74 128 C66 130, 66 156, 75 164 C79 167, 83 163, 83 156"
+                        fill="url(#pip-greekMarbleBase)" stroke="var(--accent-soft)" stroke-width="1.1" />
+                  <path d="M186 128 C194 130, 194 156, 185 164 C181 167, 177 163, 177 156"
+                        fill="url(#pip-greekMarbleBase)" stroke="var(--accent-soft)" stroke-width="1.1" />
+
+                  <!-- CHISELED CLASSICAL FACE & JAWLINE -->
+                  <path d="M130 56
+                           C92 56, 75 78, 76 116
+                           C77 138, 78 162, 84 178
+                           C91 193, 108 206, 118 214
+                           C124 218, 136 218, 142 214
+                           C152 206, 169 193, 176 178
+                           C182 162, 183 138, 184 116
+                           C185 78, 168 56, 130 56 Z"
+                        fill="url(#pip-greekMarbleBase)" stroke="var(--accent-soft)" stroke-width="1.5" filter="url(#pip-greekGlow)" />
+
+                  <!-- FACIAL PLANES & CHIAROSCURO SHADING -->
+                  <ellipse cx="130" cy="88" rx="34" ry="16" fill="#ffffff" opacity="0.28" filter="url(#pip-softBlur)" />
+                  <path d="M78 92 C86 92, 90 108, 86 126 L77 122 Z" fill="var(--metal-bg-1)" opacity="0.24" />
+                  <path d="M182 92 C174 92, 170 108, 174 126 L183 122 Z" fill="var(--metal-bg-1)" opacity="0.24" />
+                  <ellipse cx="104" cy="120" rx="20" ry="12" fill="url(#pip-sculptShadow)" />
+                  <ellipse cx="156" cy="120" rx="20" ry="12" fill="url(#pip-sculptShadow)" />
+                  <path d="M82 152 Q96 158 106 178 Q92 184 84 172 Z" fill="var(--metal-bg-1)" opacity="0.24" filter="url(#pip-softBlur)" />
+                  <path d="M178 152 Q164 158 154 178 Q168 184 176 172 Z" fill="var(--metal-bg-1)" opacity="0.24" filter="url(#pip-softBlur)" />
+                  <ellipse cx="96" cy="143" rx="13" ry="6" transform="rotate(-14 96 143)" fill="#ffffff" opacity="0.34" filter="url(#pip-softBlur)" />
+                  <ellipse cx="164" cy="143" rx="13" ry="6" transform="rotate(14 164 143)" fill="#ffffff" opacity="0.34" filter="url(#pip-softBlur)" />
+                  <path d="M85 176 Q102 198 119 212" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.45" stroke-linecap="round" />
+                  <path d="M175 176 Q158 198 141 212" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.45" stroke-linecap="round" />
+
+                  <!-- STRONG CLASSICAL BROW RIDGE -->
+                  <g>
+                    <path d="M83 111 Q101 102 121 108 Q114 112 100 110 Q90 110 83 111 Z"
+                          fill="var(--metal-bg-2)" fill-opacity="0.72" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.55" />
+                    <path d="M177 111 Q159 102 139 108 Q146 112 160 110 Q170 110 177 111 Z"
+                          fill="var(--metal-bg-2)" fill-opacity="0.72" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.55" />
+                    <path d="M126 105 L126 111 M134 105 L134 111" stroke="var(--metal-bg-1)" stroke-width="0.9" opacity="0.35" stroke-linecap="round" />
+                  </g>
+
+                  <!-- STRAIGHT GREEK NOSE -->
+                  <g>
+                    <path d="M123 111 L120 148 L125 153 L127 112 Z" fill="var(--metal-bg-1)" opacity="0.22" />
+                    <path d="M137 111 L140 148 L135 153 L133 112 Z" fill="var(--metal-bg-1)" opacity="0.28" />
+                    <path d="M127.5 109 L126 147 Q130 153 134 147 L132.5 109 Z" fill="url(#pip-noseLight)" opacity="0.88" />
+                    <ellipse cx="130" cy="148" rx="4.5" ry="3.2" fill="#ffffff" opacity="0.65" />
+                    <path d="M118 152 Q124 157 130 156 Q136 157 142 152 Q136 154 130 153.5 Q124 154 118 152 Z"
+                          fill="var(--metal-bg-1)" opacity="0.55" />
+                    <path d="M118 147 C115 150, 116 154, 121 154" fill="none" stroke="var(--accent-soft)" stroke-width="1" opacity="0.7" />
+                    <path d="M142 147 C145 150, 144 154, 139 154" fill="none" stroke="var(--accent-soft)" stroke-width="1" opacity="0.7" />
+                    <path d="M127 157 L126.5 168 M133 157 L133.5 168" stroke="var(--metal-bg-1)" stroke-width="0.9" opacity="0.25" stroke-linecap="round" />
+                  </g>
+
+                  <!-- REALISTIC ALMOND EYES (Blinking Animated) -->
+                  <g id="pip-holo-eye-left">
+                    <path d="M87 117 Q103 108 119 117" fill="none" stroke="var(--metal-bg-1)" stroke-width="1.2" opacity="0.48" />
+                    <path d="M88 121 Q103 111 118 121 Q103 128 88 121 Z"
+                          fill="#f8fafc" fill-opacity="0.88" stroke="var(--metal-bg-1)" stroke-width="1.2" />
+                    <g clip-path="url(#pip-clipLeftEye)">
+                      <circle cx="104" cy="120.5" r="6.2" fill="var(--holo-mid)" />
+                      <circle cx="104" cy="120.5" r="4.6" fill="var(--accent)" />
+                      <circle cx="104" cy="120.5" r="2.5" fill="#04101f" />
+                      <circle cx="102" cy="118.6" r="1.4" fill="#ffffff" />
+                      <circle cx="106" cy="122" r="0.7" fill="#ffffff" opacity="0.7" />
+                      <path d="M86 113 H120 V118 Q103 114 86 118 Z" fill="#04101f" opacity="0.32" />
+                    </g>
+                    <path d="M88 121 Q103 111 118 121" fill="none" stroke="#061224" stroke-width="1.8" stroke-linecap="round" opacity="0.82" />
+                    <path d="M90 122.5 Q103 128.5 116 122.5" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.65" />
+                    <path id="pip-holo-lid-left" class="holo-eyelid"
+                          d="M86 121 Q103 109 120 121 Q103 130 86 121 Z"
+                          fill="var(--accent-soft)" stroke="var(--metal-bg-2)" stroke-width="1"
+                          style="transform: scaleY(0);" />
+                  </g>
+
+                  <g id="pip-holo-eye-right">
+                    <path d="M141 117 Q157 108 173 117" fill="none" stroke="var(--metal-bg-1)" stroke-width="1.2" opacity="0.48" />
+                    <path d="M142 121 Q157 111 172 121 Q157 128 142 121 Z"
+                          fill="#f8fafc" fill-opacity="0.88" stroke="var(--metal-bg-1)" stroke-width="1.2" />
+                    <g clip-path="url(#pip-clipRightEye)">
+                      <circle cx="156" cy="120.5" r="6.2" fill="var(--holo-mid)" />
+                      <circle cx="156" cy="120.5" r="4.6" fill="var(--accent)" />
+                      <circle cx="156" cy="120.5" r="2.5" fill="#04101f" />
+                      <circle cx="154" cy="118.6" r="1.4" fill="#ffffff" />
+                      <circle cx="158" cy="122" r="0.7" fill="#ffffff" opacity="0.7" />
+                      <path d="M140 113 H174 V118 Q157 114 140 118 Z" fill="#04101f" opacity="0.32" />
+                    </g>
+                    <path d="M142 121 Q157 111 172 121" fill="none" stroke="#061224" stroke-width="1.8" stroke-linecap="round" opacity="0.82" />
+                    <path d="M144 122.5 Q157 128.5 170 122.5" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.65" />
+                    <path id="pip-holo-lid-right" class="holo-eyelid"
+                          d="M140 121 Q157 109 174 121 Q157 130 140 121 Z"
+                          fill="var(--accent-soft)" stroke="var(--metal-bg-2)" stroke-width="1"
+                          style="transform: scaleY(0);" />
+                  </g>
+
+                  <!-- SCULPTED CLASSICAL LIPS (Animated with Voice) -->
+                  <g id="pip-holo-mouth-group">
+                    <ellipse id="pip-holo-mouth-cavity" cx="130" cy="176.5" rx="15" ry="0.5" fill="#050c18" opacity="0.92" />
+                    <rect id="pip-holo-mouth-teeth" x="119" y="174.5" width="22" height="0" rx="1.5" fill="#ffffff" opacity="0.85" />
+                    <ellipse id="pip-holo-mouth-energy" cx="130" cy="177" rx="12" ry="0" fill="var(--accent-soft)" opacity="0.45" />
+
+                    <path id="pip-holo-lip-upper"
+                          d="M108 176 Q118 169.5 126 171.5 Q130 173.5 134 171.5 Q142 169.5 152 176 Q140 178 130 177 Q120 178 108 176 Z"
+                          fill="url(#pip-lipUpperGrad)" stroke="#ffffff" stroke-width="0.65" stroke-opacity="0.5" />
+
+                    <path id="pip-holo-lip-lower"
+                          d="M111 177 Q130 178.5 149 177 Q141 186.5 130 186.5 Q119 186.5 111 177 Z"
+                          fill="url(#pip-lipLowerGrad)" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.45" />
+
+                    <path id="pip-holo-mouth-line"
+                          d="M108 176.2 Q120 178.2 130 177.2 Q140 178.2 152 176.2"
+                          fill="none" stroke="#040b18" stroke-width="1.2" stroke-linecap="round" opacity="0.72" />
+
+                    <path id="pip-holo-chin-shadow"
+                          d="M119 189.5 Q130 193 141 189.5"
+                          fill="none" stroke="var(--metal-bg-1)" stroke-width="2.2" stroke-linecap="round" opacity="0.34" />
+                  </g>
+
+                  <!-- Sculpted Chin Highlight -->
+                  <ellipse cx="130" cy="204" rx="12" ry="6.5" fill="#ffffff" opacity="0.35" filter="url(#pip-softBlur)" />
+
+                  <!-- FOREGROUND SCULPTED GREEK CURLS -->
+                  <g fill="url(#pip-greekHairGrad)" stroke="#ffffff" stroke-width="0.85" stroke-opacity="0.65" filter="url(#pip-greekGlow)">
+                    <path d="M96 34 C112 18, 146 18, 162 34 C150 42, 134 38, 126 48 C118 38, 106 42, 96 34 Z" />
+                    <path d="M84 54 C96 32, 126 30, 134 46 C122 50, 114 58, 102 64 C92 64, 86 60, 84 54 Z" />
+                    <path d="M132 46 C144 30, 174 34, 182 56 C172 64, 156 64, 146 58 C139 54, 136 50, 132 46 Z" />
+                    <path d="M74 78 C78 56, 100 48, 116 60 C108 68, 96 72, 88 86 C80 88, 75 84, 74 78 Z" />
+                    <path d="M114 58 C126 48, 146 50, 154 62 C142 68, 130 68, 118 64 Z" />
+                    <path d="M150 60 C166 48, 186 58, 188 80 C182 86, 174 86, 168 78 C162 70, 156 66, 150 60 Z" />
+                    <path d="M58 84 C58 64, 76 54, 86 68 C78 78, 76 92, 74 106 C64 104, 58 94, 58 84 Z" />
+                    <path d="M54 114 C54 96, 68 88, 76 102 C74 116, 74 128, 72 138 C60 136, 54 126, 54 114 Z" />
+                    <path d="M62 142 C60 130, 72 126, 76 138 C76 150, 78 158, 74 166 C66 162, 62 152, 62 142 Z" />
+                    <path d="M202 84 C202 64, 184 54, 174 68 C182 78, 184 92, 186 106 C196 104, 202 94, 202 84 Z" />
+                    <path d="M206 114 C206 96, 192 88, 184 102 C186 116, 186 128, 188 138 C200 136, 206 126, 206 114 Z" />
+                    <path d="M198 142 C200 130, 188 126, 184 138 C184 150, 182 158, 186 166 C194 162, 198 152, 198 142 Z" />
+                  </g>
+
+                  <!-- Fine Specular Strands inside the Greek Curls -->
+                  <g fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.62">
+                    <path d="M104 34 Q122 26 144 34" />
+                    <path d="M88 58 Q104 46 120 54" />
+                    <path d="M142 52 Q160 46 174 58" />
+                    <path d="M65 82 Q70 72 78 76" />
+                    <path d="M195 82 Q190 72 182 76" />
+                    <path d="M62 114 Q67 106 72 112" />
+                    <path d="M198 114 Q193 106 188 112" />
+                  </g>
+
+                  <!-- Front Orbital Energy Arc -->
+                  <path d="M20 184 A118 28 0 0 0 240 184" fill="none" stroke="var(--accent-soft)" stroke-width="1.6" opacity="0.72" filter="url(#pip-greekGlow)" />
+                  <circle cx="52" cy="202" r="2.8" fill="#ffffff" filter="url(#pip-greekGlow)" />
+                  <circle cx="212" cy="200" r="2.4" fill="var(--accent-soft)" filter="url(#pip-greekGlow)" />
+                </svg>
+          </div>
+          <div class="holo-pip-cap"></div>
+        </div>
+
+        <!-- Compact Live Subtitle Box -->
+        <div class="mt-2.5 rounded-xl bg-black/55 border border-white/10 px-2.5 py-2">
+          <p id="pip-speech-text" class="text-[11px] leading-snug text-slate-100 max-h-[68px] overflow-y-auto pr-0.5">
+            Siap menjelaskan detail karya ini...
+          </p>
+          <div class="flex items-center justify-between mt-1.5 pt-1.5 border-t border-white/10 text-[9px]">
+            <span class="text-slate-400"><i class="fa-solid fa-up-down-left-right mr-1"></i>Geser bebas</span>
+            <button onclick="toggleHoloVoiceStyle()" class="accent-text font-semibold hover:opacity-80 transition" title="Ganti Karakter Suara">
+              <i class="fa-solid fa-sliders mr-0.5"></i> <span id="pip-style-label">Berwibawa</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsed Zoom-Style Floating Pill -->
+    <div id="holo-pip-minimized" class="hidden holo-pip-bubble pip-drag-handle rounded-full px-3 py-2 flex items-center gap-2.5">
+      <button onclick="toggleHoloPipMinimize(false)" class="flex items-center gap-2 text-left" title="Perbesar Hologram">
+        <span class="w-8 h-8 rounded-full flex items-center justify-center accent-bg text-xs font-bold shrink-0">
+          <i class="fa-solid fa-headset"></i>
+        </span>
+        <div class="leading-tight pr-1">
+          <p class="text-[11px] font-bold accent-text">Holo-Guide</p>
+          <div id="pip-mini-wave" class="silent-wave flex items-center gap-0.5 h-3 mt-0.5">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </button>
+      <button onclick="toggleHoloVoice()" id="pip-mini-voice-btn"
+        class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 accent-text text-[11px] flex items-center justify-center transition"
+        title="Mute / Unmute">
+        <i class="fa-solid fa-volume-high"></i>
+      </button>
+      <button onclick="toggleHoloPipMinimize(false)"
+        class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] flex items-center justify-center transition"
+        title="Perbesar">
+        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+      </button>
+      <button onclick="closeHoloPip()"
+        class="w-7 h-7 rounded-full bg-white/10 hover:bg-red-500/80 text-slate-200 text-[11px] flex items-center justify-center transition"
+        title="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== DETAIL MODAL (PROJECT / ARTICLE) — STICKY HEADER ==================== -->
   <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-slate-900 text-slate-100 border border-white/15 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="shrink-0 flex items-center justify-between px-5 sm:px-7 py-3.5 bg-slate-900/95 border-b border-white/10">
         <span id="detail-modal-label" class="text-xs font-bold uppercase tracking-wider accent-text">Detail</span>
         <div class="flex items-center gap-2">
+          <button onclick="reopenCurrentHoloPip()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 accent-text text-xs font-semibold flex items-center gap-1.5 transition" title="Tampilkan / Dengarkan Penjelasan Hologram">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> <span class="hidden sm:inline">Hologram</span>
+          </button>
           <button onclick="copyCurrentShareLink()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 accent-text text-xs font-semibold flex items-center gap-1.5 transition" title="Salin link langsung ke halaman ini">
             <i class="fa-solid fa-share-nodes"></i> Share Link
           </button>
@@ -1475,23 +1894,191 @@
       showToast(autoMetallicEnabled ? 'Rotasi warna metalik 5 detik dilanjutkan' : 'Rotasi warna metalik dijeda');
     }
 
-    /* ==================== 2. GREEK GOD HOLOGRAM ANIMATOR (BLINK + REALISTIC MOUTH) ==================== */
+    /* ==================== 2. GREEK GOD HOLOGRAM ANIMATOR + AUTO-ON VOICE + FLOATING PiP ==================== */
     let isHoloSpeaking = false;
     let holoAutoTalk = true;
+    // Suara otomatis ON secara default kecuali user menekan tombol Mute
+    let holoVoiceEnabled = (() => {
+      try { return localStorage.getItem('holo_voice_muted') !== 'true'; }
+      catch { return true; }
+    })();
+    let holoVoiceStyle = 'deep'; // 'deep' (Berwibawa) | 'natural' (Natural)
+    let holoAudioUnlocked = false;
+    let holoAutoplayBlocked = false;
+    let holoPendingAudioText = '';
+    let holoLastMessage = '';
+    let holoSpeechSessionId = 0;
+
+    let isPipOpen = false;
+    let isPipMinimized = false;
+    let currentPipContext = null; // { type: 'project'|'article', item: {...} }
+
     let holoTypeTimer = null;
     let holoMouthTimer = null;
     let holoAutoCycleTimer = null;
+    let holoKeepAliveTimer = null;
+    let holoAutoplayCheckTimer = null;
     let holoScriptIndex = 0;
+    let cachedVoices = [];
+
+    const hasSpeechSupport = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+
+    function loadAvailableVoices() {
+      if (!hasSpeechSupport) return;
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+
+    if (hasSpeechSupport) {
+      loadAvailableVoices();
+      window.speechSynthesis.onvoiceschanged = loadAvailableVoices;
+    }
+
+    function pickBestIndonesianVoice() {
+      if (!cachedVoices.length) loadAvailableVoices();
+      const idVoices = cachedVoices.filter(v => String(v.lang || '').toLowerCase().startsWith('id'));
+      if (!idVoices.length) return null;
+
+      if (holoVoiceStyle === 'deep') {
+        const malePreferred = idVoices.find(v => /ardi|male|pria|andika/i.test(v.name) && !/gadis/i.test(v.name));
+        if (malePreferred) return malePreferred;
+      }
+      const googleOrNatural = idVoices.find(v => /google|microsoft|natural|online/i.test(v.name));
+      return googleOrNatural || idVoices[0];
+    }
+
+    function stopHoloAudio() {
+      if (holoKeepAliveTimer) {
+        clearInterval(holoKeepAliveTimer);
+        holoKeepAliveTimer = null;
+      }
+      if (holoAutoplayCheckTimer) {
+        clearTimeout(holoAutoplayCheckTimer);
+        holoAutoplayCheckTimer = null;
+      }
+      if (hasSpeechSupport) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+    }
+
+    function updateVoiceButtonsUI() {
+      const voiceBtn = document.getElementById('holo-voice-btn');
+      const pipVoiceBtn = document.getElementById('pip-voice-btn');
+      const pipMiniVoiceBtn = document.getElementById('pip-mini-voice-btn');
+      const styleLabel = document.getElementById('holo-style-label');
+      const pipStyleLabel = document.getElementById('pip-style-label');
+      const banner = document.getElementById('voice-unlock-banner');
+      const pipPrompt = document.getElementById('pip-autoplay-prompt');
+
+      if (voiceBtn) {
+        if (!hasSpeechSupport) {
+          voiceBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i> <span>N/A</span>';
+          voiceBtn.classList.add('opacity-50');
+        } else if (holoVoiceEnabled) {
+          voiceBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i> <span>ON</span>';
+          voiceBtn.classList.remove('opacity-60');
+        } else {
+          voiceBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i> <span>MUTE</span>';
+          voiceBtn.classList.add('opacity-60');
+        }
+      }
+
+      const iconOnly = (!hasSpeechSupport || !holoVoiceEnabled)
+        ? '<i class="fa-solid fa-volume-xmark"></i>'
+        : '<i class="fa-solid fa-volume-high"></i>';
+
+      [pipVoiceBtn, pipMiniVoiceBtn].forEach(btn => {
+        if (!btn) return;
+        btn.innerHTML = iconOnly;
+        btn.classList.toggle('opacity-55', !holoVoiceEnabled || !hasSpeechSupport);
+      });
+
+      const styleText = holoVoiceStyle === 'deep' ? 'Berwibawa' : 'Natural';
+      if (styleLabel) styleLabel.textContent = styleText;
+      if (pipStyleLabel) pipStyleLabel.textContent = styleText;
+
+      const showUnlockPrompt = hasSpeechSupport && holoVoiceEnabled && holoAutoplayBlocked && !holoAudioUnlocked;
+      if (banner) banner.classList.toggle('hidden', !showUnlockPrompt);
+      if (pipPrompt) pipPrompt.classList.toggle('hidden', !showUnlockPrompt);
+    }
+
+    function markAudioUnlocked() {
+      holoAudioUnlocked = true;
+      holoAutoplayBlocked = false;
+      updateVoiceButtonsUI();
+    }
+
+    // Jika browser memblokir suara otomatis saat pertama buka halaman (sebelum ada klik),
+    // interaksi klik/tap pertama di halaman akan otomatis menyalakan suara hologram.
+    function setupAutoVoiceUnlockListener() {
+      const handleFirstGesture = () => {
+        if (!holoVoiceEnabled) return;
+        if (!holoAudioUnlocked && holoPendingAudioText) {
+          const pending = holoPendingAudioText;
+          holoPendingAudioText = '';
+          markAudioUnlocked();
+          hologramSpeak(pending, true);
+        } else {
+          markAudioUnlocked();
+        }
+      };
+      document.addEventListener('pointerdown', handleFirstGesture, { once: true, passive: true });
+      document.addEventListener('keydown', handleFirstGesture, { once: true, passive: true });
+    }
+
+    function unlockAndSpeakNow() {
+      markAudioUnlocked();
+      if (!holoVoiceEnabled) {
+        holoVoiceEnabled = true;
+        try { localStorage.setItem('holo_voice_muted', 'false'); } catch {}
+        updateVoiceButtonsUI();
+      }
+      const msg = holoPendingAudioText || holoLastMessage || getDynamicHoloScripts().home;
+      holoPendingAudioText = '';
+      hologramSpeak(msg, true);
+    }
+
+    function toggleHoloVoice() {
+      if (!hasSpeechSupport) {
+        showToast('Browser ini belum mendukung fitur suara otomatis', true);
+        return;
+      }
+      markAudioUnlocked();
+      holoVoiceEnabled = !holoVoiceEnabled;
+      try { localStorage.setItem('holo_voice_muted', holoVoiceEnabled ? 'false' : 'true'); } catch {}
+      updateVoiceButtonsUI();
+
+      if (!holoVoiceEnabled) {
+        holoPendingAudioText = '';
+        stopHoloAudio();
+        if (!holoTypeTimer) setSpeakingVisual(false);
+        showToast('Suara hologram dimute');
+      } else {
+        showToast('Suara hologram aktif (ON)');
+        if (holoLastMessage) hologramSpeak(holoLastMessage, true);
+      }
+    }
+
+    function toggleHoloVoiceStyle() {
+      markAudioUnlocked();
+      holoVoiceStyle = holoVoiceStyle === 'deep' ? 'natural' : 'deep';
+      updateVoiceButtonsUI();
+      showToast(holoVoiceStyle === 'deep' ? 'Karakter suara: Berwibawa (Dewa Yunani)' : 'Karakter suara: Natural');
+      if (holoVoiceEnabled && holoLastMessage) {
+        hologramSpeak(holoLastMessage, true);
+      }
+    }
 
     function triggerSingleBlink(duration = 135) {
-      const lidL = document.getElementById('holo-lid-left');
-      const lidR = document.getElementById('holo-lid-right');
-      if (!lidL || !lidR) return;
-      lidL.style.transform = 'scaleY(1)';
-      lidR.style.transform = 'scaleY(1)';
+      const lids = [
+        document.getElementById('holo-lid-left'),
+        document.getElementById('holo-lid-right'),
+        document.getElementById('pip-holo-lid-left'),
+        document.getElementById('pip-holo-lid-right')
+      ].filter(Boolean);
+      if (!lids.length) return;
+      lids.forEach(el => { el.style.transform = 'scaleY(1)'; });
       setTimeout(() => {
-        lidL.style.transform = 'scaleY(0)';
-        lidR.style.transform = 'scaleY(0)';
+        lids.forEach(el => { el.style.transform = 'scaleY(0)'; });
       }, duration);
     }
 
@@ -1509,17 +2096,30 @@
       scheduleNext();
     }
 
-    function setMouthOpenLevel(level) {
-      // level: 0 (tutup), 1 (sedikit), 2 (sedang), 3 (lebar)
-      const upper = document.getElementById('holo-lip-upper');
-      const lower = document.getElementById('holo-lip-lower');
-      const line = document.getElementById('holo-mouth-line');
-      const cavity = document.getElementById('holo-mouth-cavity');
-      const teeth = document.getElementById('holo-mouth-teeth');
-      const energy = document.getElementById('holo-mouth-energy');
-      const chinShadow = document.getElementById('holo-chin-shadow');
+    function applyMouthToPrefix(prefix, st) {
+      const upper = document.getElementById(`${prefix}holo-lip-upper`);
+      const lower = document.getElementById(`${prefix}holo-lip-lower`);
+      const line = document.getElementById(`${prefix}holo-mouth-line`);
+      const cavity = document.getElementById(`${prefix}holo-mouth-cavity`);
+      const teeth = document.getElementById(`${prefix}holo-mouth-teeth`);
+      const energy = document.getElementById(`${prefix}holo-mouth-energy`);
+      const chinShadow = document.getElementById(`${prefix}holo-chin-shadow`);
       if (!upper || !lower || !cavity || !teeth || !energy || !line || !chinShadow) return;
 
+      upper.setAttribute('d', st.u);
+      lower.setAttribute('d', st.l);
+      line.setAttribute('d', st.ln);
+      line.setAttribute('opacity', st.lnOp);
+      cavity.setAttribute('cy', st.cy);
+      cavity.setAttribute('rx', st.rx);
+      cavity.setAttribute('ry', st.ry);
+      teeth.setAttribute('height', st.th);
+      energy.setAttribute('cy', st.ey);
+      energy.setAttribute('ry', st.ery);
+      chinShadow.setAttribute('d', st.cs);
+    }
+
+    function setMouthOpenLevel(level) {
       const states = [
         {
           u: 'M108 176 Q118 169.5 126 171.5 Q130 173.5 134 171.5 Q142 169.5 152 176 Q140 178 130 177 Q120 178 108 176 Z',
@@ -1564,27 +2164,25 @@
       ];
 
       const st = states[level] || states[0];
-      upper.setAttribute('d', st.u);
-      lower.setAttribute('d', st.l);
-      line.setAttribute('d', st.ln);
-      line.setAttribute('opacity', st.lnOp);
-      cavity.setAttribute('cy', st.cy);
-      cavity.setAttribute('rx', st.rx);
-      cavity.setAttribute('ry', st.ry);
-      teeth.setAttribute('height', st.th);
-      energy.setAttribute('cy', st.ey);
-      energy.setAttribute('ry', st.ery);
-      chinShadow.setAttribute('d', st.cs);
+      applyMouthToPrefix('', st);
+      applyMouthToPrefix('pip-', st);
     }
 
     function setSpeakingVisual(active) {
       isHoloSpeaking = active;
-      const svg = document.getElementById('holo-head-svg');
-      const wave = document.getElementById('silent-wave');
+      const svgs = [
+        document.getElementById('holo-head-svg'),
+        document.getElementById('pip-holo-head-svg')
+      ].filter(Boolean);
+      const waves = [
+        document.getElementById('silent-wave'),
+        document.getElementById('pip-silent-wave'),
+        document.getElementById('pip-mini-wave')
+      ].filter(Boolean);
       const badge = document.getElementById('holo-state-badge');
 
-      if (svg) svg.classList.toggle('is-speaking', active);
-      if (wave) wave.classList.toggle('active', active);
+      svgs.forEach(s => s.classList.toggle('is-speaking', active));
+      waves.forEach(w => w.classList.toggle('active', active));
       if (badge) badge.textContent = active ? 'SPEAKING' : 'STANDBY';
 
       if (holoMouthTimer) {
@@ -1605,25 +2203,338 @@
       }
     }
 
-    function hologramSpeak(message) {
-      const box = document.getElementById('holo-speech-text');
-      if (!box) return;
-      if (holoTypeTimer) clearInterval(holoTypeTimer);
+    function trimCleanExcerpt(rawText, maxLen = 195) {
+      const clean = String(rawText || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return '';
+      if (clean.length <= maxLen) return clean;
+      const slice = clean.slice(0, maxLen);
+      const lastPeriod = Math.max(slice.lastIndexOf('.'), slice.lastIndexOf('!'), slice.lastIndexOf('?'));
+      if (lastPeriod > maxLen * 0.55) {
+        return slice.slice(0, lastPeriod + 1).trim();
+      }
+      const lastSpace = slice.lastIndexOf(' ');
+      return (lastSpace > 40 ? slice.slice(0, lastSpace) : slice).trim() + '...';
+    }
 
-      box.textContent = '';
+    function buildProjectNarration(p) {
+      const parts = [];
+      const title = String(p.title || 'Proyek Portofolio').trim();
+      const cat = String(p.category || '').trim();
+      parts.push(`Halo! Ini adalah proyek ${title}${cat ? `, dalam kategori ${cat}` : ''}.`);
+
+      const summary = trimCleanExcerpt(p.summary, 200);
+      if (summary) {
+        parts.push(summary);
+      }
+
+      const techArr = String(p.tech_stack || '').split(',').map(t => t.trim()).filter(Boolean);
+      if (techArr.length) {
+        const topTech = techArr.slice(0, 5).join(', ');
+        parts.push(`Proyek ini dibangun menggunakan ${topTech}.`);
+      }
+
+      const hasApk = String(p.apk_url || '').trim() !== '';
+      const hasDemo = String(p.demo_url || '').trim() !== '';
+      const hasGithub = String(p.github_url || '').trim() !== '';
+
+      if (hasApk && hasDemo) {
+        parts.push('Aplikasi Android APK dan Live Demo tersedia—silakan klik tombol Download APK untuk langsung mengunduh aplikasinya, atau klik Live Demo untuk mencoba versi web.');
+      } else if (hasApk) {
+        parts.push('Aplikasi Android-nya siap dicoba—silakan klik tombol Download APK untuk langsung mengunduh file aplikasinya.');
+      } else if (hasDemo) {
+        parts.push('Silakan klik tombol Live Demo untuk langsung melihat dan mencoba tampilan aplikasinya.');
+      } else if (hasGithub) {
+        parts.push('Silakan klik tombol GitHub untuk melihat detail kode sumber proyek ini.');
+      } else {
+        parts.push('Silakan gulir untuk membaca detail lengkap proyek ini, atau gunakan tombol Share Link untuk membagikannya.');
+      }
+
+      return parts.join(' ');
+    }
+
+    function buildArticleNarration(a) {
+      const parts = [];
+      const title = String(a.title || 'Artikel Studi Kasus').trim();
+      const cat = String(a.category || '').trim();
+      parts.push(`Selamat membaca! Ini adalah artikel berjudul ${title}${cat ? ` pada kategori ${cat}` : ''}.`);
+
+      const plainText = stripHtml(a.content || '');
+      const excerpt = trimCleanExcerpt(plainText, 210);
+      if (excerpt) {
+        parts.push(`Secara singkat, artikel ini membahas: ${excerpt}`);
+      }
+
+      parts.push('Silakan gulir ke bawah untuk membaca penjelasan lengkapnya, dan gunakan tombol Share Link bila ingin membagikan artikel ini.');
+      return parts.join(' ');
+    }
+
+    function openHoloPip(type, item, fromUserInteraction = true) {
+      currentPipContext = { type, item };
+      isPipOpen = true;
+      isPipMinimized = false;
+
+      const widget = document.getElementById('holo-pip-widget');
+      const expanded = document.getElementById('holo-pip-expanded');
+      const minimized = document.getElementById('holo-pip-minimized');
+      const badge = document.getElementById('pip-context-badge');
+
+      if (badge) {
+        badge.textContent = type === 'project' ? 'Guide • Proyek' : 'Guide • Artikel';
+      }
+      if (expanded) expanded.classList.remove('hidden');
+      if (minimized) minimized.classList.add('hidden');
+      if (widget) widget.classList.remove('pip-hidden');
+
+      clampPipToViewport();
+
+      const narration = type === 'project' ? buildProjectNarration(item) : buildArticleNarration(item);
+      hologramSpeak(narration, fromUserInteraction);
+    }
+
+    function closeHoloPip(stopSpeech = true) {
+      isPipOpen = false;
+      const widget = document.getElementById('holo-pip-widget');
+      if (widget) widget.classList.add('pip-hidden');
+      if (stopSpeech) {
+        holoSpeechSessionId++;
+        if (holoTypeTimer) {
+          clearInterval(holoTypeTimer);
+          holoTypeTimer = null;
+        }
+        stopHoloAudio();
+        setSpeakingVisual(false);
+      }
+    }
+
+    function reopenCurrentHoloPip() {
+      if (!currentPipContext) return;
+      openHoloPip(currentPipContext.type, currentPipContext.item, true);
+    }
+
+    function replayHoloPip() {
+      if (currentPipContext) {
+        const narration = currentPipContext.type === 'project'
+          ? buildProjectNarration(currentPipContext.item)
+          : buildArticleNarration(currentPipContext.item);
+        hologramSpeak(narration, true);
+      } else if (holoLastMessage) {
+        hologramSpeak(holoLastMessage, true);
+      }
+    }
+
+    function toggleHoloPipMinimize(minimize) {
+      isPipMinimized = typeof minimize === 'boolean' ? minimize : !isPipMinimized;
+      const expanded = document.getElementById('holo-pip-expanded');
+      const minimized = document.getElementById('holo-pip-minimized');
+      if (expanded) expanded.classList.toggle('hidden', isPipMinimized);
+      if (minimized) minimized.classList.toggle('hidden', !isPipMinimized);
+      requestAnimationFrame(clampPipToViewport);
+    }
+
+    function clampPipToViewport() {
+      const widget = document.getElementById('holo-pip-widget');
+      if (!widget || !widget.style.left) return;
+      const rect = widget.getBoundingClientRect();
+      const maxX = Math.max(8, window.innerWidth - rect.width - 8);
+      const maxY = Math.max(8, window.innerHeight - rect.height - 8);
+      const curX = parseFloat(widget.style.left) || 8;
+      const curY = parseFloat(widget.style.top) || 8;
+      widget.style.left = Math.min(Math.max(8, curX), maxX) + 'px';
+      widget.style.top = Math.min(Math.max(8, curY), maxY) + 'px';
+    }
+
+    function initHoloPipDrag() {
+      const widget = document.getElementById('holo-pip-widget');
+      if (!widget) return;
+
+      let dragging = false;
+      let startX = 0, startY = 0;
+      let origLeft = 0, origTop = 0;
+
+      widget.addEventListener('pointerdown', (e) => {
+        const handle = e.target.closest('.pip-drag-handle');
+        if (!handle || e.target.closest('button')) return;
+
+        const rect = widget.getBoundingClientRect();
+        widget.style.right = 'auto';
+        widget.style.bottom = 'auto';
+        widget.style.left = rect.left + 'px';
+        widget.style.top = rect.top + 'px';
+
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+
+        try { widget.setPointerCapture(e.pointerId); } catch {}
+      });
+
+      widget.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const rect = widget.getBoundingClientRect();
+        const maxX = Math.max(8, window.innerWidth - rect.width - 8);
+        const maxY = Math.max(8, window.innerHeight - rect.height - 8);
+        const nextX = Math.min(Math.max(8, origLeft + dx), maxX);
+        const nextY = Math.min(Math.max(8, origTop + dy), maxY);
+        widget.style.left = nextX + 'px';
+        widget.style.top = nextY + 'px';
+      });
+
+      const endDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        try { widget.releasePointerCapture(e.pointerId); } catch {}
+      };
+      widget.addEventListener('pointerup', endDrag);
+      widget.addEventListener('pointercancel', endDrag);
+      window.addEventListener('resize', clampPipToViewport);
+    }
+
+    function hologramSpeak(message, fromUserInteraction = false) {
+      const heroBox = document.getElementById('holo-speech-text');
+      const pipBox = document.getElementById('pip-speech-text');
+      if (!heroBox && !pipBox) return;
+
+      if (fromUserInteraction) markAudioUnlocked();
+
+      const text = String(message || '').trim();
+      holoLastMessage = text;
+      holoSpeechSessionId++;
+      const currentSession = holoSpeechSessionId;
+
+      if (holoTypeTimer) {
+        clearInterval(holoTypeTimer);
+        holoTypeTimer = null;
+      }
+      stopHoloAudio();
+
+      if (heroBox && !isPipOpen) heroBox.textContent = '';
+      if (pipBox && isPipOpen) pipBox.textContent = '';
       setSpeakingVisual(true);
 
+      let typingDone = false;
+      let speechDone = true;
+
+      const checkAllDone = () => {
+        if (currentSession !== holoSpeechSessionId) return;
+        if (typingDone && speechDone) {
+          setSpeakingVisual(false);
+        }
+      };
+
+      // Otomatis mencoba memutar suara selama tidak dimute oleh user
+      if (hasSpeechSupport && holoVoiceEnabled && text) {
+        try {
+          const cleanSpokenText = text
+            .replace(/\.apk/gi, ' A P K')
+            .replace(/&/g, ' dan ')
+            .replace(/["""«»]/g, '');
+
+          const utter = new SpeechSynthesisUtterance(cleanSpokenText);
+          utter.lang = 'id-ID';
+          const selectedVoice = pickBestIndonesianVoice();
+          if (selectedVoice) utter.voice = selectedVoice;
+
+          if (holoVoiceStyle === 'deep') {
+            utter.pitch = 0.76;
+            utter.rate = 0.94;
+          } else {
+            utter.pitch = 1.0;
+            utter.rate = 1.0;
+          }
+          utter.volume = 1.0;
+
+          speechDone = false;
+          let started = false;
+
+          utter.onstart = () => {
+            if (currentSession !== holoSpeechSessionId) return;
+            started = true;
+            holoPendingAudioText = '';
+            markAudioUnlocked();
+          };
+
+          utter.onend = () => {
+            if (currentSession !== holoSpeechSessionId) return;
+            if (holoKeepAliveTimer) {
+              clearInterval(holoKeepAliveTimer);
+              holoKeepAliveTimer = null;
+            }
+            speechDone = true;
+            checkAllDone();
+          };
+
+          utter.onerror = (ev) => {
+            if (currentSession !== holoSpeechSessionId) return;
+            if (holoKeepAliveTimer) {
+              clearInterval(holoKeepAliveTimer);
+              holoKeepAliveTimer = null;
+            }
+            if (ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')) {
+              holoAutoplayBlocked = true;
+              holoPendingAudioText = text;
+              updateVoiceButtonsUI();
+            }
+            speechDone = true;
+            checkAllDone();
+          };
+
+          window.speechSynthesis.speak(utter);
+
+          // Deteksi jika browser diam-diam menahan autoplay sebelum ada klik pertama
+          if (!holoAudioUnlocked) {
+            holoAutoplayCheckTimer = setTimeout(() => {
+              if (currentSession !== holoSpeechSessionId) return;
+              if (!started && !window.speechSynthesis.speaking) {
+                holoAutoplayBlocked = true;
+                holoPendingAudioText = text;
+                updateVoiceButtonsUI();
+                speechDone = true;
+                checkAllDone();
+              }
+            }, 450);
+          }
+
+          // Workaround Chrome agar kalimat panjang tidak berhenti di tengah
+          holoKeepAliveTimer = setInterval(() => {
+            if (window.speechSynthesis.speaking) {
+              window.speechSynthesis.resume();
+            } else {
+              clearInterval(holoKeepAliveTimer);
+              holoKeepAliveTimer = null;
+            }
+          }, 5000);
+        } catch {
+          speechDone = true;
+        }
+      }
+
+      // Animasi ketik teks sinkron ke kotak Hero atau PiP
       let idx = 0;
-      const text = String(message || '');
+      const charDelay = (hasSpeechSupport && holoVoiceEnabled) ? 40 : 32;
       holoTypeTimer = setInterval(() => {
+        if (currentSession !== holoSpeechSessionId) {
+          clearInterval(holoTypeTimer);
+          return;
+        }
         idx++;
-        box.textContent = text.slice(0, idx) + (idx < text.length ? '▌' : '');
+        const display = text.slice(0, idx) + (idx < text.length ? '▌' : '');
+        if (isPipOpen && pipBox) {
+          pipBox.textContent = display;
+          pipBox.scrollTop = pipBox.scrollHeight;
+        } else if (heroBox) {
+          heroBox.textContent = display;
+        }
         if (idx >= text.length) {
           clearInterval(holoTypeTimer);
           holoTypeTimer = null;
-          setSpeakingVisual(false);
+          typingDone = true;
+          checkAllDone();
         }
-      }, 34);
+      }, charDelay);
     }
 
     function getDynamicHoloScripts() {
@@ -1638,32 +2549,35 @@
       const latestProj = publicData.projects[0] ? publicData.projects[0].title : 'portofolio terbaru';
 
       return {
-        home: `Halo! Saya pemandu hologram portofolio ${name} (${role}). Seluruh data proyek & studi kasus di sini tersinkronisasi langsung dari database.`,
-        telemetry: `Status sistem aktif: terdeteksi ${projCount} proyek unggulan, ${apkCount} aplikasi Android (.apk) siap unduh, dan ${artCount} artikel studi kasus terpublikasi.`,
+        home: `Halo! Saya pemandu hologram portofolio ${name}, seorang ${role}. Seluruh data proyek dan studi kasus di sini tersinkronisasi langsung dari database.`,
+        telemetry: `Status sistem aktif: terdeteksi ${projCount} proyek unggulan, ${apkCount} aplikasi Android APK siap unduh, dan ${artCount} artikel studi kasus terpublikasi.`,
         about: `Keahlian utama yang dipindai pada radar meliputi ${topSkills}${skillsArr.length > 5 ? ` serta ${skillsArr.length - 5} teknologi lainnya` : ''}.`,
         projects: `Menampilkan ${projCount} proyek terintegrasi. Klik salah satu kartu proyek untuk membuka detail fitur, live demo, atau unduhan APK.`,
-        articles: `Tersedia ${artCount} artikel & studi kasus mendalam yang membahas arsitektur sistem dan implementasi nyata.`,
+        articles: `Tersedia ${artCount} artikel dan studi kasus mendalam yang membahas arsitektur sistem dan implementasi nyata.`,
         contact: `Siap berkolaborasi untuk proyek sistem informasi, aplikasi Android, atau peluang karier? Silakan kirim pesan lewat formulir di bawah.`,
-        latest: `Sorotan proyek terbaru: "${latestProj}". Gulir ke bagian Proyek untuk mengeksplorasi detail lengkapnya.`
+        latest: `Sorotan proyek terbaru: ${latestProj}. Gulir ke bagian Proyek untuk mengeksplorasi detail lengkapnya.`
       };
     }
 
-    function hologramSpeakSection(sectionKey) {
+    function hologramSpeakSection(sectionKey, fromUserInteraction = false) {
       const scripts = getDynamicHoloScripts();
-      hologramSpeak(scripts[sectionKey] || scripts.home);
+      hologramSpeak(scripts[sectionKey] || scripts.home, fromUserInteraction);
     }
 
     function startHoloAutoTalkLoop() {
       if (holoAutoCycleTimer) clearInterval(holoAutoCycleTimer);
       const keys = ['home', 'telemetry', 'about', 'latest'];
       holoAutoCycleTimer = setInterval(() => {
-        if (!holoAutoTalk || isHoloSpeaking) return;
+        const modalOpen = !document.getElementById('detail-modal').classList.contains('hidden');
+        const adminOpen = !document.getElementById('admin-view').classList.contains('hidden');
+        if (!holoAutoTalk || isHoloSpeaking || isPipOpen || isFocusedMode || modalOpen || adminOpen) return;
         holoScriptIndex = (holoScriptIndex + 1) % keys.length;
-        hologramSpeakSection(keys[holoScriptIndex]);
-      }, 14000);
+        hologramSpeakSection(keys[holoScriptIndex], false);
+      }, 15000);
     }
 
     function toggleHoloAutoTalk() {
+      markAudioUnlocked();
       holoAutoTalk = !holoAutoTalk;
       const btn = document.getElementById('holo-talk-toggle');
       if (btn) {
@@ -1671,8 +2585,13 @@
           ? '<i class="fa-solid fa-comment-dots"></i> Auto'
           : '<i class="fa-solid fa-comment-slash"></i> Manual';
       }
-      if (!holoAutoTalk) setSpeakingVisual(false);
+      if (!holoAutoTalk) {
+        stopHoloAudio();
+        setSpeakingVisual(false);
+      }
     }
+
+    window.addEventListener('beforeunload', stopHoloAudio);
 
     /* ==================== 3. ROTATING DIAGRAMS (REAL DATA FROM SHEETS) ==================== */
     function renderRotatingDiagrams() {
@@ -1840,7 +2759,7 @@
       a.click();
       document.body.removeChild(a);
 
-      hologramSpeak(`Memulai unduhan file APK untuk ${p.title}.`);
+      hologramSpeak(`Memulai unduhan file APK untuk ${p.title}. Terima kasih sudah mencoba aplikasi ini!`, true);
       showToast(`Mengunduh ${p.title}.apk...`);
     }
 
@@ -1919,12 +2838,15 @@
       document.getElementById('focused-view').classList.remove('hidden');
       document.body.style.overflow = '';
       window.scrollTo({ top: 0, behavior: 'instant' });
+
+      openHoloPip(type, item, false);
     }
 
     function exitFocusedView() {
       isFocusedMode = false;
       currentShareUrl = '';
       setQueryParam(null, null);
+      closeHoloPip(true);
       document.getElementById('focused-view').classList.add('hidden');
       document.getElementById('public-view').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2012,7 +2934,9 @@
         const json = await res.json();
         if (json.status === 'success') {
           publicData = json;
-          renderPublic();
+          const params = new URLSearchParams(window.location.search);
+          const hasDeepLink = Boolean(params.get('project') || params.get('article'));
+          renderPublic(!hasDeepLink);
           checkDeepLinkOnLoad();
         } else {
           showToast(json.message || 'Gagal memuat data', true);
@@ -2024,7 +2948,7 @@
       }
     }
 
-    function renderPublic() {
+    function renderPublic(speakHome = true) {
       const s = publicData.settings || {};
       applyTheme(s);
 
@@ -2064,7 +2988,7 @@
       renderProjects();
       renderArticles();
 
-      hologramSpeakSection('home');
+      if (speakHome) hologramSpeakSection('home', false);
       startHoloAutoTalkLoop();
     }
 
@@ -2085,7 +3009,7 @@
       const filteredCount = cat === 'All'
         ? publicData.projects.length
         : publicData.projects.filter(p => p.category === cat).length;
-      hologramSpeak(`Filter aktif: ${cat}. Ditemukan ${filteredCount} proyek yang sesuai.`);
+      hologramSpeak(`Filter aktif: ${cat}. Ditemukan ${filteredCount} proyek yang sesuai.`, true);
     }
 
     function renderProjects() {
@@ -2156,7 +3080,7 @@
       document.getElementById('detail-content').scrollTop = 0;
       document.getElementById('detail-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      hologramSpeak(`Membuka detail proyek: ${p.title}.`);
+      openHoloPip('project', p, true);
     }
 
     function openArticleDetail(id) {
@@ -2169,12 +3093,13 @@
       document.getElementById('detail-content').scrollTop = 0;
       document.getElementById('detail-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      hologramSpeak(`Membuka studi kasus: ${a.title}.`);
+      openHoloPip('article', a, true);
     }
 
     function closeDetailModal() {
       document.getElementById('detail-modal').classList.add('hidden');
       document.body.style.overflow = '';
+      closeHoloPip(true);
       if (!isFocusedMode) {
         currentShareUrl = '';
         setQueryParam(null, null);
@@ -2195,7 +3120,7 @@
         });
         if (res.status === 'success') {
           showToast(res.message);
-          hologramSpeak('Terima kasih! Pesan Anda berhasil dikirim ke database inbox.');
+          hologramSpeak('Terima kasih! Pesan Anda berhasil dikirim ke database inbox.', true);
           e.target.reset();
         } else showToast(res.message, true);
       } catch {
@@ -2207,6 +3132,7 @@
 
     /* ==================== 5. ADMIN DASHBOARD LOGIC ==================== */
     function openAdminGate() {
+      closeHoloPip(true);
       if (getAuth()) openAdminDashboard();
       else document.getElementById('login-modal').classList.remove('hidden');
     }
@@ -2247,6 +3173,7 @@
     }
 
     function showAdminUI() {
+      closeHoloPip(true);
       document.getElementById('focused-view').classList.add('hidden');
       document.getElementById('public-view').classList.add('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
@@ -2625,6 +3552,9 @@
     }
 
     /* ==================== INIT ==================== */
+    updateVoiceButtonsUI();
+    setupAutoVoiceUnlockListener();
+    initHoloPipDrag();
     startMetallicAutoCycle();
     startBlinkLoop();
     loadPublicPortfolio();
